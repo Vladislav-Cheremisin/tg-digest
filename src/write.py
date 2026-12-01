@@ -78,6 +78,13 @@ class LLM:
                     continue
                 resp.raise_for_status()
                 data = resp.json()
+                usage = data.get("usage") or {}
+                log.info(
+                    "llm: in=%s out=%s cached=%s",
+                    usage.get("prompt_tokens"),
+                    usage.get("completion_tokens"),
+                    usage.get("prompt_cache_hit_tokens"),
+                )
                 return data["choices"][0]["message"]["content"].strip()
             except Exception as exc:  # noqa: BLE001
                 last = f"{type(exc).__name__}: {exc}"
