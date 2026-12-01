@@ -1,0 +1,328 @@
+"""Bot 1 — new AI models, plus a daily interesting fact as a fallback.
+
+Slot logic (per the original spec):
+  morning 10:00 MSK — a model report if a genuinely new model exists, else a fact
+  evening 17:00 MSK — always a fact; two facts total on days without a model
+  nothing at all    — "no news today" + a motivational line
+"""
+
+from __future__ import annotations
+
+import os
+from datetime import datetime, timedelta, timezone
+
+from .. import collectors
+from ..config import load_config, telegram_creds
+from ..image import make_cover
+from ..model import Item
+from ..state import State
+from ..telegram import send_post
+from ..utils import human_date_msk, log, now_utc, today_msk
+from ..write import LLM, clean_post, fit_length, parse_json
+
+BOT = "ai_models"
+PALETTE = "ai_models"
+
+KEYWORDS = (
+    "model", "llm", "gpt", "claude", "gemini", "qwen", "llama", "mistral",
+    "deepseek", "grok", "kimi", "minimax", "video", "image", "diffusion",
+    "3d", "code", "release", "launch", "introducing", "open-source", "weights",
+    "benchmark", "inference", "agent", "multimodal", "text-to-",
+    "модель", "нейросет", "генерац",
+)
+
+CLASSIFY_SYSTEM = """Ты аналитик рынка ИИ. Твоя задача — из списка ссылок выбрать только
+РЕАЛЬНЫЕ новые ИИ-модели, которые вышли или анонсированы как доступные в последние дни.
+
+Что считается моделью:
+- новая модель или новая версия (например, Qwen 3.5, Gemini 3 Flash, FLUX 2, модель для 3D),
+- публикация весов новой модели на HuggingFace,
+- официальный анонс лаборатории с релизом.
+
+Что НЕ считается:
+- файнтюны, LoRA, квантованные сборки (GGUF, AWQ) чужих моделей,
+- обзоры, сравнения, туториалы, «как я использовал модель»,
+- слухи и утечки без официального подтверждения,
+- новые версии тулинга (IDE, SDK, плагины), не являющиеся моделями,
+- бенчмарки и датасеты.
+
+Классы (kind): text, image, video, 3d, code, audio, multimodal.
+
+Отвечай строго JSON:
+{"models": [{"n": 1, "name": "Точное название", "vendor": "Компания",
+"kind": "text", "why": "чем выделяется, 1 предложение", "score": 8}],
+ "best_n": 1}
+
+score — насколько это значимо для разработчика (0-10). Если моделей нет — {"models": [], "best_n": null}."""
+
+WRITE_SYSTEM = """Ты — редактор личного Telegram-канала о новых ИИ-моделях. Пишешь по-русски,
+живо, для senior-разработчика. Без воды, без пафоса, без «в мире ИИ продолжается гонка».
+
+Формат ответа — только готовый пост, без вступлений и комментариев.
+Разметка: только HTML-теги <b>, <i>, <a href="...">. Никакого Markdown, никаких ```,
+никаких заголовков через #. Длина 700–950 символов. Максимум 1–2 эмодзи.
+
+Структура:
+1. Цепляющий заголовок одной строкой (<b>).
+2. 2–3 предложения: что это, кто сделал, чем отличается.
+3. Строка «<b>Сильно:</b> ...» и строка «<b>Слабо:</b> ...».
+4. Строка «<b>Цена:</b> ...» — за 1M токенов, если данные есть; если нет — «пока не раскрыта».
+5. Блок «<b>Как на фоне топ-5:</b>» — три коротких сравнения: производительность,
+   стоимость, удобство работы. По одному предложению на ось, с названиями конкурентов.
+6. Финальная строка со ссылкой на источник (HTML <a>).
+
+Жёсткое правило: не выдумывай точные цифры бенчмарков. Если чисел нет — оценивай
+качественно («на уровне топовых моделей класса», «заметно дороже конкурентов»)."""
+
+FACT_SYSTEM = """Ты пишешь короткие посты для личного Telegram-канала senior-разработчика.
+Читатель: senior frontend, уходит в бэкенд, играет в страйкбол, живёт в частном доме.
+Он ценит конкретику и практическую пользу, ненавидит мотивационный мусор.
+
+Формат: только готовый пост. HTML-теги <b>, <i>, <a href="...">. Без Markdown и ```.
+Длина 600–900 символов. Один пост — одна мысль.
+
+Содержание: неочевидный факт, приём или связка ИИ-инструментов, которая реально
+экономит время. Хорошо, если есть личный угол: разработка, страйкбол, дом, быт.
+Можно опираться на материал из списка кандидатов — тогда дай ссылку."""
+
+FALLBACK_QUOTES = [
+    "«Лучшее время посадить дерево было двадцать лет назад. Второе лучшее — сегодня». "
+    "Сегодня новых моделей нет. Отличный день, чтобы наконец закрыть тот тикет.",
+    "Тишина в новостях — это не простой, а запас времени. Потрать его на то, "
+    "что давно откладывал: рефакторинг, документацию или сон.",
+    "«Если вы не можете объяснить что-то простыми словами, вы не поняли это достаточно хорошо». "
+    "Сегодня отличный повод перечитать свой самый сложный модуль.",
+    "Ноль новостей — тоже сигнал: рынок не лихорадит. Используй спокойный день, "
+    "чтобы сделать что-то медленно и хорошо.",
+]
+
+
+# --------------------------------------------------------------------- collect
+def collect(cfg: dict) -> list[Item]:
+    items: list[Item] = []
+    items += collectors.rss.collect(cfg.get("feeds", []), per_feed=4)
+    items += collectors.hn.collect(cfg.get("hn_queries", []), hours=36)
+    items += collectors.huggingface.new_models(days=3)
+    items += collectors.huggingface.trending(days=4)
+    items += collectors.reddit.collect(cfg.get("subreddits", []), per_sub=10)
+    return items
+
+
+def _relevant(item: Item) -> bool:
+    if item.source == "HuggingFace":
+        return True
+    blob = f"{item.title} {item.summary}".lower()
+    return any(word in blob for word in KEYWORDS)
+
+
+def _fresh(item: Item, hours: int = 48) -> bool:
+    if not item.published:
+        return True
+    return item.published >= now_utc() - timedelta(hours=hours)
+
+
+def select_candidates(items: list[Item], state: State, cap: int = 30) -> list[Item]:
+    fresh = [i for i in items if _fresh(i) and _relevant(i) and not state.is_seen(i.key)]
+
+    unique: dict[str, Item] = {}
+    for item in fresh:
+        unique.setdefault(item.url, item)
+
+    ordered = sorted(
+        unique.values(),
+        key=lambda i: i.published or datetime.min.replace(tzinfo=timezone.utc),
+        reverse=True,
+    )
+    return ordered[:cap]
+
+
+# ------------------------------------------------------------------- classify
+def pick_model(llm: LLM, candidates: list[Item]) -> dict | None:
+    if not candidates:
+        return None
+    lines = "\n".join(
+        f"{n}. [{item.source}] {item.title} — {item.summary[:180]}"
+        for n, item in enumerate(candidates, start=1)
+    )
+    answer = llm.chat(
+        [
+            {"role": "system", "content": CLASSIFY_SYSTEM},
+            {"role": "user", "content": f"Кандидаты:\n{lines}\n\nВерни JSON."},
+        ],
+        temperature=0.2,
+        max_tokens=900,
+        json_mode=True,
+    )
+    data = parse_json(answer)
+    models = [m for m in data.get("models", []) if isinstance(m, dict)]
+    if not models:
+        log.info("ai_models: no genuine model releases")
+        return None
+
+    best_n = data.get("best_n")
+    chosen = next((m for m in models if m.get("n") == best_n), None)
+    if chosen is None:
+        chosen = sorted(models, key=lambda m: m.get("score", 0), reverse=True)[0]
+
+    index = int(chosen.get("n", 0)) - 1
+    if not 0 <= index < len(candidates):
+        return None
+
+    chosen = dict(chosen)
+    chosen["item"] = candidates[index]
+    chosen["all"] = models
+    log.info("ai_models: picked %s (%s)", chosen.get("name"), chosen.get("kind"))
+    return chosen
+
+
+# -------------------------------------------------------------------- compose
+def compose_model_post(llm: LLM, state: State, picked: dict, prices) -> str:
+    item: Item = picked["item"]
+    price = collectors.openrouter.find(prices, picked.get("name", ""))
+    peers = collectors.openrouter.peers(
+        prices, "text" if picked.get("kind") in ("text", "code") else picked.get("kind", "text")
+    )
+
+    price_line = "нет данных"
+    if price:
+        price_line = (
+            f"{price.name}: ${price.prompt_per_m}/1M вход, "
+            f"${price.completion_per_m}/1M выход, контекст {price.context:,}"
+        )
+    peers_line = "\n".join(
+        f"- {p.name}: ${p.prompt_per_m}/1M вход, ${p.completion_per_m}/1M выход"
+        for p in peers
+    ) or "(нет данных)"
+
+    user = f"""Дата: {human_date_msk()}.
+Новая модель: {picked.get('name')} от {picked.get('vendor')}, класс {picked.get('kind')}.
+Почему заметна: {picked.get('why')}
+Источник: {item.title} — {item.url}
+Краткое описание источника: {item.summary[:400]}
+Цена (OpenRouter): {price_line}
+Ценовые ориентиры в этом классе:
+{peers_line}
+
+Что уже публиковалось раньше (не повторяйся):
+{state.recent_blocks(10)}
+
+Сделай пост."""
+
+    raw = llm.chat(
+        [{"role": "system", "content": WRITE_SYSTEM}, {"role": "user", "content": user}],
+        temperature=0.9,
+        max_tokens=1200,
+    )
+    return fit_length(clean_post(raw), 990)
+
+
+def compose_fact(llm: LLM, state: State, candidates: list[Item]) -> str:
+    material = "\n".join(f"- {i.title} ({i.url})" for i in candidates[:8]) or "(нет)"
+    user = f"""Дата: {human_date_msk()}.
+Материал, из которого можно взять идею (не обязательно):
+{material}
+
+Что ты уже публиковал (эти темы НЕ повторяй, можно только развить):
+{state.recent_blocks(20)}
+
+Напиши один пост."""
+
+    raw = llm.chat(
+        [{"role": "system", "content": FACT_SYSTEM}, {"role": "user", "content": user}],
+        temperature=1.1,
+        max_tokens=1100,
+    )
+    return fit_length(clean_post(raw), 990)
+
+
+def compose_fallback(llm: LLM) -> str:
+    idx = now_utc().toordinal() % len(FALLBACK_QUOTES)
+    body = (
+        "<b>Сегодня новостей нет</b>\n\n"
+        "Ни новых моделей, ни заслуживающих внимания материалов — проверил источники.\n\n"
+        f"<i>{FALLBACK_QUOTES[idx]}</i>"
+    )
+    return fit_length(clean_post(body), 990)
+
+
+# ------------------------------------------------------------------------ run
+def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | None:
+    cfg = load_config(BOT)
+    state = State(BOT, dry_run)
+    today = today_msk()
+    log.info("ai_models: slot=%s dry_run=%s", slot, dry_run)
+
+    items = collect(cfg)
+    candidates = select_candidates(items, state)
+    log.info("ai_models: %d candidates after filtering", len(candidates))
+
+    api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+    if collect_only or not api_key:
+        for item in candidates:
+            print(item.as_line())
+        if not api_key and not collect_only:
+            log.warning("ai_models: DEEPSEEK_API_KEY is missing — candidates printed only")
+        return None
+
+    llm = LLM(api_key)
+    prices = collectors.openrouter.load()
+
+    token = chat_id = ""
+    if not dry_run:
+        token, chat_id = telegram_creds()
+
+    def deliver(text: str, images, kind: str, title: str) -> None:
+        if dry_run:
+            print("\n" + "=" * 60)
+            print(text)
+            print("=" * 60)
+        else:
+            send_post(token, chat_id, text, images)
+        state.add_history(kind, title, slot, text)
+        state.bump(kind)
+
+    model_posted = False
+    picked = None
+
+    if slot == "morning" and state.last_model_date != today:
+        picked = pick_model(llm, candidates)
+
+    if picked:
+        text = compose_model_post(llm, state, picked, prices)
+        cover = make_cover(
+            picked.get("name", "Новая модель"),
+            kicker="Новая модель",
+            palette=PALETTE,
+            footer=f"AI models · {human_date_msk()}",
+            name=f"ai_model_{today}",
+        )
+        deliver(text, [cover], "model", picked.get("name", "модель"))
+        state.set_model_date()
+        model_posted = True
+
+    if not model_posted:
+        text = compose_fact(llm, state, candidates)
+        if text:
+            cover = make_cover(
+                _cover_title(text),
+                kicker="Полезное",
+                palette=PALETTE,
+                footer=f"AI models · {human_date_msk()}",
+                name=f"ai_fact_{today}_{slot}",
+            )
+            deliver(text, [cover], "fact", _cover_title(text))
+        else:
+            deliver(compose_fallback(llm), [], "fallback", "новостей нет")
+
+    state.mark_seen([i.key for i in candidates])
+    state.save()
+    log.info("ai_models: done")
+    return None
+
+
+def _cover_title(text: str) -> str:
+    """First line of the post, stripped of tags — used as the cover headline."""
+    first = text.strip().split("\n", 1)[0]
+    first = first.replace("<b>", "").replace("</b>", "")
+    first = first.replace("<i>", "").replace("</i>", "")
+    return first[:90] or "Полезное"

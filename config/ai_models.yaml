@@ -1,0 +1,37 @@
+# Bot 1 — new AI models.
+# Morning (10:00 MSK) = model report if a genuinely new model exists, else a fact.
+# Evening (17:00 MSK) = always a fact.
+
+feeds:
+  - name: OpenAI
+    url: https://openai.com/news/rss.xml
+  - name: Google AI
+    url: https://blog.google/technology/ai/rss/
+  - name: DeepMind
+    url: https://deepmind.google/blog/rss.xml
+  - name: HuggingFace blog
+    url: https://huggingface.co/blog/feed.xml
+  - name: NVIDIA
+    url: https://blogs.nvidia.com/feed/
+  - name: Simon Willison
+    url: https://simonwillison.net/atom/everything/
+  - name: TechCrunch AI
+    url: https://techcrunch.com/category/artificial-intelligence/feed/
+  - name: VentureBeat AI
+    url: https://venturebeat.com/category/ai/feed/
+  - name: The Decoder
+    url: https://the-decoder.com/feed/
+  - name: MarkTechPost
+    url: https://www.marktechpost.com/feed/
+  - name: Latent Space
+    url: https://www.latent.space/feed
+  - name: Import AI
+    url: https://importai.substack.com/feed
+
+# Reddit is intentionally absent: it answers 429 to datacenter IPs, and GitHub
+# Actions runners are exactly that. collectors/reddit.py is kept for later.
+hn_queries:
+  - "new AI model release"
+  - "open weights model"
+  - "LLM release"
+  - "text to video model"
