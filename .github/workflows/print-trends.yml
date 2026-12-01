@@ -2,8 +2,8 @@ name: Print trends
 
 on:
   schedule:
-    - cron: "0 12 * * *"  # 15:00 MSK — what to print
-    - cron: "0 16 * * *"  # 19:00 MSK — what to sell
+    - cron: "5 12 * * *"  # 15:00 MSK — what to print
+    - cron: "5 16 * * *"  # 19:00 MSK — what to sell
   workflow_dispatch:
     inputs:
       slot:
@@ -45,7 +45,7 @@ jobs:
         run: |
           SLOT="${{ inputs.slot }}"
           if [ -z "$SLOT" ]; then
-            if [ "${{ github.event.schedule }}" = "0 12 * * *" ]; then
+            if [ "${{ github.event.schedule }}" = "5 12 * * *" ]; then
               SLOT=afternoon
             else
               SLOT=evening

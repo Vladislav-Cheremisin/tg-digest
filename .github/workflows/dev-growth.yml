@@ -2,10 +2,10 @@ name: Dev growth
 
 on:
   schedule:
-    - cron: "0 6 * * *"   # 09:00 MSK — market
-    - cron: "0 10 * * *"  # 13:00 MSK — resume
-    - cron: "0 15 * * *"  # 18:00 MSK — pet project
-    - cron: "0 12 * * 6"  # 15:00 MSK Saturday — resume nudge
+    - cron: "5 6 * * *"   # 09:00 MSK — market
+    - cron: "5 10 * * *"  # 13:00 MSK — resume
+    - cron: "5 15 * * *"  # 18:00 MSK — pet project
+    - cron: "5 12 * * 6"  # 15:00 MSK Saturday — resume nudge
   workflow_dispatch:
     inputs:
       slot:
@@ -49,9 +49,9 @@ jobs:
           SLOT="${{ inputs.slot }}"
           if [ -z "$SLOT" ]; then
             case "${{ github.event.schedule }}" in
-              "0 6 * * *")   SLOT=morning ;;
-              "0 10 * * *")  SLOT=midday ;;
-              "0 12 * * 6")  SLOT=nudge ;;
+              "5 6 * * *")   SLOT=morning ;;
+              "5 10 * * *")  SLOT=midday ;;
+              "5 12 * * 6")  SLOT=nudge ;;
               *)             SLOT=evening ;;
             esac
           fi

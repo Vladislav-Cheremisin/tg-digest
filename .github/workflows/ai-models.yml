@@ -2,8 +2,8 @@ name: AI models
 
 on:
   schedule:
-    - cron: "0 7 * * *"   # 10:00 MSK — morning
-    - cron: "0 14 * * *"  # 17:00 MSK — evening
+    - cron: "5 7 * * *"   # 10:00 MSK — morning
+    - cron: "5 14 * * *"  # 17:00 MSK — evening
   workflow_dispatch:
     inputs:
       slot:
@@ -45,7 +45,7 @@ jobs:
         run: |
           SLOT="${{ inputs.slot }}"
           if [ -z "$SLOT" ]; then
-            if [ "${{ github.event.schedule }}" = "0 7 * * *" ]; then
+            if [ "${{ github.event.schedule }}" = "5 7 * * *" ]; then
               SLOT=morning
             else
               SLOT=evening

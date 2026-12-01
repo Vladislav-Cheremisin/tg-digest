@@ -6,9 +6,9 @@ name: Demo tonight
 
 on:
   schedule:
-    - cron: "0 16 * * *"
-    - cron: "0 17 * * *"
-    - cron: "0 18 * * *"
+    - cron: "5 16 * * *"
+    - cron: "5 17 * * *"
+    - cron: "5 18 * * *"
   workflow_dispatch:
     inputs:
       round:
@@ -55,8 +55,8 @@ jobs:
           ROUND="${{ inputs.round }}"
           if [ -z "$ROUND" ]; then
             case "${{ github.event.schedule }}" in
-              "0 16 * * *") ROUND=1 ;;
-              "0 17 * * *") ROUND=2 ;;
+              "5 16 * * *") ROUND=1 ;;
+              "5 17 * * *") ROUND=2 ;;
               *)            ROUND=3 ;;
             esac
           fi
