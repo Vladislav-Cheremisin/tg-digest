@@ -14,7 +14,7 @@ from ..image import make_cover
 from ..state import State
 from ..telegram import send_post
 from ..utils import human_date_msk, log, today_msk
-from ..write import ADDRESS_RULE, LLM, clean_post, fit_length
+from ..write import ADDRESS_RULE, INTRO_RULES, LLM, clean_post, fit_length
 
 BOT = "print_trends"
 PALETTE = "print_trends"
@@ -140,10 +140,51 @@ def compose_idea(llm: LLM, state: State) -> str:
     return fit_length(clean_post(raw), 990)
 
 
+SCHEDULE = (
+    "15:00 — что сейчас модно печатать, со ссылками на модели. "
+    "19:00 — что из этого реально продаётся и по какой цене."
+)
+
+INTRO_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{INTRO_RULES}"
+
+
+def compose_intro(llm: LLM) -> str:
+    user = f"""Сегодня {human_date_msk()}.
+Твоё расписание: {SCHEDULE}
+Читатель живёт в частном доме, играет в страйкбол, умеет моделировать в Tripo.
+Напиши первое сообщение — знакомство."""
+    raw = llm.chat(
+        [{"role": "system", "content": INTRO_SYSTEM}, {"role": "user", "content": user}],
+        temperature=0.95,
+        max_tokens=1300,
+    )
+    return fit_length(clean_post(raw), 990)
+
+
+def _run_intro(state: State, dry_run: bool) -> None:
+    llm = LLM(os.environ.get("DEEPSEEK_API_KEY", "").strip())
+    text = compose_intro(llm)
+    cover = make_cover(
+        _cover_title(text), kicker="Знакомство", palette=PALETTE,
+        footer=f"print trends · {human_date_msk()}", name="print_intro",
+    )
+    if dry_run:
+        print(text)
+    else:
+        token, chat_id = notify.prepare(state, dry_run)
+        send_post(token, chat_id, text, [cover])
+    state.add_history("intro", "знакомство", "hello", text)
+    state.save()
+
+
 def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | None:
     cfg = load_config(BOT)
     state = State(BOT, dry_run)
     log.info("print_trends: slot=%s dry_run=%s", slot, dry_run)
+
+    if slot in ("hello", "intro"):
+        _run_intro(state, dry_run)
+        return None
 
     data = gather(cfg)
     fresh = [m for m in data["models"] if not state.is_seen(m["url"])]
