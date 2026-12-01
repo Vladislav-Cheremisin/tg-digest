@@ -1,0 +1,36 @@
+{
+  "chat_id": "530512766",
+  "daily": {
+    "2026-12-01": {
+      "facts": 0,
+      "kinds": [
+        "trend"
+      ],
+      "models": 0
+    }
+  },
+  "history": [
+    {
+      "at": "2026-12-01T16:25:52+00:00",
+      "date": "2026-12-01",
+      "kind": "trend",
+      "slot": "afternoon",
+      "summary": "<b>Смотри, что сейчас массово сходит с принтеров: шарнирные драконы и флекси-звери</b>\n\nДракон <a href=\"https://www.printables.com/model/835659\">Water Dragon</a> — почти 10к лайков и 135к скачиваний, это уже не тренд, а эпидемия. Печатается за ночь, шевелится как живой и выглядит дороже, чем стоит. Рядом <a href=\"https://www.printables.com/model/843199\">Bone Dragon</a> — тот же кайф, но злее.\n\nИз ",
+      "title": "Смотри, что сейчас массово сходит с принтеров: шарнирные драконы и флекси-звери"
+    }
+  ],
+  "seen": [
+    "https://www.printables.com/model/835659",
+    "https://www.printables.com/model/1202776",
+    "https://www.printables.com/model/1508863",
+    "https://www.printables.com/model/1415173",
+    "https://www.printables.com/model/843199",
+    "https://www.printables.com/model/505062",
+    "https://www.printables.com/model/980912",
+    "https://www.printables.com/model/1620600",
+    "https://www.printables.com/model/449572",
+    "https://www.printables.com/model/1544212",
+    "https://www.printables.com/model/1473064",
+    "https://www.printables.com/model/1616624"
+  ]
+}
