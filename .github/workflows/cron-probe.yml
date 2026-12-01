@@ -1,0 +1,21 @@
+name: Cron probe
+
+# Временный диагностический workflow: только schedule, ничего больше.
+# Если он не срабатывает — проблема в планировщике репозитория, а не в ботах.
+# Удалить после проверки.
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping
+        run: |
+          echo "scheduler fired at $(date -u +%Y-%m-%dT%H:%M:%SZ)"
