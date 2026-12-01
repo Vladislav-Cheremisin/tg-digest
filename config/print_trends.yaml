@@ -1,0 +1,23 @@
+# Bot 3 — 3D printing trends.
+# 15:00 MSK what to print, 19:00 MSK what to sell.
+
+# Printables search topics. They are broad on purpose: the bot wants the
+# current wave, not one niche.
+topics:
+  - flexi
+  - articulated
+  - "phone stand"
+  - organizer
+  - planter
+  - "desk organizer"
+  - cosplay
+  - keychain
+  - airsoft
+  - "home improvement"
+
+days: 120
+
+# All3DP (403) and 3dprintingindustry (timeouts) were dropped after testing.
+feeds:
+  - name: Prusa Blog
+    url: https://blog.prusa3d.com/feed/

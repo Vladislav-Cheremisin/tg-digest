@@ -1,0 +1,318 @@
+"""Bot 2 — career growth for a senior frontend developer moving into backend.
+
+09:00 — market movement + technologies worth learning + a course link
+13:00 — resume advice built on the morning analysis
+18:00 — a pet project that closes the gap
+"""
+
+from __future__ import annotations
+
+import os
+
+from .. import collectors
+from ..config import load_config, telegram_creds
+from ..image import make_cover
+from ..state import State
+from ..telegram import send_post
+from ..utils import human_date_msk, log, today_msk
+from ..write import LLM, clean_post, fit_length, parse_json
+
+BOT = "dev_growth"
+PALETTE = "dev_growth"
+
+ANALYST_SYSTEM = """Ты карьерный аналитик рынка разработки в России и на удалёнке.
+Читатель — senior frontend-разработчик, который постепенно уходит в бэкенд и хочет
+оставаться дорогим специалистом.
+
+По данным ниже определи:
+1. Куда движется рынок (коротко, по фактам из цифр, без общих слов).
+2. Один-два конкретных навыка/технологии, которые сейчас усиливают такого человека.
+
+Отвечай строго JSON:
+{"market_takeaway": "3-4 предложения с опорой на цифры",
+ "focus": [{"name": "название технологии", "why": "почему именно сейчас",
+            "search": "поисковый запрос для YouTube"}]}
+Не более двух элементов в focus. Если данные скудные — опирайся на общее знание рынка,
+но не выдумывай конкретные проценты."""
+
+MORNING_SYSTEM = """Ты пишешь утренний пост для личного Telegram-канала senior-разработчика.
+Стиль: сухо, по делу, как пишет умный коллега. Без «в современном мире IT».
+
+Формат: только готовый пост, HTML-теги <b>, <i>, <a href="...">. Без Markdown и ```.
+Длина 700–950 символов.
+
+Структура:
+1. Заголовок (<b>) про состояние рынка.
+2. 2–3 предложения с цифрами: что растёт, что падает.
+3. «<b>Что учить:</b>» — 1–2 технологии, по одному предложению почему.
+4. Ссылки на видео-курсы (если переданы) в формате «▶ Название (длительность)».
+5. Одна строка-вывод: что это даёт читателю.
+
+Не повторяй темы из истории публикаций."""
+
+RESUME_SYSTEM = """Ты карьерный консультант, который правит резюме senior-разработчиков.
+Читатель — senior frontend, идёт в бэкенд, целится в высокооплачиваемые вакансии.
+
+Формат: только готовый пост, HTML-теги <b>, <i>, <a href="...">. Без Markdown.
+Длина 600–900 символов.
+
+Структура:
+1. Заголовок (<b>) — одна конкретная правка, которая повысит отклик.
+2. 1–2 предложения «что не так» и «как переписать».
+3. Готовый пример формулировки (можно <i>курсивом</i>).
+4. Одна строка про то, что рекрутер ищет в этом блоке.
+
+Если резюме передано — опирайся на него. Если нет — давай совет по типовому
+senior-резюме и упомяни, что для точной правки нужно прислать текст."""
+
+PROJECT_SYSTEM = """Ты придумываешь пет-проекты, которые senior-разработчик может собрать
+за один вечер и которые реально усиливают портфолио под текущий рынок.
+
+Формат: только готовый пост, HTML-теги <b>, <i>. Без Markdown. Длина 600–900 символов.
+
+Структура:
+1. Заголовок (<b>) — название проекта.
+2. Одно предложение: какую боль решает.
+3. «<b>Стек:</b>» — 3–4 пункта через запятую.
+4. «<b>Шаги:</b>» — 3 коротких шага, чтобы уложиться в вечер.
+5. «<b>Что докажет:</b>» — какое требование рынка закрывает.
+
+Проект должен быть полезен лично читателю или его окружению, а не «ещё один todo»."""
+
+JOKE_SYSTEM = """Ты пишешь короткую ироничную заметку про рынок разработки.
+Формат: только текст, HTML <b>, <i>. 300–500 символов. Без Markdown.
+Это должна быть шутка или абсурдная, но узнаваемая ситуация — не мотивация."""
+
+
+# ------------------------------------------------------------------ collectors
+def gather(cfg: dict) -> dict:
+    snapshot = collectors.habr.market_snapshot(cfg.get("queries", []))
+    npm_rows = collectors.npm.growth(cfg.get("npm_packages", []))
+    articles = collectors.rss.collect(cfg.get("feeds", []), per_feed=3)
+    hn_items = collectors.hn.collect(cfg.get("hn_queries", []), hours=48, per_query=6)
+    return {
+        "snapshot": snapshot,
+        "npm": npm_rows,
+        "articles": articles,
+        "hn": hn_items,
+    }
+
+
+def _market_diff(snapshot: dict, previous: dict) -> str:
+    if not previous:
+        return "(первый замер, сравнивать не с чем)"
+    lines = []
+    for query, data in snapshot.items():
+        old = previous.get(query, {}).get("fresh", 0)
+        new = data.get("fresh", 0)
+        salary = data.get("median_salary") or 0
+        salary_part = f", медиана {salary:,} ₽" if salary else ""
+        if old:
+            lines.append(f"{query}: {old} -> {new} свежих вакансий{salary_part}")
+        else:
+            lines.append(f"{query}: {new} свежих вакансий{salary_part}")
+    return "\n".join(lines)
+
+
+def _npm_block(rows: list[dict]) -> str:
+    top = rows[:6]
+    bottom = rows[-4:]
+
+    def fmt(row):
+        return (
+            f"{row['package']}: {row['delta_pct']:+.1f}% к прошлой неделе "
+            f"(отклонение от рынка {row['rel_pct']:+.1f} п.п., {row['current']:,} загрузок)"
+        )
+
+    return "Растут сильнее рынка:\n" + "\n".join(fmt(r) for r in top) + \
+           "\nРастут слабее рынка:\n" + "\n".join(fmt(r) for r in bottom)
+
+
+def _headlines(items, limit: int = 8) -> str:
+    return "\n".join(f"- {item.title} ({item.url})" for item in items[:limit]) or "(нет)"
+
+
+# -------------------------------------------------------------------- compose
+def analyze(llm: LLM, data: dict, previous: dict) -> dict:
+    user = f"""Данные рынка (Хабр Карьера, количество вакансий и медианная зарплата):
+{_market_diff(data['snapshot'], previous)}
+
+npm-загрузки за неделю, изменение к прошлой:
+{_npm_block(data['npm'])}
+
+Обсуждаемое за сутки:
+{_headlines(data['hn'] + data['articles'])}
+
+Верни JSON."""
+    raw = llm.chat(
+        [{"role": "system", "content": ANALYST_SYSTEM}, {"role": "user", "content": user}],
+        temperature=0.4,
+        max_tokens=800,
+        json_mode=True,
+    )
+    parsed = parse_json(raw)
+    if not parsed.get("focus"):
+        parsed["focus"] = [{"name": "TypeScript на бэкенде", "why": "самый частый мост из frontend в backend",
+                            "search": "typescript backend курс"}]
+    return parsed
+
+
+def compose_morning(llm, state, analysis: dict, videos: dict) -> str:
+    video_block = "\n".join(
+        f"- {name}: {vid['title']} ({vid['length']}) {vid['url']}"
+        for name, vid in videos.items()
+    ) or "(видео не найдены)"
+    user = f"""Дата: {human_date_msk()}.
+Вывод по рынку: {analysis.get('market_takeaway')}
+Технологии: {analysis.get('focus')}
+Видео-курсы:
+{video_block}
+
+Что уже публиковалось (не повторяйся):
+{state.recent_blocks(12)}
+
+Сделай утренний пост."""
+    raw = llm.chat(
+        [{"role": "system", "content": MORNING_SYSTEM}, {"role": "user", "content": user}],
+        temperature=0.9,
+        max_tokens=1200,
+    )
+    return fit_length(clean_post(raw), 990)
+
+
+def compose_resume(llm, state, focus: list, resume: str) -> str:
+    user = f"""Дата: {human_date_msk()}.
+Утренние рекомендации по технологиям: {focus}
+Резюме (может быть пустым):
+{resume[:4000] or "(не передано)"}
+
+Что уже публиковалось (не повторяйся):
+{state.recent_blocks(12)}
+
+Сделай пост с правкой резюме."""
+    raw = llm.chat(
+        [{"role": "system", "content": RESUME_SYSTEM}, {"role": "user", "content": user}],
+        temperature=0.9,
+        max_tokens=1100,
+    )
+    return fit_length(clean_post(raw), 990)
+
+
+def compose_project(llm, state, focus: list) -> str:
+    user = f"""Дата: {human_date_msk()}.
+Технологии, которые читатель сейчас качает: {focus}
+
+Что уже публиковалось (не повторяйся):
+{state.recent_blocks(12)}
+
+Придумай пет-проект на вечер."""
+    raw = llm.chat(
+        [{"role": "system", "content": PROJECT_SYSTEM}, {"role": "user", "content": user}],
+        temperature=1.05,
+        max_tokens=1100,
+    )
+    return fit_length(clean_post(raw), 990)
+
+
+def compose_joke(llm, state) -> str:
+    user = f"История публикаций: {state.recent_blocks(8)}\nНапиши заметку."
+    raw = llm.chat(
+        [{"role": "system", "content": JOKE_SYSTEM}, {"role": "user", "content": user}],
+        temperature=1.15,
+        max_tokens=600,
+    )
+    return fit_length(clean_post(raw), 990)
+
+
+# ------------------------------------------------------------------------ run
+def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | None:
+    cfg = load_config(BOT)
+    state = State(BOT, dry_run)
+    log.info("dev_growth: slot=%s dry_run=%s", slot, dry_run)
+
+    data = gather(cfg)
+
+    api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+    if collect_only or not api_key:
+        print("MARKET:", data["snapshot"])
+        print("\nNPM:")
+        for row in data["npm"][:10]:
+            print(f"  {row['package']}: {row['delta_pct']:+.1f}%")
+        print("\nHEADLINES:")
+        print(_headlines(data["hn"] + data["articles"], 12))
+        return None
+
+    llm = LLM(api_key)
+    token = chat_id = ""
+    if not dry_run:
+        token, chat_id = telegram_creds()
+
+    def deliver(text: str, images, kind: str, title: str) -> None:
+        if dry_run:
+            print("\n" + "=" * 60)
+            print(text)
+            print("=" * 60)
+        else:
+            send_post(token, chat_id, text, images)
+        state.add_history(kind, title, slot, text)
+        state.bump(kind)
+
+    day = state.today()
+
+    if slot in ("morning", "market"):
+        analysis = analyze(llm, data, state.data.get("last_market", {}))
+        videos = {}
+        for item in analysis.get("focus", [])[:2]:
+            found = collectors.youtube.search_videos(
+                item.get("search") or f"{item.get('name')} курс", limit=1
+            )
+            if found:
+                videos[item["name"]] = found[0]
+
+        text = compose_morning(llm, state, analysis, videos)
+        cover = make_cover(
+            _cover_title(text), kicker="Рынок", palette=PALETTE,
+            footer=f"dev growth · {human_date_msk()}", name=f"dev_market_{today_msk()}",
+        )
+        deliver(text, [cover], "market", _cover_title(text))
+
+        day["focus"] = [item["name"] for item in analysis.get("focus", [])]
+        state.data["last_market"] = data["snapshot"]
+        state.save()
+        return None
+
+    if slot in ("midday", "resume"):
+        focus = day.get("focus", [])
+        resume = os.environ.get("RESUME_TEXT", "").strip()
+        text = compose_resume(llm, state, focus, resume)
+        cover = make_cover(
+            _cover_title(text), kicker="Резюме", palette=PALETTE,
+            footer=f"dev growth · {human_date_msk()}", name=f"dev_resume_{today_msk()}",
+        )
+        deliver(text, [cover], "resume", _cover_title(text))
+        state.save()
+        return None
+
+    # evening
+    focus = day.get("focus", [])
+    if focus:
+        text = compose_project(llm, state, focus)
+        kind, kicker, name = "project", "Пет-проект", f"dev_project_{today_msk()}"
+    else:
+        text = compose_joke(llm, state)
+        kind, kicker, name = "joke", "Смешное", f"dev_joke_{today_msk()}"
+
+    cover = make_cover(
+        _cover_title(text), kicker=kicker, palette=PALETTE,
+        footer=f"dev growth · {human_date_msk()}", name=name,
+    )
+    deliver(text, [cover], kind, _cover_title(text))
+    state.save()
+    return None
+
+
+def _cover_title(text: str) -> str:
+    first = text.strip().split("\n", 1)[0]
+    for tag in ("<b>", "</b>", "<i>", "</i>"):
+        first = first.replace(tag, "")
+    return first[:90] or "Развитие"

@@ -57,6 +57,35 @@ def http_json(url: str, **kwargs) -> dict | list:
     return http_get(url, **kwargs).json()
 
 
+def requests_post(
+    url: str,
+    json: dict | None = None,
+    headers: dict | None = None,
+    timeout: int = DEFAULT_TIMEOUT,
+    retries: int = 2,
+) -> dict:
+    """POST returning parsed JSON, with the same defensive retry policy."""
+    hdrs = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    if headers:
+        hdrs.update(headers)
+
+    last_error = ""
+    for attempt in range(retries):
+        try:
+            resp = requests.post(url, json=json, headers=hdrs, timeout=timeout)
+            if resp.status_code in (429, 500, 502, 503, 504):
+                last_error = f"HTTP {resp.status_code}"
+                time.sleep(1.5 * (attempt + 1))
+                continue
+            resp.raise_for_status()
+            return resp.json()
+        except Exception as exc:  # noqa: BLE001
+            last_error = f"{type(exc).__name__}: {exc}"
+            time.sleep(1.5 * (attempt + 1))
+
+    raise RuntimeError(f"POST {url} failed: {last_error}")
+
+
 def sha1(text: str) -> str:
     return hashlib.sha1(text.strip().lower().encode("utf-8")).hexdigest()[:16]
 

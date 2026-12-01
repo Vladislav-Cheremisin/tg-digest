@@ -1,5 +1,15 @@
 """Collectors. Each one is defensive: a broken source never kills the run."""
 
-from . import hn, huggingface, openrouter, reddit, rss
+from . import habr, hn, huggingface, npm, openrouter, printables, reddit, rss, youtube
 
-__all__ = ["hn", "huggingface", "openrouter", "reddit", "rss"]
+__all__ = [
+    "habr",
+    "hn",
+    "huggingface",
+    "npm",
+    "openrouter",
+    "printables",
+    "reddit",
+    "rss",
+    "youtube",
+]

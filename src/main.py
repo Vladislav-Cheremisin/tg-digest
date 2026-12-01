@@ -5,17 +5,19 @@ from __future__ import annotations
 import argparse
 import logging
 
-from .bots import ai_models
+from .bots import ai_models, dev_growth, print_trends
 
 BOTS = {
     "ai_models": ai_models,
+    "dev_growth": dev_growth,
+    "print_trends": print_trends,
 }
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="tg-digest")
     parser.add_argument("--bot", required=True, choices=sorted(BOTS))
-    parser.add_argument("--slot", default="", help="morning | evening | (empty)")
+    parser.add_argument("--slot", default="", help="morning | midday | evening | ...")
     parser.add_argument("--dry-run", action="store_true", help="print instead of sending")
     parser.add_argument("--collect-only", action="store_true", help="only list candidates")
     args = parser.parse_args(argv)

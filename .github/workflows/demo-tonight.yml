@@ -1,0 +1,111 @@
+# One-off launch rehearsal: runs every bot's slots back to back tonight.
+# 19:00 / 20:00 / 21:00 MSK = 16:00 / 17:00 / 18:00 UTC.
+# Self-disables after 2026-12-01 — delete this file once the demo is done.
+
+name: Demo tonight
+
+on:
+  schedule:
+    - cron: "0 16 * * *"
+    - cron: "0 17 * * *"
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+    inputs:
+      round:
+        description: "1 | 2 | 3"
+        required: true
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: demo-tonight
+  cancel-in-progress: false
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Fonts
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-dejavu-core
+
+      - name: Dependencies
+        run: pip install -r requirements.txt
+
+      - name: Plan
+        id: plan
+        run: |
+          ROUND="${{ inputs.round }}"
+          if [ -z "$ROUND" ]; then
+            case "${{ github.event.schedule }}" in
+              "0 16 * * *") ROUND=1 ;;
+              "0 17 * * *") ROUND=2 ;;
+              *)            ROUND=3 ;;
+            esac
+          fi
+          SKIP=0
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%F)" != "2026-12-01" ]; then
+            SKIP=1
+          fi
+          echo "round=$ROUND" >> "$GITHUB_OUTPUT"
+          echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
+          echo "round=$ROUND skip=$SKIP"
+
+      - name: Run round ${{ steps.plan.outputs.round }}
+        if: steps.plan.outputs.skip == '0'
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          AI_BOT_TOKEN: ${{ secrets.AI_BOT_TOKEN }}
+          AI_BOT_CHAT: ${{ secrets.AI_BOT_CHAT }}
+          DEV_BOT_TOKEN: ${{ secrets.DEV_BOT_TOKEN }}
+          DEV_BOT_CHAT: ${{ secrets.DEV_BOT_CHAT }}
+          PRINT_BOT_TOKEN: ${{ secrets.PRINT_BOT_TOKEN }}
+          PRINT_BOT_CHAT: ${{ secrets.PRINT_BOT_CHAT }}
+          RESUME_TEXT: ${{ secrets.RESUME_TEXT }}
+          ROUND: ${{ steps.plan.outputs.round }}
+        run: |
+          run_bot() {
+            echo "::group::$1 / $2"
+            TG_TOKEN="$3" TG_CHAT_ID="$4" python -m src.main --bot "$1" --slot "$2" \
+              || echo "::warning title=bot failed::$1 $2"
+            echo "::endgroup::"
+          }
+
+          case "$ROUND" in
+            1)
+              run_bot ai_models morning "$AI_BOT_TOKEN" "$AI_BOT_CHAT"
+              run_bot dev_growth morning "$DEV_BOT_TOKEN" "$DEV_BOT_CHAT"
+              run_bot print_trends afternoon "$PRINT_BOT_TOKEN" "$PRINT_BOT_CHAT"
+              ;;
+            2)
+              run_bot ai_models evening "$AI_BOT_TOKEN" "$AI_BOT_CHAT"
+              run_bot dev_growth midday "$DEV_BOT_TOKEN" "$DEV_BOT_CHAT"
+              run_bot print_trends evening "$PRINT_BOT_TOKEN" "$PRINT_BOT_CHAT"
+              ;;
+            *)
+              run_bot dev_growth evening "$DEV_BOT_TOKEN" "$DEV_BOT_CHAT"
+              ;;
+          esac
+
+      - name: Persist state
+        if: always()
+        run: |
+          mkdir -p state
+          git config user.name "tg-digest"
+          git config user.email "tg-digest@users.noreply.github.com"
+          git add state
+          if git diff --cached --quiet; then
+            echo "state unchanged"
+          else
+            git commit -m "state: demo $(date -u +%Y-%m-%dT%H:%M)"
+            git push
+          fi

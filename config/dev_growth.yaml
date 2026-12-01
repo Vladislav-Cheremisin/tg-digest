@@ -1,0 +1,46 @@
+# Bot 2 — career growth.
+# 09:00 MSK market + tech + course, 13:00 MSK resume, 18:00 MSK pet project.
+
+queries:
+  - frontend
+  - react
+  - typescript
+  - node.js
+  - backend
+  - go
+
+# Week-over-week npm downloads: an objective adoption signal.
+npm_packages:
+  - react
+  - vue
+  - svelte
+  - next
+  - nuxt
+  - "@angular/core"
+  - typescript
+  - tailwindcss
+  - zustand
+  - "@tanstack/react-query"
+  - zod
+  - vite
+  - vitest
+  - prisma
+  - drizzle-orm
+  - hono
+  - fastify
+  - "@nestjs/core"
+  - openai
+  - ai
+
+feeds:
+  - name: Habr
+    url: https://habr.com/ru/rss/articles/?fl=ru
+  - name: dev.to frontend
+    url: https://dev.to/feed/tag/frontend
+  - name: dev.to node
+    url: https://dev.to/feed/tag/node
+
+hn_queries:
+  - "who is hiring"
+  - "typescript"
+  - "backend engineering"
