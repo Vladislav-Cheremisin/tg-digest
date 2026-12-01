@@ -99,6 +99,20 @@ class State:
         daily = self.data.setdefault("daily", {})
         return daily.setdefault(today_msk(), {"models": 0, "facts": 0, "kinds": []})
 
+    def slot_done(self, slot: str) -> bool:
+        """True if this slot already produced a post today.
+
+        Guards against duplicates when both the external ping and GitHub's own
+        cron fire for the same slot.
+        """
+        return slot in self.today().get("slots", [])
+
+    def mark_slot(self, slot: str) -> None:
+        day = self.today()
+        slots = day.setdefault("slots", [])
+        if slot not in slots:
+            slots.append(slot)
+
     def bump(self, kind: str) -> None:
         day = self.today()
         day["kinds"].append(kind)

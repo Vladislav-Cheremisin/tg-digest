@@ -27,6 +27,7 @@ if (-not (Test-Path $File)) {
 
 $allowed = @(
     "DEEPSEEK_API_KEY",
+    "SCHEDULE_TOKEN",
     "AI_BOT_TOKEN", "AI_BOT_CHAT",
     "DEV_BOT_TOKEN", "DEV_BOT_CHAT",
     "PRINT_BOT_TOKEN", "PRINT_BOT_CHAT"

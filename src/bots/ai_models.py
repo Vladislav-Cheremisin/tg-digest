@@ -377,6 +377,10 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
         _run_intro(state, dry_run)
         return None
 
+    if state.slot_done(slot):
+        log.info("ai_models: slot %s already delivered today, skipping", slot)
+        return None
+
     items = collect(cfg)
     candidates = select_candidates(items, state)
     log.info("ai_models: %d candidates after filtering", len(candidates))
@@ -403,6 +407,7 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
             send_post(token, chat_id, text, images)
         state.add_history(kind, title, slot, text)
         state.bump(kind)
+        state.mark_slot(slot)
 
     model_posted = False
     picked = None

@@ -306,6 +306,10 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
         _run_intro(state, dry_run)
         return None
 
+    if state.slot_done(slot):
+        log.info("dev_growth: slot %s already delivered today, skipping", slot)
+        return None
+
     data = gather(cfg)
 
     api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
@@ -330,6 +334,7 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
             send_post(token, chat_id, text, images)
         state.add_history(kind, title, slot, text)
         state.bump(kind)
+        state.mark_slot(slot)
 
     day = state.today()
 

@@ -186,6 +186,10 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
         _run_intro(state, dry_run)
         return None
 
+    if state.slot_done(slot):
+        log.info("print_trends: slot %s already delivered today, skipping", slot)
+        return None
+
     data = gather(cfg)
     fresh = [m for m in data["models"] if not state.is_seen(m["url"])]
     data["models"] = fresh or data["models"]
@@ -216,6 +220,7 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
             send_post(token, chat_id, text, [cover])
         state.add_history(kind, title, slot, text)
         state.bump(kind)
+        state.mark_slot(slot)
 
     if slot in ("afternoon", "trend"):
         text = compose_trend(llm, state, data)
