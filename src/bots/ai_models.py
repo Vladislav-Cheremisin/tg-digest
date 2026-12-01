@@ -46,6 +46,22 @@ CLASSIFY_SYSTEM = """Ты аналитик рынка ИИ. Твоя задач�
 - новые версии тулинга (IDE, SDK, плагины), не являющиеся моделями,
 - бенчмарки и датасеты.
 
+ПРИОРИТЕТ (важно):
+Если в один день вышло несколько значимых моделей, выбирай ту, что сильнее
+меняет рынок. Порядок такой:
+1. Флагманы крупных лабораторий: OpenAI (GPT), Google/DeepMind (Gemini),
+   Anthropic (Claude), Meta (Llama), xAI (Grok).
+2. Сильные открытые лаборатории: DeepSeek, Qwen, Mistral, Moonshot (Kimi),
+   Z.ai (GLM), MiniMax, Microsoft, NVIDIA.
+3. Специализированные и нишевые модели: 3D, аудио, узкие домены.
+
+Пример: вышли новая GPT и новая DeepSeek в один день — рассказывай про GPT,
+DeepSeek упомяни одной строкой, если уместно. Обратный случай — только если
+модель второго уровня реально сильнее по сути, а не по шуму.
+
+score — насколько модель меняет рынок для разработчика (0-10), а не насколько
+она «интересная».
+
 Классы (kind): text, image, video, 3d, code, audio, multimodal.
 
 Отвечай строго JSON:
@@ -79,7 +95,9 @@ WRITE_RULES = """Формат ответа — только готовый по�
 - Любой термин или бенчмарк расшифровывай в двух словах по-человечески.
 - Не выдумывай точные цифры. Если чисел нет — оценивай качественно
   («на уровне топовых моделей класса», «заметно дороже конкурентов»).
-- Никаких простыней из цифр: сначала мысль, потом факт."""
+- Никаких простыней из цифр: сначала мысль, потом факт.
+- Если в тот же день вышло несколько моделей — говори про главную,
+  остальные упомяни одной строкой."""
 
 FACT_RULES = """Формат: только готовый пост. HTML-теги <b>, <i>, <a href="...">. Без Markdown и ```.
 Длина 600–900 символов. Один пост — одна мысль.
@@ -145,6 +163,33 @@ def select_candidates(items: list[Item], state: State, cap: int = 30) -> list[It
 
 
 # ------------------------------------------------------------------- classify
+# Deterministic tie-break: a flagship lab outranks a smaller one even if the
+# model's own significance score is similar.
+TIER_BONUS = {
+    "openai": 1.0, "google": 1.0, "deepmind": 1.0, "anthropic": 1.0,
+    "meta": 1.0, "xai": 1.0,
+    "deepseek": 0.5, "qwen": 0.5, "alibaba": 0.5, "mistral": 0.5,
+    "moonshot": 0.5, "kimi": 0.5, "z.ai": 0.5, "zai": 0.5, "minimax": 0.5,
+    "microsoft": 0.5, "nvidia": 0.5,
+}
+
+
+def _tier_bonus(vendor: str) -> float:
+    name = (vendor or "").lower().replace(" ", "").replace("-", "")
+    for key, bonus in TIER_BONUS.items():
+        if key.replace("-", "") in name:
+            return bonus
+    return 0.0
+
+
+def _rank(model: dict) -> float:
+    try:
+        score = float(model.get("score", 0))
+    except (TypeError, ValueError):
+        score = 0.0
+    return score + _tier_bonus(str(model.get("vendor", "")))
+
+
 def pick_model(llm: LLM, candidates: list[Item]) -> dict | None:
     if not candidates:
         return None
@@ -167,10 +212,9 @@ def pick_model(llm: LLM, candidates: list[Item]) -> dict | None:
         log.info("ai_models: no genuine model releases")
         return None
 
-    best_n = data.get("best_n")
-    chosen = next((m for m in models if m.get("n") == best_n), None)
-    if chosen is None:
-        chosen = sorted(models, key=lambda m: m.get("score", 0), reverse=True)[0]
+    # Rank by significance plus a fixed bonus for flagship labs, so a GPT
+    # release wins over a same-day release from a smaller vendor.
+    chosen = sorted(models, key=_rank, reverse=True)[0]
 
     index = int(chosen.get("n", 0)) - 1
     if not 0 <= index < len(candidates):
