@@ -159,6 +159,10 @@ def _send_single(token: str, chat_id: str, text: str, images: list[Path] | None 
         log.info("telegram: sent %d photo(s) with caption (%d chars)", len(images), len(text))
         return
 
-    _album(token, chat_id, images)
+    # A media group needs 2+ items, so a single photo goes as a plain photo.
+    if len(images) == 1:
+        _photo(token, chat_id, images[0])
+    else:
+        _album(token, chat_id, images)
     send_message(token, chat_id, text)
     log.info("telegram: sent %d photo(s) + text message (%d chars)", len(images), len(text))

@@ -64,12 +64,14 @@ score — насколько модель меняет рынок для раз�
 
 Классы (kind): text, image, video, 3d, code, audio, multimodal.
 
+Верни ВСЕ модели, которые реально вышли за этот период, а не только одну.
+Сверху — самые значимые.
+
 Отвечай строго JSON:
 {"models": [{"n": 1, "name": "Точное название", "vendor": "Компания",
-"kind": "text", "why": "чем выделяется, 1 предложение", "score": 8}],
- "best_n": 1}
+"kind": "text", "why": "чем выделяется, 1 предложение", "score": 8}]}
 
-score — насколько это значимо для разработчика (0-10). Если моделей нет — {"models": [], "best_n": null}."""
+score — насколько это значимо для разработчика (0-10). Если моделей нет — {"models": []}."""
 
 # Neutral fallback used when the PERSONA_AI secret is absent. The real voice
 # lives only in GitHub Secrets, not in this public repository.
@@ -80,16 +82,17 @@ WRITE_RULES = """Формат ответа — только готовый по�
 Разметка: только HTML-теги <b>, <i>, <a href="...">. Никакого Markdown, никаких ```,
 никаких заголовков через #. Длина 700–950 символов. Максимум 1–2 эмодзи.
 
-Как строить пост:
-1. Заголовок одной строкой (<b>), без пафоса и без «прорыва».
-2. Что это за модель и для чего она нужна — 2–3 предложения человеческим языком.
-   Не перечисляй характеристики, а объясни смысл: что она умеет такого, чего не умели до неё.
-3. Что хорошо, что плохо — живыми фразами, а не сухим списком.
-4. Цена — по-человечески: сколько за миллион токенов и на что это похоже в реальности
-   («примерно как N запросов к такой-то задаче»). Если данных нет — так и скажи.
-5. Сравнение с 2–3 конкурентами того же класса — по одному предложению на каждого:
-   быстрее, дешевле или удобнее и почему.
-6. Ссылка на источник.
+Как строить пост-дайджест:
+1. Заголовок одной строкой (<b>) — сколько моделей вышло и про какую главная.
+2. Главная модель (первая в списке) — самый подробный блок: что это, для чего,
+   чем лучше предыдущей, что хорошо, что плохо. Человеческим языком.
+3. Остальные модели — по 1–2 строки: название, для чего, кому пригодится, цена.
+4. Цена главной модели — по-человечески: сколько за миллион токенов и на что это
+   похоже в реальности. Если данных нет — так и скажи.
+5. Сравнение главной модели с 2–3 конкурентами класса — по одному предложению.
+6. Ссылки на источники.
+
+Если модель одна — обычный подробный разбор, без списка.
 
 Жёсткие правила:
 - Любой термин или бенчмарк расшифровывай в двух словах по-человечески.
@@ -190,9 +193,15 @@ def _rank(model: dict) -> float:
     return score + _tier_bonus(str(model.get("vendor", "")))
 
 
-def pick_model(llm: LLM, candidates: list[Item]) -> dict | None:
+def pick_models(llm: LLM, candidates: list[Item], limit: int = 3) -> list[dict]:
+    """Все значимые релизы за день, от самого влиятельного к остальным.
+
+    Мусор отсекается дважды: классификатор уже отбрасывает файнтюны и обзоры,
+    а здесь остаются только «топовые и около того» — по значимости и уровню
+    лаборатории.
+    """
     if not candidates:
-        return None
+        return []
     lines = "\n".join(
         f"{n}. [{item.source}] {item.title} — {item.summary[:180]}"
         for n, item in enumerate(candidates, start=1)
@@ -203,69 +212,92 @@ def pick_model(llm: LLM, candidates: list[Item]) -> dict | None:
             {"role": "user", "content": f"Кандидаты:\n{lines}\n\nВерни JSON."},
         ],
         temperature=0.2,
-        max_tokens=900,
+        max_tokens=1100,
         json_mode=True,
     )
     data = parse_json(answer)
     models = [m for m in data.get("models", []) if isinstance(m, dict)]
     if not models:
         log.info("ai_models: no genuine model releases")
-        return None
+        return []
 
-    # Rank by significance plus a fixed bonus for flagship labs, so a GPT
-    # release wins over a same-day release from a smaller vendor.
-    chosen = sorted(models, key=_rank, reverse=True)[0]
+    ranked = sorted(models, key=_rank, reverse=True)
+    picked: list[dict] = []
+    for model in ranked:
+        try:
+            score = float(model.get("score", 0))
+        except (TypeError, ValueError):
+            score = 0.0
+        flagship = _tier_bonus(str(model.get("vendor", ""))) >= 1.0
+        if score < 5 and not flagship:
+            continue
 
-    index = int(chosen.get("n", 0)) - 1
-    if not 0 <= index < len(candidates):
-        return None
+        index = int(model.get("n", 0)) - 1
+        if not 0 <= index < len(candidates):
+            continue
 
-    chosen = dict(chosen)
-    chosen["item"] = candidates[index]
-    chosen["all"] = models
-    log.info("ai_models: picked %s (%s)", chosen.get("name"), chosen.get("kind"))
-    return chosen
+        entry = dict(model)
+        entry["item"] = candidates[index]
+        picked.append(entry)
+        if len(picked) >= limit:
+            break
+
+    log.info(
+        "ai_models: %d release(s) today -> %s",
+        len(picked),
+        ", ".join(str(m.get("name")) for m in picked),
+    )
+    return picked
 
 
 # -------------------------------------------------------------------- compose
-def compose_model_post(llm: LLM, state: State, picked: dict, prices) -> str:
-    item: Item = picked["item"]
-    price = collectors.openrouter.find(prices, picked.get("name", ""))
-    peers = collectors.openrouter.peers(
-        prices, "text" if picked.get("kind") in ("text", "code") else picked.get("kind", "text")
-    )
+def _price_line(prices, name: str) -> str:
+    price = collectors.openrouter.find(prices, name)
+    if not price:
+        return "цена не раскрыта"
+    return f"${price.prompt_per_m}/1M вход, ${price.completion_per_m}/1M выход"
 
-    price_line = "нет данных"
-    if price:
-        price_line = (
-            f"{price.name}: ${price.prompt_per_m}/1M вход, "
-            f"${price.completion_per_m}/1M выход, контекст {price.context:,}"
-        )
+
+def compose_model_post(llm: LLM, state: State, picked: list[dict], prices) -> str:
+    lead = picked[0]
+    peers = collectors.openrouter.peers(
+        prices, "text" if lead.get("kind") in ("text", "code") else lead.get("kind", "text")
+    )
     peers_line = "\n".join(
         f"- {p.name}: ${p.prompt_per_m}/1M вход, ${p.completion_per_m}/1M выход"
         for p in peers
     ) or "(нет данных)"
 
+    releases = []
+    for number, model in enumerate(picked, start=1):
+        item: Item = model["item"]
+        releases.append(
+            f"{number}. {model.get('name')} от {model.get('vendor')} "
+            f"(класс {model.get('kind')})\n"
+            f"   чем заметна: {model.get('why')}\n"
+            f"   цена: {_price_line(prices, str(model.get('name', '')))}\n"
+            f"   источник: {item.url}"
+        )
+
     user = f"""Дата: {human_date_msk()}.
-Новая модель: {picked.get('name')} от {picked.get('vendor')}, класс {picked.get('kind')}.
-Почему заметна: {picked.get('why')}
-Источник: {item.title} — {item.url}
-Краткое описание источника: {item.summary[:400]}
-Цена (OpenRouter): {price_line}
-Ценовые ориентиры в этом классе:
+Сегодня вышло моделей: {len(picked)}.
+
+{chr(10).join(releases)}
+
+Ценовые ориентиры в классе главной модели:
 {peers_line}
 
 Что уже публиковалось раньше (не повторяйся):
 {state.recent_blocks(10)}
 
-Сделай пост."""
+Сделай пост-дайджест."""
 
     raw = llm.chat(
         [{"role": "system", "content": WRITE_SYSTEM}, {"role": "user", "content": user}],
         temperature=0.9,
-        max_tokens=1200,
+        max_tokens=1500,
     )
-    return fit_length(clean_post(raw), 990)
+    return fit_length(clean_post(raw), 1200)
 
 
 def compose_fact(llm: LLM, state: State, candidates: list[Item]) -> str:
@@ -376,18 +408,20 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
     picked = None
 
     if slot == "morning" and state.last_model_date != today:
-        picked = pick_model(llm, candidates)
+        picked = pick_models(llm, candidates)
 
     if picked:
         text = compose_model_post(llm, state, picked, prices)
+        lead = str(picked[0].get("name", "Новая модель"))
+        title = lead if len(picked) == 1 else f"{lead} и ещё {len(picked) - 1}"
         cover = make_cover(
-            picked.get("name", "Новая модель"),
-            kicker="Новая модель",
+            title,
+            kicker="Новые модели" if len(picked) > 1 else "Новая модель",
             palette=PALETTE,
             footer=f"AI models · {human_date_msk()}",
             name=f"ai_model_{today}",
         )
-        deliver(text, [cover], "model", picked.get("name", "модель"))
+        deliver(text, [cover], "model", title)
         state.set_model_date()
         model_posted = True
 
