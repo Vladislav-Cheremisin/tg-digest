@@ -47,6 +47,39 @@ def _api(token: str, method: str, *, data: dict | None = None,
     raise RuntimeError(f"telegram {method} failed: {last}")
 
 
+def ensure_chat_id(token: str, chat_id: str, cached: str = "") -> str:
+    """Resolve ``AUTO`` by asking Telegram who wrote to the bot most recently.
+
+    Lets the project work without anyone hunting for a numeric chat id by hand.
+    The result is cached in the bot state, so getUpdates is called at most once.
+    """
+    chat_id = (chat_id or "").strip()
+    if chat_id and chat_id.upper() != "AUTO":
+        return chat_id
+    if cached:
+        log.info("telegram: using cached chat_id %s", cached)
+        return cached
+
+    try:
+        updates = _api(token, "getUpdates", data={"timeout": 0, "limit": 100})
+    except Exception as exc:  # noqa: BLE001
+        raise RuntimeError(f"TG_CHAT_ID=AUTO, но getUpdates не сработал: {exc}") from exc
+
+    found: list[str] = []
+    for update in updates or []:
+        for kind in ("message", "channel_post", "my_chat_member", "edited_message"):
+            chat = (update.get(kind) or {}).get("chat") or {}
+            if chat.get("id"):
+                found.append(str(chat["id"]))
+
+    if not found:
+        raise RuntimeError(
+            "TG_CHAT_ID=AUTO: боту ещё никто не писал. Напиши ему /start в Telegram."
+        )
+    log.info("telegram: resolved chat_id %s", found[-1])
+    return found[-1]
+
+
 def send_message(token: str, chat_id: str, text: str) -> dict:
     return _api(
         token,

@@ -6,4 +6,6 @@ out/
 .env
 .DS_Store
 secrets.local.txt
+personas/
+resume.local.txt
 

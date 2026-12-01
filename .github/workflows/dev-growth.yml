@@ -5,6 +5,7 @@ on:
     - cron: "0 6 * * *"   # 09:00 MSK — market
     - cron: "0 10 * * *"  # 13:00 MSK — resume
     - cron: "0 15 * * *"  # 18:00 MSK — pet project
+    - cron: "0 12 * * 6"  # 15:00 MSK Saturday — resume nudge
   workflow_dispatch:
     inputs:
       slot:
@@ -43,13 +44,15 @@ jobs:
           TG_TOKEN: ${{ secrets.DEV_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.DEV_BOT_CHAT }}
           RESUME_TEXT: ${{ secrets.RESUME_TEXT }}
+          PERSONA_DEV: ${{ secrets.PERSONA_DEV }}
         run: |
           SLOT="${{ inputs.slot }}"
           if [ -z "$SLOT" ]; then
             case "${{ github.event.schedule }}" in
-              "0 6 * * *")  SLOT=morning ;;
-              "0 10 * * *") SLOT=midday ;;
-              *)            SLOT=evening ;;
+              "0 6 * * *")   SLOT=morning ;;
+              "0 10 * * *")  SLOT=midday ;;
+              "0 12 * * 6")  SLOT=nudge ;;
+              *)             SLOT=evening ;;
             esac
           fi
           echo "slot=$SLOT"

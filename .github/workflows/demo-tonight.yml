@@ -83,6 +83,9 @@ jobs:
           PRINT_BOT_TOKEN: ${{ secrets.PRINT_BOT_TOKEN }}
           PRINT_BOT_CHAT: ${{ secrets.PRINT_BOT_CHAT }}
           RESUME_TEXT: ${{ secrets.RESUME_TEXT }}
+          PERSONA_AI: ${{ secrets.PERSONA_AI }}
+          PERSONA_DEV: ${{ secrets.PERSONA_DEV }}
+          PERSONA_PRINT: ${{ secrets.PERSONA_PRINT }}
           ROUND: ${{ steps.plan.outputs.round }}
         run: |
           run_bot() {

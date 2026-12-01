@@ -12,6 +12,12 @@ from .utils import log
 
 API_URL = "https://api.deepseek.com/chat/completions"
 
+# Applies to every bot, regardless of the persona stored in secrets.
+ADDRESS_RULE = (
+    "Всегда обращайся к читателю на «ты» — лично, как к знакомому. "
+    "Никогда не используй «вы», «вам», «ваш» и безличные формулировки."
+)
+
 _ALLOWED_TAGS = {"b", "i", "u", "s", "code", "pre", "a"}
 _TAG_RE = re.compile(r"<(/?)([a-zA-Z]+)([^>]*)>")
 

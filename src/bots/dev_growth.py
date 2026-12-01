@@ -9,18 +9,25 @@ from __future__ import annotations
 
 import os
 
-from .. import collectors
-from ..config import load_config, telegram_creds
+from .. import collectors, notify
+from ..config import load_config
 from ..image import make_cover
 from ..state import State
 from ..telegram import send_post
 from ..utils import human_date_msk, log, today_msk
-from ..write import LLM, clean_post, fit_length, parse_json
+from ..write import ADDRESS_RULE, LLM, clean_post, fit_length, parse_json
 
 BOT = "dev_growth"
 PALETTE = "dev_growth"
 
-ANALYST_SYSTEM = """Ты карьерный аналитик рынка разработки в России и на удалёнке.
+# Neutral fallback used when the PERSONA_DEV secret is absent. The real voice
+# lives only in GitHub Secrets, not in this public repository.
+PERSONA_NEUTRAL = """Пиши по-русски, дружелюбно и по делу, для senior-разработчика.
+Без канцелярита и без мотивационной воды."""
+
+_PERSONA = os.environ.get("PERSONA_DEV", "").strip() or PERSONA_NEUTRAL
+
+ANALYST_RULES = """Ты карьерный аналитик рынка разработки в России и на удалёнке.
 Читатель — senior frontend-разработчик, который постепенно уходит в бэкенд и хочет
 оставаться дорогим специалистом.
 
@@ -35,8 +42,8 @@ ANALYST_SYSTEM = """Ты карьерный аналитик рынка разр
 Не более двух элементов в focus. Если данные скудные — опирайся на общее знание рынка,
 но не выдумывай конкретные проценты."""
 
-MORNING_SYSTEM = """Ты пишешь утренний пост для личного Telegram-канала senior-разработчика.
-Стиль: сухо, по делу, как пишет умный коллега. Без «в современном мире IT».
+MORNING_RULES = """Это утренний пост для личного Telegram-канала senior-разработчика.
+Пиши по-русски, живо, но по делу.
 
 Формат: только готовый пост, HTML-теги <b>, <i>, <a href="...">. Без Markdown и ```.
 Длина 700–950 символов.
@@ -50,8 +57,8 @@ MORNING_SYSTEM = """Ты пишешь утренний пост для личн�
 
 Не повторяй темы из истории публикаций."""
 
-RESUME_SYSTEM = """Ты карьерный консультант, который правит резюме senior-разработчиков.
-Читатель — senior frontend, идёт в бэкенд, целится в высокооплачиваемые вакансии.
+RESUME_RULES = """Это пост с правкой резюме для senior-разработчика: senior frontend,
+идёт в бэкенд, целится в высокооплачиваемые вакансии.
 
 Формат: только готовый пост, HTML-теги <b>, <i>, <a href="...">. Без Markdown.
 Длина 600–900 символов.
@@ -65,8 +72,8 @@ RESUME_SYSTEM = """Ты карьерный консультант, которы�
 Если резюме передано — опирайся на него. Если нет — давай совет по типовому
 senior-резюме и упомяни, что для точной правки нужно прислать текст."""
 
-PROJECT_SYSTEM = """Ты придумываешь пет-проекты, которые senior-разработчик может собрать
-за один вечер и которые реально усиливают портфолио под текущий рынок.
+PROJECT_RULES = """Это пост с идеей пет-проекта, который senior-разработчик может собрать
+за один вечер и который реально усиливает портфолио под текущий рынок.
 
 Формат: только готовый пост, HTML-теги <b>, <i>. Без Markdown. Длина 600–900 символов.
 
@@ -79,9 +86,22 @@ PROJECT_SYSTEM = """Ты придумываешь пет-проекты, кот�
 
 Проект должен быть полезен лично читателю или его окружению, а не «ещё один todo»."""
 
-JOKE_SYSTEM = """Ты пишешь короткую ироничную заметку про рынок разработки.
+JOKE_RULES = """Это короткая ироничная заметка про рынок разработки.
 Формат: только текст, HTML <b>, <i>. 300–500 символов. Без Markdown.
 Это должна быть шутка или абсурдная, но узнаваемая ситуация — не мотивация."""
+
+NUDGE_RULES = """Это субботний пинг: напомнить читателю обновить резюме.
+Формат: только текст, HTML <b>, <i>. 300–600 символов. Без Markdown.
+Сделай это забавно и по-дружески: подколи, предложи одно конкретное микродействие
+(«добавь строку про X», «перепиши один буллет»), дай срок 15 минут.
+Никакой мотивационной воды и чувства вины."""
+
+ANALYST_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{ANALYST_RULES}"
+MORNING_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{MORNING_RULES}"
+RESUME_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{RESUME_RULES}"
+PROJECT_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{PROJECT_RULES}"
+JOKE_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{JOKE_RULES}"
+NUDGE_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{NUDGE_RULES}"
 
 
 # ------------------------------------------------------------------ collectors
@@ -224,6 +244,19 @@ def compose_joke(llm, state) -> str:
     return fit_length(clean_post(raw), 990)
 
 
+def compose_nudge(llm, state) -> str:
+    user = f"""Сегодня суббота. Что публиковалось на неделе (для контекста):
+{state.recent_blocks(6)}
+
+Напомни обновить резюме."""
+    raw = llm.chat(
+        [{"role": "system", "content": NUDGE_SYSTEM}, {"role": "user", "content": user}],
+        temperature=1.15,
+        max_tokens=700,
+    )
+    return fit_length(clean_post(raw), 990)
+
+
 # ------------------------------------------------------------------------ run
 def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | None:
     cfg = load_config(BOT)
@@ -243,9 +276,7 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
         return None
 
     llm = LLM(api_key)
-    token = chat_id = ""
-    if not dry_run:
-        token, chat_id = telegram_creds()
+    token, chat_id = notify.prepare(state, dry_run)
 
     def deliver(text: str, images, kind: str, title: str) -> None:
         if dry_run:
@@ -258,6 +289,16 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
         state.bump(kind)
 
     day = state.today()
+
+    if slot in ("nudge", "resume-nudge"):
+        text = compose_nudge(llm, state)
+        cover = make_cover(
+            _cover_title(text), kicker="Суббота", palette=PALETTE,
+            footer=f"dev growth · {human_date_msk()}", name=f"dev_nudge_{today_msk()}",
+        )
+        deliver(text, [cover], "nudge", _cover_title(text))
+        state.save()
+        return None
 
     if slot in ("morning", "market"):
         analysis = analyze(llm, data, state.data.get("last_market", {}))

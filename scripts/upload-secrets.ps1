@@ -1,4 +1,4 @@
-# Секреты: локальный файл → GitHub Secrets
+﻿# Секреты: локальный файл → GitHub Secrets
 #
 #   powershell -ExecutionPolicy Bypass -File scripts\upload-secrets.ps1
 #
@@ -118,14 +118,34 @@ Write-Host ""
 $uploaded = 0
 foreach ($key in $allowed) {
     if (-not $values.ContainsKey($key)) { continue }
+    if ($key -like "*_CHAT" -and $values[$key] -eq "AUTO") {
+        Write-Host "  $key — AUTO, определится при первом запуске бота" -ForegroundColor DarkGray
+        continue
+    }
     $values[$key] | gh secret set $key --repo $Repo
     Write-Host "  $key — OK" -ForegroundColor Green
     $uploaded++
 }
 
+# Многострочные секреты: персоны и резюме. Передаются через файл, без эха.
+$personas = @{
+    "PERSONA_AI"    = "personas\ai.txt"
+    "PERSONA_DEV"   = "personas\dev.txt"
+    "PERSONA_PRINT" = "personas\print.txt"
+}
+foreach ($name in $personas.Keys) {
+    $path = $personas[$name]
+    if (Test-Path $path) {
+        cmd /c "gh secret set $name --repo $Repo < `"$path`""
+        Write-Host "  $name — OK ($path)" -ForegroundColor Green
+        $uploaded++
+    }
+}
+
+if (-not $ResumeFile -and (Test-Path "resume.local.txt")) { $ResumeFile = "resume.local.txt" }
 if ($ResumeFile -and (Test-Path $ResumeFile)) {
-    Get-Content -Raw -Encoding UTF8 $ResumeFile | gh secret set RESUME_TEXT --repo $Repo
-    Write-Host "  RESUME_TEXT — OK" -ForegroundColor Green
+    cmd /c "gh secret set RESUME_TEXT --repo $Repo < `"$ResumeFile`""
+    Write-Host "  RESUME_TEXT — OK ($ResumeFile)" -ForegroundColor Green
     $uploaded++
 }
 

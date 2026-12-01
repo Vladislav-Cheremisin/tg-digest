@@ -11,14 +11,14 @@ from __future__ import annotations
 import os
 from datetime import datetime, timedelta, timezone
 
-from .. import collectors
-from ..config import load_config, telegram_creds
+from .. import collectors, notify
+from ..config import load_config
 from ..image import make_cover
 from ..model import Item
 from ..state import State
 from ..telegram import send_post
 from ..utils import human_date_msk, log, now_utc, today_msk
-from ..write import LLM, clean_post, fit_length, parse_json
+from ..write import ADDRESS_RULE, LLM, clean_post, fit_length, parse_json
 
 BOT = "ai_models"
 PALETTE = "ai_models"
@@ -55,10 +55,12 @@ CLASSIFY_SYSTEM = """Ты аналитик рынка ИИ. Твоя задач�
 
 score — насколько это значимо для разработчика (0-10). Если моделей нет — {"models": [], "best_n": null}."""
 
-WRITE_SYSTEM = """Ты — редактор личного Telegram-канала о новых ИИ-моделях. Пишешь по-русски,
-живо, для senior-разработчика. Без воды, без пафоса, без «в мире ИИ продолжается гонка».
+# Neutral fallback used when the PERSONA_AI secret is absent. The real voice
+# lives only in GitHub Secrets, not in this public repository.
+PERSONA_NEUTRAL = """Пиши по-русски, живо и по делу, для senior-разработчика.
+Без канцелярита, без пафоса и без восторженных заголовков."""
 
-Формат ответа — только готовый пост, без вступлений и комментариев.
+WRITE_RULES = """Формат ответа — только готовый пост, без вступлений, подписей и комментариев.
 Разметка: только HTML-теги <b>, <i>, <a href="...">. Никакого Markdown, никаких ```,
 никаких заголовков через #. Длина 700–950 символов. Максимум 1–2 эмодзи.
 
@@ -74,26 +76,27 @@ WRITE_SYSTEM = """Ты — редактор личного Telegram-канала
 Жёсткое правило: не выдумывай точные цифры бенчмарков. Если чисел нет — оценивай
 качественно («на уровне топовых моделей класса», «заметно дороже конкурентов»)."""
 
-FACT_SYSTEM = """Ты пишешь короткие посты для личного Telegram-канала senior-разработчика.
-Читатель: senior frontend, уходит в бэкенд, играет в страйкбол, живёт в частном доме.
-Он ценит конкретику и практическую пользу, ненавидит мотивационный мусор.
-
-Формат: только готовый пост. HTML-теги <b>, <i>, <a href="...">. Без Markdown и ```.
+FACT_RULES = """Формат: только готовый пост. HTML-теги <b>, <i>, <a href="...">. Без Markdown и ```.
 Длина 600–900 символов. Один пост — одна мысль.
 
 Содержание: неочевидный факт, приём или связка ИИ-инструментов, которая реально
-экономит время. Хорошо, если есть личный угол: разработка, страйкбол, дом, быт.
+экономит время. Читатель — senior frontend, уходит в бэкенд, играет в страйкбол,
+живёт в частном доме; ценит конкретику и ненавидит мотивационный мусор.
+Хорошо, если есть личный угол: разработка, страйкбол, дом, быт.
 Можно опираться на материал из списка кандидатов — тогда дай ссылку."""
 
-FALLBACK_QUOTES = [
-    "«Лучшее время посадить дерево было двадцать лет назад. Второе лучшее — сегодня». "
-    "Сегодня новых моделей нет. Отличный день, чтобы наконец закрыть тот тикет.",
-    "Тишина в новостях — это не простой, а запас времени. Потрать его на то, "
-    "что давно откладывал: рефакторинг, документацию или сон.",
-    "«Если вы не можете объяснить что-то простыми словами, вы не поняли это достаточно хорошо». "
-    "Сегодня отличный повод перечитать свой самый сложный модуль.",
-    "Ноль новостей — тоже сигнал: рынок не лихорадит. Используй спокойный день, "
-    "чтобы сделать что-то медленно и хорошо.",
+_PERSONA = os.environ.get("PERSONA_AI", "").strip() or PERSONA_NEUTRAL
+WRITE_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{WRITE_RULES}"
+FACT_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{FACT_RULES}"
+
+FALLBACK_LINES = [
+    "Сегодня пусто. Я прошерстил всё, что обычно даёт сигнал: ни одной внятной новой "
+    "модели. Значит, день без шума — самое время закрыть тот тикет, который ты "
+    "откладываешь третью неделю.",
+    "Новостей нет. Рынок затих, лаборатории молчат. Не ищи драму там, где её нет — "
+    "сделай сегодня что-то медленно и хорошо.",
+    "Проверил источники: ни новых моделей, ни стоящих материалов. Спокойный день — "
+    "редкость. Потрать его на рефакторинг, а не на ленту.",
 ]
 
 
@@ -236,11 +239,10 @@ def compose_fact(llm: LLM, state: State, candidates: list[Item]) -> str:
 
 
 def compose_fallback(llm: LLM) -> str:
-    idx = now_utc().toordinal() % len(FALLBACK_QUOTES)
+    idx = now_utc().toordinal() % len(FALLBACK_LINES)
     body = (
         "<b>Сегодня новостей нет</b>\n\n"
-        "Ни новых моделей, ни заслуживающих внимания материалов — проверил источники.\n\n"
-        f"<i>{FALLBACK_QUOTES[idx]}</i>"
+        f"{FALLBACK_LINES[idx]}"
     )
     return fit_length(clean_post(body), 990)
 
@@ -267,9 +269,7 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
     llm = LLM(api_key)
     prices = collectors.openrouter.load()
 
-    token = chat_id = ""
-    if not dry_run:
-        token, chat_id = telegram_creds()
+    token, chat_id = notify.prepare(state, dry_run)
 
     def deliver(text: str, images, kind: str, title: str) -> None:
         if dry_run:

@@ -8,18 +8,25 @@ from __future__ import annotations
 
 import os
 
-from .. import collectors
-from ..config import load_config, telegram_creds
+from .. import collectors, notify
+from ..config import load_config
 from ..image import make_cover
 from ..state import State
 from ..telegram import send_post
 from ..utils import human_date_msk, log, today_msk
-from ..write import LLM, clean_post, fit_length
+from ..write import ADDRESS_RULE, LLM, clean_post, fit_length
 
 BOT = "print_trends"
 PALETTE = "print_trends"
 
-TREND_SYSTEM = """Ты пишешь для личного Telegram-канала человека, который активно печатает
+# Neutral fallback used when the PERSONA_PRINT secret is absent. The real voice
+# lives only in GitHub Secrets, not in this public repository.
+PERSONA_NEUTRAL = """Пиши по-русски, живо и по делу, для человека, который печатает на 3D-принтере.
+Без канцелярита и без пафоса."""
+
+_PERSONA = os.environ.get("PERSONA_PRINT", "").strip() or PERSONA_NEUTRAL
+
+TREND_RULES = """Это пост для личного Telegram-канала человека, который активно печатает
 на 3D-принтере, умеет моделировать и работать в Tripo. Он хочет знать, что сейчас модно
 печатать и печатается массово.
 
@@ -34,7 +41,7 @@ TREND_SYSTEM = """Ты пишешь для личного Telegram-канала 
 
 Опирайся на переданные данные. Не выдумывай ссылки: если ссылки нет — просто название."""
 
-MONEY_SYSTEM = """Ты пишешь для личного Telegram-канала человека с 3D-принтером, который хочет
+MONEY_RULES = """Это пост для личного Telegram-канала человека с 3D-принтером, который хочет
 зарабатывать на печати в России.
 
 Формат: только готовый пост, HTML-теги <b>, <i>, <a href="...">. Без Markdown.
@@ -49,11 +56,15 @@ MONEY_SYSTEM = """Ты пишешь для личного Telegram-канала 
 
 Без обещаний «миллион за месяц». Только трезвая арифметика."""
 
-IDEA_SYSTEM = """Ты придумываешь идею для 3D-печати для человека, который живёт в частном доме,
+IDEA_RULES = """Это пост с идеей для 3D-печати для человека, который живёт в частном доме,
 играет в страйкбол и умеет моделировать в Tripo.
 
 Формат: только готовый пост, HTML <b>, <i>. Без Markdown. 500–800 символов.
 Одна конкретная идея: что печатать, зачем, как реализовать за вечер, примерная цена."""
+
+TREND_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{TREND_RULES}"
+MONEY_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{MONEY_RULES}"
+IDEA_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{IDEA_RULES}"
 
 
 def gather(cfg: dict) -> dict:
@@ -148,9 +159,7 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
         return None
 
     llm = LLM(api_key)
-    token = chat_id = ""
-    if not dry_run:
-        token, chat_id = telegram_creds()
+    token, chat_id = notify.prepare(state, dry_run)
 
     def deliver(text: str, kind: str, title: str) -> None:
         cover = make_cover(
