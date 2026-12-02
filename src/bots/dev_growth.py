@@ -90,6 +90,24 @@ RESUME_RULES = """Это пост с правкой резюме для senior-�
 Если резюме передано — опирайся на него. Если нет — давай совет по типовому
 senior-резюме и упомяни, что для точной правки нужно прислать текст."""
 
+ADVICE_RULES = """Это пост-рекомендация: что читателю учить прямо сейчас.
+Про рынок в целом не рассказывай — сразу к делу.
+
+Формат: только готовый пост, HTML-теги <b>, <i>, <a href="...">. Без Markdown и ```.
+Длина 600–900 символов.
+
+Структура:
+1. Заголовок (<b>) — название навыка, без пафоса.
+2. Почему именно он и почему сейчас: 1–2 предложения с опорой на резюме —
+   чего не хватает и что это откроет.
+3. «<b>Сколько времени:</b>» — честно, сколько займёт.
+4. «<b>Что это даст:</b>» — какие отклики или вакансии откроет.
+5. Ссылка на видео-курс, если передана.
+6. Одна строка: с чего начать сегодня.
+
+Короткий путь приоритетнее большого. Если навык требует месяца — скажи это прямо,
+но не предлагай его вместо недельного варианта."""
+
 PROJECT_RULES = """Это пост с идеей пет-проекта, который senior-разработчик может собрать
 за один вечер и который реально усиливает портфолио под текущий рынок.
 
@@ -116,6 +134,7 @@ NUDGE_RULES = """Это субботний пинг: напомнить чита
 
 ANALYST_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{ANALYST_RULES}"
 MORNING_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{MORNING_RULES}"
+ADVICE_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{ADVICE_RULES}"
 RESUME_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{RESUME_RULES}"
 PROJECT_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{PROJECT_RULES}"
 JOKE_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{JOKE_RULES}"
@@ -226,6 +245,38 @@ def compose_morning(llm, state, analysis: dict, videos: dict) -> str:
     return fit_length(clean_post(raw), 990)
 
 
+def fetch_videos(analysis: dict) -> dict:
+    videos = {}
+    for item in analysis.get("focus", [])[:2]:
+        query = item.get("search") or f"{item.get('name')} курс"
+        found = collectors.youtube.search_videos(query, limit=1)
+        if found:
+            videos[item["name"]] = found[0]
+    return videos
+
+
+def compose_advice(llm, state, analysis: dict, videos: dict) -> str:
+    video_block = "\n".join(
+        f"- {name}: {vid['title']} ({vid['length']}) {vid['url']}"
+        for name, vid in videos.items()
+    ) or "(видео не найдены)"
+    user = f"""Дата: {human_date_msk()}.
+Что стоит учить: {analysis.get('focus')}
+Видео-курсы:
+{video_block}
+
+Что уже публиковалось (не повторяйся):
+{state.recent_blocks(12)}
+
+Сделай рекомендацию."""
+    raw = llm.chat(
+        [{"role": "system", "content": ADVICE_SYSTEM}, {"role": "user", "content": user}],
+        temperature=0.9,
+        max_tokens=1100,
+    )
+    return fit_length(clean_post(raw), 990)
+
+
 def compose_resume(llm, state, focus: list, resume: str) -> str:
     user = f"""Дата: {human_date_msk()}.
 Утренние рекомендации по технологиям: {focus}
@@ -244,9 +295,11 @@ def compose_resume(llm, state, focus: list, resume: str) -> str:
     return fit_length(clean_post(raw), 990)
 
 
-def compose_project(llm, state, focus: list) -> str:
+def compose_project(llm, state, focus: list, resume: str) -> str:
     user = f"""Дата: {human_date_msk()}.
 Технологии, которые читатель сейчас качает: {focus}
+Резюме читателя (что уже умеет — не дублируй это в проекте):
+{resume[:1500] or "(не передано)"}
 
 Что уже публиковалось (не повторяйся):
 {state.recent_blocks(12)}
@@ -363,6 +416,21 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
         state.mark_slot(slot)
 
     day = state.today()
+    resume = os.environ.get("RESUME_TEXT", "").strip()
+
+    if slot in ("advice", "learn"):
+        analysis = analyze(llm, data, state.data.get("last_market", {}), resume)
+        videos = fetch_videos(analysis)
+        text = compose_advice(llm, state, analysis, videos)
+        cover = make_cover(
+            _cover_title(text), kicker="Что учить", palette=PALETTE,
+            footer=f"dev growth · {human_date_msk()}", name=f"dev_advice_{today_msk()}",
+        )
+        deliver(text, [cover], "advice", _cover_title(text))
+        day["focus"] = [item["name"] for item in analysis.get("focus", [])]
+        state.data["last_market"] = data["snapshot"]
+        state.save()
+        return None
 
     if slot in ("nudge", "resume-nudge"):
         text = compose_nudge(llm, state)
@@ -374,17 +442,9 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
         state.save()
         return None
 
-    resume = os.environ.get("RESUME_TEXT", "").strip()
-
     if slot in ("morning", "market"):
         analysis = analyze(llm, data, state.data.get("last_market", {}), resume)
-        videos = {}
-        for item in analysis.get("focus", [])[:2]:
-            found = collectors.youtube.search_videos(
-                item.get("search") or f"{item.get('name')} курс", limit=1
-            )
-            if found:
-                videos[item["name"]] = found[0]
+        videos = fetch_videos(analysis)
 
         text = compose_morning(llm, state, analysis, videos)
         cover = make_cover(
@@ -412,7 +472,7 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
     # evening
     focus = day.get("focus", [])
     if focus:
-        text = compose_project(llm, state, focus)
+        text = compose_project(llm, state, focus, resume)
         kind, kicker, name = "project", "Пет-проект", f"dev_project_{today_msk()}"
     else:
         text = compose_joke(llm, state)
