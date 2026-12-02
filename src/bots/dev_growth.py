@@ -111,6 +111,16 @@ ADVICE_RULES = """Это пост-рекомендация: что читате�
 PROJECT_RULES = """Это пост с идеей пет-проекта, который senior-разработчик может собрать
 за один вечер и который реально усиливает портфолио под текущий рынок.
 
+Откуда брать идею, в порядке приоритета:
+1. То, что сейчас обсуждают на рынке и в сообществе (переданы заголовки за сутки).
+2. Инструмент, который решает реальную боль разработчика: отладка, тесты, деплой,
+   работа с API, автоматизация рутины.
+3. Бытовой инструмент с широкой пользой: деньги, время, документы, планирование.
+
+Страйкбол, частный дом и 3D-печать — допустимые, но редкие контексты. Не предлагай
+идею про них чаще, чем раз в неделю, и только если она действительно лучше
+универсального варианта.
+
 Формат: только готовый пост, HTML-теги <b>, <i>. Без Markdown. Длина 600–900 символов.
 
 Структура:
@@ -295,11 +305,13 @@ def compose_resume(llm, state, focus: list, resume: str) -> str:
     return fit_length(clean_post(raw), 990)
 
 
-def compose_project(llm, state, focus: list, resume: str) -> str:
+def compose_project(llm, state, focus: list, resume: str, headlines: str) -> str:
     user = f"""Дата: {human_date_msk()}.
 Технологии, которые читатель сейчас качает: {focus}
 Резюме читателя (что уже умеет — не дублируй это в проекте):
 {resume[:1500] or "(не передано)"}
+Что обсуждают за сутки (можно взять идею отсюда):
+{headlines or "(нет)"}
 
 Что уже публиковалось (не повторяйся):
 {state.recent_blocks(12)}
@@ -472,7 +484,8 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
     # evening
     focus = day.get("focus", [])
     if focus:
-        text = compose_project(llm, state, focus, resume)
+        text = compose_project(llm, state, focus, resume,
+                               _headlines(data["hn"] + data["articles"], 6))
         kind, kicker, name = "project", "Пет-проект", f"dev_project_{today_msk()}"
     else:
         text = compose_joke(llm, state)
