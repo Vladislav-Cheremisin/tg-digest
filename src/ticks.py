@@ -121,9 +121,30 @@ def alert(text: str) -> bool:
         return False
 
 
+def check_token() -> bool:
+    """Быстрая проверка: токен принят и видит нужные репозитории."""
+    ok = True
+    for repo in (DIGEST, FACTORY):
+        try:
+            resp = requests.get(
+                f"https://api.github.com/repos/{OWNER}/{repo}", headers=HEADERS, timeout=20
+            )
+        except Exception as exc:  # noqa: BLE001
+            print(f"[token] {repo}: {exc}")
+            ok = False
+            continue
+        print(f"[token] {repo}: HTTP {resp.status_code}")
+        ok = ok and resp.status_code == 200
+    return ok
+
+
 def main() -> int:
     if not TOKEN:
         print("GH_TOKEN is missing")
+        return 1
+
+    if not DRY and not check_token():
+        print("token check failed, aborting")
         return 1
 
     now = datetime.now(timezone.utc)
