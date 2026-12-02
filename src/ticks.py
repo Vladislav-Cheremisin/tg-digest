@@ -174,7 +174,9 @@ def main() -> int:
         if not 0 <= delta <= WINDOW_MINUTES:
             continue
 
-        key = f"{repo}:{workflow}:{json.dumps(inputs, sort_keys=True)}"
+        # В ключе обязателен час: иначе почасовые задачи (фабрика, игры)
+        # считались бы выполненными после первого же пинга за день.
+        key = f"{repo}:{workflow}:{when}:{json.dumps(inputs, sort_keys=True)}"
         if key in done:
             continue
 
