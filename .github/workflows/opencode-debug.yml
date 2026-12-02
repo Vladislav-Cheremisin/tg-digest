@@ -18,18 +18,37 @@ jobs:
           node-version: "22"
 
       - name: Install
-        run: npm install -g opencode-ai 2>&1 | tail -5
+        run: npm install -g opencode-ai 2>&1 | tail -3
 
-      - name: Version
-        run: opencode --version 2>&1 || true
+      - name: Config
+        run: |
+          cat > opencode.json <<'JSON'
+          {
+            "$schema": "https://opencode.ai/config.json",
+            "model": "deepseek/deepseek-chat",
+            "provider": {
+              "deepseek": {
+                "npm": "@ai-sdk/openai-compatible",
+                "name": "DeepSeek",
+                "options": {
+                  "baseURL": "https://api.deepseek.com",
+                  "apiKey": "{env:DEEPSEEK_API_KEY}"
+                },
+                "models": {
+                  "deepseek-chat": { "name": "DeepSeek Chat" }
+                }
+              }
+            }
+          }
+          JSON
 
       - name: Models
-        run: opencode models 2>&1 | head -40 || true
+        run: opencode models 2>&1 | grep -i deepseek || true
 
       - name: Try run
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
         run: |
           set +e
-          timeout 120 opencode run -m deepseek/deepseek-chat "Ответь одним словом: привет" 2>&1 | tail -40
-          echo "exit=$?"
+          timeout 180 opencode run -m deepseek/deepseek-chat "Ответь одним словом: привет" 2>&1 | tail -30
+          echo "done"
