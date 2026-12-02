@@ -69,7 +69,7 @@ IDEA_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{IDEA_RULES}"
 
 def gather(cfg: dict) -> dict:
     models = collectors.printables.popular(
-        cfg.get("topics", []), days=cfg.get("days", 120), limit=12
+        cfg.get("topics", []), days=cfg.get("days", 120), limit=30
     )
     news = collectors.rss.collect(cfg.get("feeds", []), per_feed=3)
     return {"models": models, "news": news}
@@ -191,8 +191,10 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
         return None
 
     data = gather(cfg)
+    # Раньше при пустом списке свежих моделей бот падал обратно на весь топ —
+    # и повторял вчерашнюю модель. Теперь честно уходит в свою идею.
     fresh = [m for m in data["models"] if not state.is_seen(m["url"])]
-    data["models"] = fresh or data["models"]
+    data["models"] = fresh[:12]
 
     api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
     if collect_only or not api_key:
@@ -222,17 +224,18 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
         state.bump(kind)
         state.mark_slot(slot)
 
-    if slot in ("afternoon", "trend"):
-        text = compose_trend(llm, state, data)
+    if not data["models"]:
+        # Свежих моделей не осталось — придумываем свою идею, а не повторяем.
+        text = compose_idea(llm, state)
+        kind = "idea"
     elif slot in ("evening", "money"):
         text = compose_money(llm, state, data)
+        kind = "money"
     else:
         text = compose_trend(llm, state, data)
+        kind = "trend"
 
-    if not text:
-        text = compose_idea(llm, state)
-
-    deliver(text, "trend" if slot != "evening" else "money", _cover_title(text))
+    deliver(text, kind, _cover_title(text))
     state.mark_seen([m["url"] for m in data["models"]])
     state.save()
     return None
