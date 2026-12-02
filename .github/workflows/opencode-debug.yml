@@ -1,0 +1,35 @@
+name: Opencode debug
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dbg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install
+        run: npm install -g opencode-ai 2>&1 | tail -5
+
+      - name: Version
+        run: opencode --version 2>&1 || true
+
+      - name: Models
+        run: opencode models 2>&1 | head -40 || true
+
+      - name: Try run
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          set +e
+          timeout 120 opencode run -m deepseek/deepseek-chat "Ответь одним словом: привет" 2>&1 | tail -40
+          echo "exit=$?"
