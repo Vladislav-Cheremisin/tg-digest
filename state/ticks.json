@@ -1,5 +1,7 @@
 {
   "date": "2026-12-02",
-  "done": [],
+  "done": [
+    "tg-digest:dev-growth.yml:{\"slot\": \"morning\"}"
+  ],
   "alerted": ""
 }
