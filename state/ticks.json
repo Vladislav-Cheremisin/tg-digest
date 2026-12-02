@@ -8,7 +8,9 @@
     "tg-digest:dev-growth.yml:{\"slot\": \"midday\"}",
     "tg-digest:print-trends.yml:{\"slot\": \"afternoon\"}",
     "tg-digest:ai-models.yml:{\"slot\": \"evening\"}",
-    "tg-digest:dev-growth.yml:{\"slot\": \"evening\"}"
+    "tg-digest:dev-growth.yml:{\"slot\": \"evening\"}",
+    "tg-digest:print-trends.yml:16:05:{\"slot\": \"evening\"}",
+    "game-factory:factory.yml:16:05:{}"
   ],
   "alerted": ""
 }
