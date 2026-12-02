@@ -14,6 +14,10 @@ on:
         description: "1 = только показать, что было бы запущено"
         required: false
         default: ""
+      selftest:
+        description: "1 = проверить право запускать (дёрнет Doctor)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -41,6 +45,7 @@ jobs:
           GH_TOKEN: ${{ secrets.SCHEDULE_TOKEN }}
           REPO_OWNER: Vladislav-Cheremisin
           DRY_RUN: ${{ inputs.dry }}
+          SELFTEST: ${{ inputs.selftest }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.AI_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.AI_BOT_CHAT }}
         run: python src/ticks.py

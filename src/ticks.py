@@ -147,6 +147,12 @@ def main() -> int:
         print("token check failed, aborting")
         return 1
 
+    # Диагностика прав на запись: запускаем безобидный Doctor.
+    if os.environ.get("SELFTEST", "").strip() in ("1", "true", "yes"):
+        ok = dispatch(DIGEST, "doctor.yml", {})
+        print("selftest dispatch:", "ok" if ok else "failed")
+        return 0 if ok else 1
+
     now = datetime.now(timezone.utc)
     today = now.date().isoformat()
 
