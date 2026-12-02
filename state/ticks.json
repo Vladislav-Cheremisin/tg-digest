@@ -5,7 +5,8 @@
     "tg-digest:ai-models.yml:{\"slot\": \"morning\"}",
     "game-factory:reminders.yml:{}",
     "game-factory:factory.yml:{}",
-    "tg-digest:dev-growth.yml:{\"slot\": \"midday\"}"
+    "tg-digest:dev-growth.yml:{\"slot\": \"midday\"}",
+    "tg-digest:print-trends.yml:{\"slot\": \"afternoon\"}"
   ],
   "alerted": ""
 }
