@@ -25,7 +25,8 @@
       ],
       "models": 0,
       "slots": [
-        "morning"
+        "morning",
+        "midday"
       ]
     }
   },
