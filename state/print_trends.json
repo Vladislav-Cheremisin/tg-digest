@@ -20,6 +20,16 @@
         "afternoon",
         "evening"
       ]
+    },
+    "2026-12-03": {
+      "facts": 0,
+      "kinds": [
+        "trend"
+      ],
+      "models": 0,
+      "slots": [
+        "afternoon"
+      ]
     }
   },
   "history": [
@@ -54,6 +64,14 @@
       "slot": "evening",
       "summary": "<b>Шарнирная рука-скелет — печатай на поток</b>\n\nЯ вчера наткнулся на <a href=\"https://www.printables.com/model/1415173\">Print in Place Fully Articulated Skeleton Hand</a> — 27900 скачиваний, 4526 лайков, и это уже не просто красивая картинка, а рабочий товар. Берут её на Хэллоуин, на полки к коллекционерам, в скетч-боксы и в подарок «тому самому другу». Печатается за ночь, шарниры выходят живые с",
       "title": "Шарнирная рука-скелет — печатай на поток"
+    },
+    {
+      "at": "2026-12-03T12:06:34+00:00",
+      "date": "2026-12-03",
+      "kind": "trend",
+      "slot": "afternoon",
+      "summary": "<b>Флекси-драконы всё ещё рулят — и я нашёл самого жирного</b>\n\nВчера опять листал Printables и офигел: в топе свежих сидит <a href=\"https://www.printables.com/model/1639951\">Cute Flexi Baby Dragon</a> — 17 тысяч скачиваний, людям заходит намертво. Рядом <a href=\"https://www.printables.com/model/1440950\">полностью шарнирный флекси-дракон print-in-place</a>, у него уже 17 433 загрузки: печатается ц",
+      "title": "Флекси-драконы всё ещё рулят — и я нашёл самого жирного"
     }
   ],
   "seen": [
@@ -68,6 +86,18 @@
     "https://www.printables.com/model/449572",
     "https://www.printables.com/model/1544212",
     "https://www.printables.com/model/1473064",
-    "https://www.printables.com/model/1616624"
+    "https://www.printables.com/model/1616624",
+    "https://www.printables.com/model/1610545",
+    "https://www.printables.com/model/1214894",
+    "https://www.printables.com/model/658246",
+    "https://www.printables.com/model/1639951",
+    "https://www.printables.com/model/1440950",
+    "https://www.printables.com/model/1830752",
+    "https://www.printables.com/model/566894",
+    "https://www.printables.com/model/1544199",
+    "https://www.printables.com/model/487138",
+    "https://www.printables.com/model/560322",
+    "https://www.printables.com/model/569594",
+    "https://www.printables.com/model/526866"
   ]
 }
