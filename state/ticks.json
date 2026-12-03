@@ -1,21 +1,5 @@
 {
-  "date": "2026-12-02",
-  "done": [
-    "tg-digest:dev-growth.yml:{\"slot\": \"morning\"}",
-    "tg-digest:ai-models.yml:{\"slot\": \"morning\"}",
-    "game-factory:reminders.yml:{}",
-    "game-factory:factory.yml:{}",
-    "tg-digest:dev-growth.yml:{\"slot\": \"midday\"}",
-    "tg-digest:print-trends.yml:{\"slot\": \"afternoon\"}",
-    "tg-digest:ai-models.yml:{\"slot\": \"evening\"}",
-    "tg-digest:dev-growth.yml:{\"slot\": \"evening\"}",
-    "tg-digest:print-trends.yml:16:05:{\"slot\": \"evening\"}",
-    "game-factory:factory.yml:16:05:{}",
-    "game-factory:factory.yml:17:05:{}",
-    "game-factory:factory.yml:18:05:{}",
-    "game-factory:factory.yml:19:05:{}",
-    "game-factory:factory.yml:20:05:{}",
-    "game-factory:factory.yml:21:05:{}"
-  ],
+  "date": "2026-12-03",
+  "done": [],
   "alerted": ""
 }
