@@ -39,13 +39,15 @@
         "model",
         "fact",
         "library",
+        "library",
         "library"
       ],
       "models": 1,
       "slots": [
         "morning",
         "evening",
-        "libs_frontend"
+        "libs_frontend",
+        "libs_backend"
       ]
     }
   },
@@ -137,6 +139,14 @@
       "slot": "libs_backend",
       "summary": "<b>Electron — десктоп-приложение из твоего фронтенд-кода</b>\n\nСмотри, что это по сути: берёшь JS, HTML и CSS — и получаешь нативное приложение под Windows, macOS и Linux. Один код, три платформы. Внутри — движок Chrome (рисует интерфейс) плюс Node.js (даёт доступ к файлам, системе, сети). То есть окно — это по факту браузер без адресной строки, которому разрешили трогать железо.\n\nУстроено просто: ",
       "title": "electron"
+    },
+    {
+      "at": "2026-12-04T17:57:53+00:00",
+      "date": "2026-12-04",
+      "kind": "library",
+      "slot": "libs_backend",
+      "summary": "<b>Twenty — открытая CRM, которую строят как «Salesforce, но для людей и без ценника»</b>\n\nСмотри, что это по сути. CRM — это система, где лежит вся база клиентов, сделок и переписки. Salesforce — корпоративный стандарт, но дорогой, тяжёлый и душный. Twenty пытается сделать то же самое, только открыто и на современном стеке.\n\nКак устроено: монорепа на TypeScript, бэкенд на NestJS, API — GraphQL. В",
+      "title": "twenty"
     }
   ],
   "last_model_date": "2026-12-04",
@@ -255,6 +265,7 @@
     "4ac9e1eff1f9a878",
     "60b03cb2fefa1d71",
     "https://github.com/react/react",
-    "https://github.com/electron/electron"
+    "https://github.com/electron/electron",
+    "https://github.com/twentyhq/twenty"
   ]
 }
