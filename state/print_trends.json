@@ -38,11 +38,13 @@
       "kinds": [
         "trend",
         "money",
-        "idea"
+        "idea",
+        "money"
       ],
       "models": 0,
       "slots": [
-        "afternoon"
+        "afternoon",
+        "evening"
       ]
     }
   },
@@ -118,6 +120,14 @@
       "slot": "evening",
       "summary": "Слушай, я вчера наткнулся на штуку, которую страйкбольное сообщество уже вовсю печатает, а до тебя, похоже, ещё не дошло — <b>держатель магазина для разгрузки</b>. Не тот китайский пластик, что лопается после третьего полигона, а нормально отмоделированный под конкретную модель <i>AEG</i>.\n\nФишка в чём: в Tripo пятнадцать минут работы, если у тебя есть лишний магазин, — снимаешь размеры, генешь по",
       "title": "Слушай, я вчера наткнулся на штуку, которую страйкбольное сообщество уже вовсю печатает, а"
+    },
+    {
+      "at": "2026-12-04T17:46:25+00:00",
+      "date": "2026-12-04",
+      "kind": "money",
+      "slot": "evening",
+      "summary": "<b>Вот что реально уходит с принтеров в декабре: органайзеры для дома и участка</b>\n\nСлушай, я вчера пролистал свежие скачивания на Printables — и там чёткий сигнал: народ заказывает не безделушки, а полезное для дома и мастерской. Вот пять, что печатаются на поток.\n\n<a href=\"https://www.printables.com/model/358728\">Держатель для очков на козырёк авто</a> — копеечная железка, а скачали 21 тысячу р",
+      "title": "Вот что реально уходит с принтеров в декабре: органайзеры для дома и участка"
     }
   ],
   "seen": [
@@ -148,6 +158,18 @@
     "https://www.printables.com/model/1651908",
     "https://www.printables.com/model/443924",
     "https://www.printables.com/model/1425424",
-    "https://www.printables.com/model/1477151"
+    "https://www.printables.com/model/1477151",
+    "https://www.printables.com/model/358728",
+    "https://www.printables.com/model/768657",
+    "https://www.printables.com/model/1786545",
+    "https://www.printables.com/model/1690591",
+    "https://www.printables.com/model/1833282",
+    "https://www.printables.com/model/1501236",
+    "https://www.printables.com/model/1022931",
+    "https://www.printables.com/model/502306",
+    "https://www.printables.com/model/765229",
+    "https://www.printables.com/model/1315244",
+    "https://www.printables.com/model/1863268",
+    "https://www.printables.com/model/1863286"
   ]
 }
