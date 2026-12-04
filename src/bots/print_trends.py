@@ -250,6 +250,7 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
     token, chat_id = notify.prepare(state, dry_run)
 
     def deliver(text: str, kind: str, title: str) -> None:
+        log.info("print_trends: %d links in post", text.count("<a href"))
         cover = make_cover(
             _cover_title(text), kicker="3D-печать", palette=PALETTE,
             footer=f"print trends · {human_date_msk()}",
