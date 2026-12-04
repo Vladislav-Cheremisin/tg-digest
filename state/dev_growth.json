@@ -59,13 +59,15 @@
       "kinds": [
         "market",
         "resume",
-        "project"
+        "project",
+        "biz"
       ],
       "models": 0,
       "slots": [
         "morning",
         "midday",
-        "evening"
+        "evening",
+        "biz"
       ]
     }
   },
@@ -165,66 +167,85 @@
       "slot": "evening",
       "summary": "<b>Favicon Autopsy</b> — вставляешь URL, получаешь чек-лист: какие из шести файлов иконок у сайта реально есть, какие битые, а какие Google и Safari вообще не подхватят.\n\n<b>Стек:</b> Fastify, Drizzle ORM (кэш проверок в SQLite), TypeScript, cheerio для парсинга head.\n\n<b>Шаги:</b> роут принимает домен, дёргает главную и парсит link rel — за вечер хватит. Дальше HEAD-запросы по каждому файлу: 200,",
       "title": "Favicon Autopsy — вставляешь URL, получаешь чек-лист: какие из шести файлов иконок у сайта"
+    },
+    {
+      "at": "2026-12-04T17:55:25+00:00",
+      "date": "2026-12-04",
+      "kind": "biz",
+      "slot": "biz",
+      "summary": "<b>Веб-версия «гитарной комнаты»: stems + виртуальные усилители, без скачивания софта</b>\n\nВ мире это уже не экзотика. <a href=\"https://guitarist.tools\">Guitarist.tools</a> набрал обороты на Show HN: загружаешь трек — сервис вытаскивает из него дорожки (бас, барабаны, гитара, вокал), и ты играешь поверх в браузере, прогоняя звук через эмуляции реальных усилков. Moises и RipX продают то же самое ка",
+      "title": "Веб-версия «гитарной комнаты»: stems + виртуальные усилители, без скачивания софта"
     }
   ],
   "last_market": {
     "backend": {
-      "fresh": 4,
+      "fresh": 9,
       "median_salary": 70000,
       "titles": [
         "Требуется «Python Backend разработчик» (Москва)",
         "Требуется «Лид курса «Бэкенд-разработка»» (Москва, от 50 000 до 70 000 ₽)",
-        "Требуется «Стажер Backend-разработчик (Laravel)»",
-        "Требуется «Разработчик .NET (Стажер)» (Москва)"
+        "Требуется «Старший Backend-разработчик PHP (лидер команды)» (Москва)",
+        "Требуется «Backend-инженер (базы данных и потоковые данные)»",
+        "Требуется «Стажер Backend-разработчик (Laravel)»"
       ],
       "total_page": 30
     },
     "frontend": {
-      "fresh": 1,
-      "median_salary": 0,
+      "fresh": 7,
+      "median_salary": 270000,
       "titles": [
-        "Требуется «Head of Frontend / Head of UI»"
+        "Требуется «Head of Frontend (UI)» (Москва)",
+        "Требуется «Fullstack разработчик» (до 130 000 ₽)",
+        "Требуется «Системный аналитик» (от 250 000 до 270 000 ₽)",
+        "Требуется «Fullstack разработчик (React/Python)» (Москва)",
+        "Требуется «Администратор Odoo / Project manager Odoo» (Москва)"
       ],
-      "total_page": 30
+      "total_page": 28
     },
     "go": {
-      "fresh": 3,
+      "fresh": 4,
       "median_salary": 0,
       "titles": [
         "Требуется «ML developer + GO»",
         "Требуется «Flutter-разработчик» (Белград)",
+        "Требуется «Backend-инженер (базы данных и потоковые данные)»",
         "Требуется «DevSecOps Engineer»"
       ],
       "total_page": 30
     },
     "node.js": {
-      "fresh": 3,
-      "median_salary": 70000,
+      "fresh": 7,
+      "median_salary": 75000,
       "titles": [
         "Требуется «Лид курса «Бэкенд-разработка»» (Москва, от 50 000 до 70 000 ₽)",
-        "Требуется «Head of Frontend / Head of UI»",
-        "Требуется «Ведущий инженер / DBA» (Москва)"
+        "Требуется «Senior Infrastructure/DevOps Engineer»",
+        "Требуется «Senior Performance Engineer/ Senior Load Testing Engineer»",
+        "Требуется «Head of Frontend (UI)» (Москва)",
+        "Требуется «Java Developer» (от 75 000 ₽)"
       ],
       "total_page": 30
     },
     "react": {
-      "fresh": 1,
-      "median_salary": 0,
+      "fresh": 3,
+      "median_salary": 130000,
       "titles": [
+        "Требуется «Fullstack разработчик (React/Python)» (Москва)",
+        "Требуется «Fullstack разработчик» (до 130 000 ₽)",
         "Требуется «Стажёр-фронтенд разработчик» (Москва)"
       ],
       "total_page": 30
     },
     "typescript": {
-      "fresh": 4,
-      "median_salary": 70000,
+      "fresh": 5,
+      "median_salary": 130000,
       "titles": [
         "Требуется «Стажёр-фронтенд разработчик» (Москва)",
         "Требуется «Лид курса «Бэкенд-разработка»» (Москва, от 50 000 до 70 000 ₽)",
-        "Требуется «Head of Frontend / Head of UI»",
-        "Требуется «AppSec-инженер / Исследователь безопасности ПО (Senior)»"
+        "Требуется «Fullstack разработчик» (до 130 000 ₽)",
+        "Требуется «AppSec-инженер / Исследователь безопасности ПО (Senior)»",
+        "Требуется «Fullstack разработчик (React/Python)» (Москва)"
       ],
-      "total_page": 27
+      "total_page": 24
     }
   }
 }
