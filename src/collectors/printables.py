@@ -54,8 +54,17 @@ def search(query: str, limit: int = 30) -> list[dict]:
     return models
 
 
-def popular(topics: list[str], days: int = 120, limit: int = 12) -> list[dict]:
-    """Recent models with the most likes across a set of topic queries."""
+def popular(
+    topics: list[str],
+    days: int = 120,
+    limit: int = 12,
+    sort_by: str = "downloads",
+) -> list[dict]:
+    """Recent models ranked by demand.
+
+    ``sort_by="downloads"`` — что реально печатают (спрос).
+    ``sort_by="likes"`` — что нравится сообществу.
+    """
     since = (datetime.now(timezone.utc) - timedelta(days=days)).strftime("%Y-%m-%d")
     unique: dict[str, dict] = {}
     for topic in topics:
@@ -64,5 +73,12 @@ def popular(topics: list[str], days: int = 120, limit: int = 12) -> list[dict]:
                 continue
             unique[model["url"]] = model
 
-    ranked = sorted(unique.values(), key=lambda m: (m["likes"], m["downloads"]), reverse=True)
+    if sort_by == "likes":
+        def key(model: dict):
+            return (model["likes"], model["downloads"])
+    else:
+        def key(model: dict):
+            return (model["downloads"], model["likes"])
+
+    ranked = sorted(unique.values(), key=key, reverse=True)
     return ranked[:limit]
