@@ -90,6 +90,41 @@ RESUME_RULES = """Это пост с правкой резюме для senior-�
 Если резюме передано — опирайся на него. Если нет — давай совет по типовому
 senior-резюме и упомяни, что для точной правки нужно прислать текст."""
 
+BIZ_RULES = """Это исследовательский пост: какое приложение или сервис можно запустить
+в России, потому что в мире это уже популярно, а здесь ниша пустая.
+
+Формат: только готовый пост, HTML-теги <b>, <i>, <a href="...">. Без Markdown и ```.
+Длина 1100–1700 символов — здесь важнее польза, чем компактность.
+
+Структура:
+1. Заголовок (<b>) — ниша одной фразой.
+2. Что именно работает в мире: 2–3 примера продуктов, желательно со ссылками.
+3. Почему в России этого мало или нет: 2 предложения.
+4. «<b>Что сделать:</b>» — MVP: что входит, на чём, за сколько недель.
+5. «<b>Как зарабатывать:</b>» — модель монетизации и примерные цены в рублях.
+6. «<b>Риск:</b>» — одна честная оговорка.
+
+Опирайся на переданные материалы о том, что обсуждают в мире, и на свои знания.
+Если уверенности нет — помечай оценку как оценку, не выдумывай цифры рынка.
+Держись рядом со стеком читателя: веб, мобильные обёртки, no-code, простые сервисы.
+Не уходи в тяжёлый ML, железо или регулируемые отрасли."""
+
+FUN_RULES = """Это пост про пет-проект ЧИСТО ДЛЯ УДОВОЛЬСТВИЯ. Без монетизации,
+без пользы для рынка и без «прокачки как специалиста». Задача — чтобы человеку
+захотелось вечером сесть и сделать это ради кайфа и чтобы немного отпустило
+выгорание.
+
+Формат: только готовый пост, HTML-теги <b>, <i>, <a href="...">. Без Markdown.
+Длина 700–1000 символов.
+
+Структура:
+1. Идея (<b>) и почему это весело.
+2. Что из этого он уже умеет — опирайся на его стек, максимум одна новая мелочь.
+3. Первые шаги на вечер: 3 пункта.
+4. Что можно докрутить потом, если зайдёт.
+
+Тон — лёгкий, без давления и без «это прокачает твоё портфолио»."""
+
 ADVICE_RULES = """Это пост-рекомендация: что читателю учить прямо сейчас.
 Про рынок в целом не рассказывай — сразу к делу.
 
@@ -145,6 +180,8 @@ NUDGE_RULES = """Это субботний пинг: напомнить чита
 ANALYST_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{ANALYST_RULES}"
 MORNING_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{MORNING_RULES}"
 ADVICE_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{ADVICE_RULES}"
+BIZ_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{BIZ_RULES}"
+FUN_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{FUN_RULES}"
 RESUME_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{RESUME_RULES}"
 PROJECT_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{PROJECT_RULES}"
 JOKE_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{JOKE_RULES}"
@@ -263,6 +300,49 @@ def fetch_videos(analysis: dict) -> dict:
         if found:
             videos[item["name"]] = found[0]
     return videos
+
+
+def compose_biz(llm, state, data: dict, resume: str) -> str:
+    market = _market_diff(data["snapshot"], state.data.get("last_market", {}))
+    material = _headlines(data["hn"] + data["articles"], 12)
+    user = f"""Дата: {human_date_msk()}.
+
+Что обсуждают в мире за сутки:
+{material}
+
+Что происходит на рынке вакансий (для контекста):
+{market}
+
+Резюме читателя (его стек и опыт):
+{resume[:2500] or "(не передано)"}
+
+Что уже публиковалось (не повторяйся):
+{state.recent_blocks(20)}
+
+Сделай исследование ниши."""
+    raw = llm.chat(
+        [{"role": "system", "content": BIZ_SYSTEM}, {"role": "user", "content": user}],
+        temperature=0.95,
+        max_tokens=2200,
+    )
+    return fit_length(clean_post(raw), 1800)
+
+
+def compose_fun(llm, state, resume: str) -> str:
+    user = f"""Дата: {human_date_msk()}.
+Резюме читателя (что он уже умеет):
+{resume[:2000] or "(не передано)"}
+
+Что уже публиковалось (не повторяйся):
+{state.recent_blocks(15)}
+
+Придумай пет-проект для удовольствия."""
+    raw = llm.chat(
+        [{"role": "system", "content": FUN_SYSTEM}, {"role": "user", "content": user}],
+        temperature=1.15,
+        max_tokens=1200,
+    )
+    return fit_length(clean_post(raw), 1000)
 
 
 def compose_advice(llm, state, analysis: dict, videos: dict) -> str:
@@ -429,6 +509,27 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
 
     day = state.today()
     resume = os.environ.get("RESUME_TEXT", "").strip()
+
+    if slot in ("biz", "business"):
+        text = compose_biz(llm, state, data, resume)
+        cover = make_cover(
+            _cover_title(text), kicker="Ниша", palette=PALETTE,
+            footer=f"dev growth · {human_date_msk()}", name=f"dev_biz_{today_msk()}",
+        )
+        deliver(text, [cover], "biz", _cover_title(text))
+        state.data["last_market"] = data["snapshot"]
+        state.save()
+        return None
+
+    if slot in ("fun", "play"):
+        text = compose_fun(llm, state, resume)
+        cover = make_cover(
+            _cover_title(text), kicker="По кайфу", palette=PALETTE,
+            footer=f"dev growth · {human_date_msk()}", name=f"dev_fun_{today_msk()}",
+        )
+        deliver(text, [cover], "fun", _cover_title(text))
+        state.save()
+        return None
 
     if slot in ("advice", "learn"):
         analysis = analyze(llm, data, state.data.get("last_market", {}), resume)

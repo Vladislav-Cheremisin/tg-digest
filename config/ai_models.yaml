@@ -46,8 +46,8 @@ libs_frontend:
   - "topic:svelte"
 
 libs_backend:
-  - "topic:nodejs"
   - "topic:fastify"
   - "topic:nestjs"
   - "language:TypeScript topic:backend"
-  - "topic:express"
+  - "topic:trpc"
+  - "topic:orm language:TypeScript"

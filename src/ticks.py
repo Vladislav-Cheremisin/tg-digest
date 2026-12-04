@@ -36,9 +36,11 @@ FACTORY = "game-factory"
 SCHEDULE: list[tuple] = [
     ("06:05", DIGEST, "dev-growth.yml", {"slot": "morning"}),
     ("07:05", DIGEST, "ai-models.yml", {"slot": "morning"}),
+    ("08:05", DIGEST, "dev-growth.yml", {"slot": "biz"}),
     ("09:05", DIGEST, "ai-models.yml", {"slot": "libs_frontend"}),
     ("10:05", DIGEST, "dev-growth.yml", {"slot": "midday"}),
     ("13:05", DIGEST, "ai-models.yml", {"slot": "libs_backend"}),
+    ("17:05", DIGEST, "dev-growth.yml", {"slot": "fun"}),
     ("12:05", DIGEST, "print-trends.yml", {"slot": "afternoon"}),
     ("14:05", DIGEST, "ai-models.yml", {"slot": "evening"}),
     ("15:05", DIGEST, "dev-growth.yml", {"slot": "evening"}),
