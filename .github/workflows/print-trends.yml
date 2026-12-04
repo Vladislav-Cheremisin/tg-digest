@@ -36,6 +36,14 @@ jobs:
       - name: Dependencies
         run: pip install -r requirements.txt
 
+      # Job стартует с коммита момента постановки в очередь. Без подтягивания
+      # бот читает устаревший state.json и потом конфликтует при записи.
+      - name: Refresh state
+        run: |
+          git config user.name "tg-digest"
+          git config user.email "tg-digest@users.noreply.github.com"
+          git pull --rebase --autostash origin main || true
+
       - name: Run bot
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
