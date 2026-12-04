@@ -35,3 +35,19 @@ hn_queries:
   - "open weights model"
   - "LLM release"
   - "text to video model"
+
+# Библиотеки для отдельного поста: фронтовые в 12:05, бэкендовые в 16:05.
+# Только JS/Node-экосистема. Запросы — синтаксис поиска GitHub.
+libs_frontend:
+  - "topic:react"
+  - "topic:frontend language:TypeScript"
+  - "topic:ui language:TypeScript"
+  - "topic:vue"
+  - "topic:svelte"
+
+libs_backend:
+  - "topic:nodejs"
+  - "topic:fastify"
+  - "topic:nestjs"
+  - "language:TypeScript topic:backend"
+  - "topic:express"

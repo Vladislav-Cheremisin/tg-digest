@@ -111,9 +111,38 @@ FACT_RULES = """Формат: только готовый пост. HTML-тег�
 Хорошо, если есть личный угол: разработка, страйкбол, дом, быт.
 Можно опираться на материал из списка кандидатов — тогда дай ссылку."""
 
+LIBS_RULES = """Это пост про одну библиотеку, которая популярна на GitHub и востребована рынком.
+Формат: только готовый пост, HTML-теги <b>, <i>, <a href="...">. Без Markdown и ```.
+Длина 900–1300 символов.
+
+Структура:
+1. Заголовок с названием (<b>), без пафоса.
+2. Что это и какую задачу решает — простым языком.
+3. Как примерно устроена: 2–3 предложения, без дебрей.
+4. «<b>Сколько учить:</b>» — реалистичный срок для senior-фронтендера.
+5. «<b>Зачем тебе:</b>» — что это даёт на рынке, с опорой на данные о спросе.
+6. Ссылка на GitHub.
+
+Не выдумывай факты о библиотеке: опирайся на описание, темы и звёзды из данных.
+Если чего-то не знаешь — не утверждай."""
+
+TOOL_RULES = """Это пост про инструмент или приём, который улучшает рабочий процесс разработчика.
+Формат: только готовый пост, HTML-теги <b>, <i>, <a href="...">. Без Markdown.
+Длина 700–1000 символов.
+
+Структура:
+1. Что за инструмент.
+2. Какую боль решает.
+3. Как начать за 15 минут.
+4. Ссылка, если она есть в данных.
+
+Без воды и без «в современном мире». Конкретика."""
+
 _PERSONA = os.environ.get("PERSONA_AI", "").strip() or PERSONA_NEUTRAL
 WRITE_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{WRITE_RULES}"
 FACT_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{FACT_RULES}"
+LIBS_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{LIBS_RULES}"
+TOOL_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{TOOL_RULES}"
 
 FALLBACK_LINES = [
     "Сегодня пусто. Я прошерстил всё, что обычно даёт сигнал: ни одной внятной новой "
@@ -367,6 +396,122 @@ def _run_intro(state: State, dry_run: bool) -> None:
     state.save()
 
 
+def _demand(name: str, downloads: int = 0) -> str:
+    """Спрос на библиотеку: npm-скачивания и упоминания в вакансиях."""
+    parts = []
+    if downloads:
+        parts.append(f"{downloads:,} скачиваний в неделю на npm")
+    vacancies = collectors.habr.vacancies(name, limit=20)
+    if vacancies:
+        parts.append(f"{len(vacancies)} вакансий на Хабре её упоминают")
+    return "; ".join(parts) or "прямых данных о спросе нет"
+
+
+def _pick_library(slot: str, state: State) -> list[dict]:
+    cfg = load_config(BOT)
+    domain = "frontend" if "front" in slot else "backend"
+    repos: list[dict] = []
+    for query in cfg.get(f"libs_{domain}", []):
+        repos += collectors.github.top_repos(query, limit=12)
+
+    unique = {repo["url"]: repo for repo in repos if repo["url"]}
+    ranked = sorted(unique.values(), key=lambda repo: repo["stars"], reverse=True)
+
+    # Отсеиваем «не библиотеки»: если пакета нет в npm или его почти не ставят,
+    # это не то, что можно выучить и применить. freeCodeCamp так и отваливается.
+    picked: list[dict] = []
+    for repo in ranked[:15]:
+        if state.is_seen(repo["url"]):
+            continue
+        downloads = collectors.npm.last_week(repo["name"])
+        if downloads >= 20000:
+            repo["npm_week"] = downloads
+            picked.append(repo)
+    return picked
+
+
+def compose_library(llm: LLM, state: State, repo: dict, demand: str) -> str:
+    user = f"""Библиотека: {repo['name']} ({repo['full_name']})
+Ссылка: {repo['url']}
+Звёзд на GitHub: {repo['stars']:,}
+Язык: {repo['language']}
+Последний пуш: {repo['pushed_at']}
+Описание: {repo['description']}
+Темы: {', '.join(repo['topics'][:10]) or '(нет)'}
+Спрос: {demand}
+
+Что уже публиковалось (не повторяйся):
+{state.recent_blocks(12)}
+
+Сделай пост."""
+    raw = llm.chat(
+        [{"role": "system", "content": LIBS_SYSTEM}, {"role": "user", "content": user}],
+        temperature=0.9,
+        max_tokens=1400,
+    )
+    return fit_length(clean_post(raw), 1300)
+
+
+def compose_tool(llm: LLM, state: State, items: list[Item]) -> str:
+    material = "\n".join(f"- {item.title} ({item.url})" for item in items[:8]) or "(нет)"
+    user = f"""Что обсуждают за сутки:
+{material}
+
+Что уже публиковалось (не повторяйся):
+{state.recent_blocks(12)}
+
+Сделай пост про инструмент."""
+    raw = llm.chat(
+        [{"role": "system", "content": TOOL_SYSTEM}, {"role": "user", "content": user}],
+        temperature=1.0,
+        max_tokens=1100,
+    )
+    return fit_length(clean_post(raw), 1000)
+
+
+def _run_libs(slot: str, state: State, dry_run: bool, collect_only: bool) -> None:
+    cfg = load_config(BOT)
+    fresh = _pick_library(slot, state)
+
+    if collect_only:
+        for repo in fresh[:10]:
+            print(f"{repo['stars']:>8} {repo['full_name']} — {repo['description'][:80]}")
+        return
+
+    llm = LLM(os.environ.get("DEEPSEEK_API_KEY", "").strip())
+    token, chat_id = notify.prepare(state, dry_run)
+
+    if fresh:
+        repo = fresh[0]
+        demand = _demand(repo["name"], repo.get("npm_week", 0))
+        log.info("ai_models: library %s (%s stars), demand: %s",
+                 repo["full_name"], repo["stars"], demand)
+        text = compose_library(llm, state, repo, demand)
+        title = repo["name"]
+        kind = "library"
+        state.mark_seen([repo["url"]])
+    else:
+        items = collectors.hn.collect(cfg.get("hn_queries", []), hours=48)
+        text = compose_tool(llm, state, items)
+        title = "инструмент"
+        kind = "tool"
+
+    cover = make_cover(
+        _cover_title(text), kicker="Библиотека" if kind == "library" else "Инструмент",
+        palette=PALETTE, footer=f"AI models · {human_date_msk()}",
+        name=f"ai_{kind}_{today_msk()}",
+    )
+    if dry_run:
+        print("\n" + "=" * 60)
+        print(text)
+        print("=" * 60)
+    else:
+        send_post(token, chat_id, text, [cover])
+    state.add_history(kind, title, slot, text)
+    state.bump(kind)
+    state.mark_slot(slot)
+
+
 def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | None:
     cfg = load_config(BOT)
     state = State(BOT, dry_run)
@@ -379,6 +524,11 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
 
     if state.slot_done(slot):
         log.info("ai_models: slot %s already delivered today, skipping", slot)
+        return None
+
+    if slot in ("libs_frontend", "libs_backend"):
+        _run_libs(slot, state, dry_run, collect_only)
+        state.save()
         return None
 
     items = collect(cfg)

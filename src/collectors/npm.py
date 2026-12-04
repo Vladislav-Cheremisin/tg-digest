@@ -19,6 +19,13 @@ def _downloads(package: str, start, end) -> int:
         return 0
 
 
+def last_week(package: str) -> int:
+    """Скачивания за последнюю неделю — быстрый прокси спроса."""
+    end = datetime.now(timezone.utc).date() - timedelta(days=1)
+    start = end - timedelta(days=6)
+    return _downloads(package, start, end)
+
+
 def growth(packages: list[str], days: int = 7) -> list[dict]:
     """Week-over-week change in downloads for each package."""
     end = datetime.now(timezone.utc).date() - timedelta(days=1)
