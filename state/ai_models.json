@@ -45,8 +45,7 @@
       "slots": [
         "morning",
         "evening",
-        "libs_frontend",
-        "libs_backend"
+        "libs_frontend"
       ]
     }
   },
