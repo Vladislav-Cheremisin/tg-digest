@@ -419,12 +419,26 @@ def _pick_library(slot: str, state: State) -> list[dict]:
 
     # Отсеиваем «не библиотеки»: если пакета нет в npm или его почти не ставят,
     # это не то, что можно выучить и применить. freeCodeCamp так и отваливается.
+    #
+    # Верхняя граница по скачиваниям и список мейнстрима убирают «выучи React»:
+    # читатель — senior, ему нужны инструменты, которых у него ещё нет.
+    resume = os.environ.get("RESUME_TEXT", "").lower()
+    mainstream = {
+        "react", "react-dom", "vue", "next", "nuxt", "svelte", "@angular/core",
+        "express", "axios", "lodash", "jquery", "redux", "typescript", "webpack",
+        "vite", "prettier", "eslint", "jest", "storybook", "tailwindcss",
+        "styled-components", "sass", "moment", "graphql", "apollo-server", "koa",
+    }
+
     picked: list[dict] = []
-    for repo in ranked[:15]:
+    for repo in ranked[:20]:
         if state.is_seen(repo["url"]):
             continue
+        name = repo["name"].lower()
+        if name in mainstream or (name and name in resume):
+            continue
         downloads = collectors.npm.last_week(repo["name"])
-        if downloads >= 20000:
+        if 20000 <= downloads <= 20_000_000:
             repo["npm_week"] = downloads
             picked.append(repo)
     return picked
