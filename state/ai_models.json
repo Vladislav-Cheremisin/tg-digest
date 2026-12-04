@@ -37,12 +37,14 @@
       "facts": 1,
       "kinds": [
         "model",
-        "fact"
+        "fact",
+        "library"
       ],
       "models": 1,
       "slots": [
         "morning",
-        "evening"
+        "evening",
+        "libs_frontend"
       ]
     }
   },
@@ -118,6 +120,14 @@
       "slot": "evening",
       "summary": "Смотри, нашёл штуку, которая может сэкономить нервы не только на работе.\n\nВсе дружно пересели на AI-автодополнение и перестали читать код. А он генерится пачками. Meta на этой неделе начала резать в рекомендациях Instagram любой ИИ-контент без пометки — <a href=\"https://the-decoder.com/meta-blocks-unlabeled-ai-content-from-instagram-recommendations-as-synthetic-influencers-flood-the-platform/\">а р",
       "title": "Смотри, нашёл штуку, которая может сэкономить нервы не только на работе."
+    },
+    {
+      "at": "2026-12-04T17:52:06+00:00",
+      "date": "2026-12-04",
+      "kind": "library",
+      "slot": "libs_frontend",
+      "summary": "<b>React — библиотека, на которой ты и так сидишь</b>\n\nСмотри, тут забавный момент. Формат требует рассказать про библиотеку с GitHub, а самая популярная — это React. 252 тысячи звёзд, 271 миллион скачиваний в неделю на npm. Ты её знаешь, но давай по фактам, вдруг что-то упустил.\n\nЗадача простая: описываешь интерфейс как состояние, а не дёргаешь DOM руками. Меняется стейт — React сам решает, что п",
+      "title": "react"
     }
   ],
   "last_model_date": "2026-12-04",
@@ -234,6 +244,7 @@
     "cebaa88548ea8fce",
     "bf64f7568c67f9cc",
     "4ac9e1eff1f9a878",
-    "60b03cb2fefa1d71"
+    "60b03cb2fefa1d71",
+    "https://github.com/react/react"
   ]
 }
