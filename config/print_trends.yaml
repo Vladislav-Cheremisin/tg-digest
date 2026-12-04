@@ -1,8 +1,8 @@
 # Bot 3 — 3D printing trends.
-# 15:00 MSK what to print, 19:00 MSK what to sell.
+# 15:05 MSK what to print, 19:05 MSK what to sell.
 
-# Printables search topics. They are broad on purpose: the bot wants the
-# current wave, not one niche.
+# Темы для поиска на Printables. Чем шире список, тем больше пул моделей:
+# бот не повторяется, пока не кончатся свежие варианты.
 topics:
   - flexi
   - articulated
@@ -14,6 +14,16 @@ topics:
   - keychain
   - airsoft
   - "home improvement"
+  - kitchen
+  - bathroom
+  - garden
+  - pet
+  - "cable management"
+  - car
+  - "board game"
+  - tools
+  - storage
+  - hooks
 
 days: 120
 

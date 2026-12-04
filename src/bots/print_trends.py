@@ -82,7 +82,7 @@ IDEA_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{IDEA_RULES}"
 
 def gather(cfg: dict) -> dict:
     models = collectors.printables.popular(
-        cfg.get("topics", []), days=cfg.get("days", 120), limit=30, sort_by="downloads"
+        cfg.get("topics", []), days=cfg.get("days", 120), limit=90, sort_by="downloads"
     )
     news = collectors.rss.collect(cfg.get("feeds", []), per_feed=3)
     return {"models": models, "news": news}
