@@ -12,7 +12,9 @@
     "game-factory:factory.yml:12:05:{}",
     "game-factory:factory.yml:13:05:{}",
     "tg-digest:ai-models.yml:14:05:{\"slot\": \"evening\"}",
-    "game-factory:factory.yml:14:05:{}"
+    "game-factory:factory.yml:14:05:{}",
+    "tg-digest:dev-growth.yml:15:05:{\"slot\": \"evening\"}",
+    "game-factory:factory.yml:15:05:{}"
   ],
   "alerted": ""
 }
