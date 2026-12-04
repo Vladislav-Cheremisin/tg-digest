@@ -9,6 +9,7 @@ Slot logic (per the original spec):
 from __future__ import annotations
 
 import os
+import re
 from datetime import datetime, timedelta, timezone
 
 from .. import collectors, notify
@@ -17,7 +18,7 @@ from ..image import make_cover
 from ..model import Item
 from ..state import State
 from ..telegram import send_post
-from ..utils import human_date_msk, log, now_utc, today_msk
+from ..utils import http_json, human_date_msk, log, now_utc, today_msk
 from ..write import ADDRESS_RULE, INTRO_RULES, LLM, clean_post, fit_length, parse_json
 
 BOT = "ai_models"
@@ -396,6 +397,23 @@ def _run_intro(state: State, dry_run: bool) -> None:
     state.save()
 
 
+def _npm_belongs_to(package: str, full_name: str) -> bool:
+    """Проверяет, что npm-пакет — это действительно этот репозиторий.
+
+    Без этого в подборку попадают приложения с одноимённым пакетом:
+    репозиторий Twenty (CRM) и случайный npm-пакет twenty — разные вещи.
+    """
+    try:
+        meta = http_json(
+            f"https://registry.npmjs.org/{package}", retries=1, timeout=15
+        )
+    except Exception:  # noqa: BLE001
+        return False
+    repository = meta.get("repository") or {}
+    url = repository.get("url") if isinstance(repository, dict) else str(repository)
+    return bool(url) and full_name.lower() in str(url).lower()
+
+
 def _demand(name: str, downloads: int = 0) -> str:
     """Спрос на библиотеку: npm-скачивания и упоминания в вакансиях."""
     parts = []
@@ -430,6 +448,12 @@ def _pick_library(slot: str, state: State) -> list[dict]:
         "styled-components", "sass", "moment", "graphql", "apollo-server", "koa",
     }
 
+    library_hint = re.compile(
+        r"librar|framework|toolkit|sdk|component|hook|util|orm|client|server|"
+        r"router|engine|cli|plugin|package",
+        re.IGNORECASE,
+    )
+
     picked: list[dict] = []
     for repo in ranked[:20]:
         if state.is_seen(repo["url"]):
@@ -437,7 +461,11 @@ def _pick_library(slot: str, state: State) -> list[dict]:
         name = repo["name"].lower()
         if name in mainstream or (name and name in resume):
             continue
-        downloads = collectors.npm.last_week(repo["name"])
+        if not library_hint.search(repo.get("description") or ""):
+            continue
+        if not _npm_belongs_to(name, repo["full_name"]):
+            continue
+        downloads = collectors.npm.last_week(name)
         if 20000 <= downloads <= 20_000_000:
             repo["npm_week"] = downloads
             picked.append(repo)
