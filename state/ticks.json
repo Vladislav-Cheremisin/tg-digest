@@ -7,7 +7,9 @@
     "game-factory:factory.yml:09:05:{}",
     "tg-digest:dev-growth.yml:10:05:{\"slot\": \"midday\"}",
     "game-factory:factory.yml:10:05:{}",
-    "game-factory:factory.yml:11:05:{}"
+    "game-factory:factory.yml:11:05:{}",
+    "tg-digest:print-trends.yml:12:05:{\"slot\": \"afternoon\"}",
+    "game-factory:factory.yml:12:05:{}"
   ],
   "alerted": ""
 }
