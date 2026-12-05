@@ -55,13 +55,15 @@
       "kinds": [
         "fact",
         "fact",
+        "library",
         "library"
       ],
       "models": 0,
       "slots": [
         "evening",
         "morning",
-        "libs_frontend"
+        "libs_frontend",
+        "libs_backend"
       ]
     }
   },
@@ -185,6 +187,14 @@
       "slot": "libs_frontend",
       "summary": "<b>React Native</b>\n\nСмотри, это тот же React, только рисует не в браузере, а нативными виджетами телефона. Пишешь один раз на JS/TS — получаешь приложение под iOS и Android. Не «сайт в обёртке», как Cordova, а настоящие кнопки и списки.\n\nУстроено так: твой JS-код крутится в отдельном потоке, а мост (сейчас уже JSI, без старого async-моста) дёргает нативный код на C++/Swift/Java. Поэтому в репе и ",
       "title": "react-native"
+    },
+    {
+      "at": "2026-12-05T13:07:16+00:00",
+      "date": "2026-12-05",
+      "kind": "library",
+      "slot": "libs_backend",
+      "summary": "<b>TypeORM: ORM, который живёт в TypeScript как родной</b>\n\nСмотри, ты уходишь в бэкенд — и первое, обо что спотыкаешься, это база. Писать SQL руками можно, но когда у тебя десяток таблиц и связи между ними, хочется описывать данные кодом. ORM (object-relational mapping) — это прослойка, которая превращает таблицы в классы, а строки в объекты. TypeORM делает это на TypeScript, с типами и автодопол",
+      "title": "typeorm"
     }
   ],
   "last_model_date": "2026-12-04",
@@ -324,6 +334,7 @@
     "026d0a1b76b03d3e",
     "674bdc360ecb7d20",
     "6c7d117aaa8ba0fc",
-    "https://github.com/react/react-native"
+    "https://github.com/react/react-native",
+    "https://github.com/typeorm/typeorm"
   ]
 }
