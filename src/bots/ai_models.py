@@ -18,7 +18,7 @@ from ..image import make_cover
 from ..model import Item
 from ..state import State
 from ..telegram import send_post
-from ..utils import http_json, human_date_msk, log, now_utc, today_msk
+from ..utils import http_json, human_date_msk, log, msk_hour, now_utc, today_msk
 from ..write import ADDRESS_RULE, INTRO_RULES, LLM, clean_post, fit_length, parse_json
 
 BOT = "ai_models"
@@ -567,6 +567,12 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
     if state.slot_done(slot):
         log.info("ai_models: slot %s already delivered today, skipping", slot)
         return None
+
+    if not dry_run and not collect_only and os.environ.get("FORCE_RUN") != "1":
+        hour = msk_hour()
+        if not 7 <= hour < 23:
+            log.info("%s: ночное окно (%02d:00 МСК), пропускаем", BOT, hour)
+            return None
 
     if slot in ("libs_frontend", "libs_backend"):
         _run_libs(slot, state, dry_run, collect_only)

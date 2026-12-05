@@ -7,13 +7,14 @@
 from __future__ import annotations
 
 import os
+import re
 
 from .. import collectors, notify
 from ..config import load_config
 from ..image import make_cover
 from ..state import State
 from ..telegram import send_post
-from ..utils import human_date_msk, log, today_msk
+from ..utils import human_date_msk, log, msk_hour, today_msk
 from ..write import ADDRESS_RULE, INTRO_RULES, LLM, clean_post, fit_length
 
 BOT = "print_trends"
@@ -40,6 +41,8 @@ TREND_RULES = """Это подборка: пять моделей, которы�
    • одно предложение: что это и кому надо,
    • одна короткая фраза: почему заходит или в чём подвох.
 3. Одна строка-вывод: на чём из этого ты бы заработал.
+
+Все пять ссылок должны быть на РАЗНЫЕ модели. Один и тот же URL дважды — ошибка.
 
 Ссылки обязательны на каждую модель из списка. Не выдумывай модели и ссылки,
 которых нет в данных."""
@@ -98,6 +101,11 @@ def _models_block(models: list[dict]) -> str:
     )
 
 
+def _unique_links(text: str) -> int:
+    """Сколько РАЗНЫХ ссылок в посте — пять одинаковых не считаются подборкой."""
+    return len(set(re.findall(r'href="([^"]+)"', text or "")))
+
+
 def _news_block(news) -> str:
     return "\n".join(f"- {item.title} ({item.source})" for item in news[:6]) or "(нет)"
 
@@ -120,10 +128,10 @@ def compose_trend(llm: LLM, state: State, data: dict) -> str:
         max_tokens=1800,
     )
     text = clean_post(raw)
-    if text.count("<a href") < 4:
+    if _unique_links(text) < 4:
         retry = user + (
-            "\n\nВ прошлый раз ты дал меньше четырёх ссылок. "
-            "У каждой из пяти моделей должна быть ссылка из списка. Перепиши."
+            "\n\nВ прошлый раз ссылки повторялись или их было меньше четырёх. "
+            "Пять пунктов — это пять РАЗНЫХ моделей, у каждой своя ссылка. Перепиши."
         )
         raw = llm.chat(
             [{"role": "system", "content": TREND_SYSTEM}, {"role": "user", "content": retry}],
@@ -156,10 +164,10 @@ def compose_money(llm: LLM, state: State, data: dict) -> str:
     )
     text = clean_post(raw)
     # Если ссылок меньше четырёх — просим переписать, а не отправляем как есть.
-    if text.count("<a href") < 4:
+    if _unique_links(text) < 4:
         retry = user + (
-            "\n\nВ прошлый раз ты дал меньше четырёх ссылок. "
-            "Каждая из пяти позиций обязана содержать ссылку из списка. Перепиши."
+            "\n\nВ прошлый раз ссылки повторялись или их было меньше четырёх. "
+            "Пять позиций — это пять РАЗНЫХ моделей, у каждой своя ссылка. Перепиши."
         )
         raw = llm.chat(
             [{"role": "system", "content": MONEY_SYSTEM}, {"role": "user", "content": retry}],
@@ -230,6 +238,12 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
     if state.slot_done(slot):
         log.info("print_trends: slot %s already delivered today, skipping", slot)
         return None
+
+    if not dry_run and not collect_only and os.environ.get("FORCE_RUN") != "1":
+        hour = msk_hour()
+        if not 7 <= hour < 23:
+            log.info("%s: ночное окно (%02d:00 МСК), пропускаем", BOT, hour)
+            return None
 
     data = gather(cfg)
     # Раньше при пустом списке свежих моделей бот падал обратно на весь топ —

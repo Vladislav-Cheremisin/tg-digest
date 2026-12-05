@@ -119,6 +119,10 @@ def today_msk() -> str:
     return now_utc().astimezone(MSK).strftime("%Y-%m-%d")
 
 
+def msk_hour() -> int:
+    return now_utc().astimezone(MSK).hour
+
+
 def human_date_msk() -> str:
     months = (
         "января февраля марта апреля мая июня июля августа сентября "

@@ -14,7 +14,7 @@ from ..config import load_config
 from ..image import make_cover
 from ..state import State
 from ..telegram import send_post
-from ..utils import human_date_msk, log, today_msk
+from ..utils import human_date_msk, log, msk_hour, today_msk
 from ..write import ADDRESS_RULE, INTRO_RULES, LLM, clean_post, fit_length, parse_json
 
 BOT = "dev_growth"
@@ -480,6 +480,12 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
     if state.slot_done(slot):
         log.info("dev_growth: slot %s already delivered today, skipping", slot)
         return None
+
+    if not dry_run and not collect_only and os.environ.get("FORCE_RUN") != "1":
+        hour = msk_hour()
+        if not 7 <= hour < 23:
+            log.info("%s: ночное окно (%02d:00 МСК), пропускаем", BOT, hour)
+            return None
 
     data = gather(cfg)
 
