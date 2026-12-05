@@ -1,9 +1,6 @@
 name: AI models
 
 on:
-  schedule:
-    - cron: "5 7 * * *"   # 10:00 MSK — morning
-    - cron: "5 14 * * *"  # 17:00 MSK — evening
   workflow_dispatch:
     inputs:
       slot:
