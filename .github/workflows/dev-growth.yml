@@ -8,6 +8,11 @@ on:
         required: false
         default: ""
 
+      force:
+        description: "1 = разрешить запуск вне дневного окна"
+        required: false
+        default: ""
+
 permissions:
   contents: write
 
@@ -45,6 +50,7 @@ jobs:
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           TG_TOKEN: ${{ secrets.DEV_BOT_TOKEN }}
+          FORCE_RUN: ${{ inputs.force }}
           TG_CHAT_ID: ${{ secrets.DEV_BOT_CHAT }}
           RESUME_TEXT: ${{ secrets.RESUME_TEXT }}
           PERSONA_DEV: ${{ secrets.PERSONA_DEV }}
