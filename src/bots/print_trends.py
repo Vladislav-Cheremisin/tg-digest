@@ -85,7 +85,7 @@ IDEA_SYSTEM = f"{_PERSONA}\n\n{ADDRESS_RULE}\n\n{IDEA_RULES}"
 
 def gather(cfg: dict) -> dict:
     models = collectors.printables.popular(
-        cfg.get("topics", []), days=cfg.get("days", 120), limit=90, sort_by="downloads"
+        cfg.get("topics", []), days=cfg.get("days", 240), limit=200, sort_by="downloads"
     )
     news = collectors.rss.collect(cfg.get("feeds", []), per_feed=3)
     return {"models": models, "news": news}
@@ -249,6 +249,11 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
     # Раньше при пустом списке свежих моделей бот падал обратно на весь топ —
     # и повторял вчерашнюю модель. Теперь честно уходит в свою идею.
     fresh = [m for m in data["models"] if not state.is_seen(m["url"])]
+    if not fresh:
+        # Пул кончился: лучше начать круг заново, чем прислать пять пунктов без ссылок.
+        log.info("print_trends: пул исчерпан, начинаем круг заново")
+        state.data["seen"] = []
+        fresh = list(data["models"])
     data["models"] = fresh[:12]
 
     api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
