@@ -104,13 +104,15 @@
         "joke",
         "advice",
         "market",
-        "biz"
+        "biz",
+        "resume"
       ],
       "models": 0,
       "slots": [
         "advice",
         "morning",
-        "biz"
+        "biz",
+        "midday"
       ]
     }
   },
@@ -298,6 +300,14 @@
       "slot": "biz",
       "summary": "<b>Личные видеоархивы: оцифровка плёнки и VHS как сервис, а не как хобби на пенсии</b>\n\nСмотрю на свежий Show HN — <a href=\"https://tapesplit.org\">Tapesplit</a>, проект, который начинался как «дай оцифрую бабушкины кассеты», а превратился в семейный архив с нарезкой на события и поиском по датам. И тут же рядом — <a href=\"https://offlaneai.com/\">Offlane AI</a>, который показывает: люди хотят обраб",
       "title": "Личные видеоархивы: оцифровка плёнки и VHS как сервис, а не как хобби на пенсии"
+    },
+    {
+      "at": "2026-12-06T10:06:40+00:00",
+      "date": "2026-12-06",
+      "kind": "resume",
+      "slot": "midday",
+      "summary": "<b>Смени заголовок «Frontend-разработчик» на «Senior Frontend / Fullstack (Node.js)»</b>\n\nСейчас в шапке ты сам себя запер во фронте, а в опыте уже есть openAPI-схемы, миграции и PostgreSQL — то есть ты фактически работаешь на стыке с бэком. Рекрутер, который ищет fullstack или «фронт с бэком», просто не дочитает до этого.\n\nКак переписать: <i>Senior Frontend / Fullstack Developer — React, Next.js,",
+      "title": "Смени заголовок «Frontend-разработчик» на «Senior Frontend / Fullstack (Node.js)»"
     }
   ],
   "last_market": {
