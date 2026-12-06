@@ -53,6 +53,9 @@ jobs:
           FORCE_RUN: ${{ inputs.force }}
           TG_CHAT_ID: ${{ secrets.DEV_BOT_CHAT }}
           RESUME_TEXT: ${{ secrets.RESUME_TEXT }}
+          RESUME_FRONTEND: ${{ secrets.RESUME_FRONTEND }}
+          RESUME_AI: ${{ secrets.RESUME_AI }}
+          RESUME_PRODUCT: ${{ secrets.RESUME_PRODUCT }}
           PERSONA_DEV: ${{ secrets.PERSONA_DEV }}
         run: |
           SLOT="${{ inputs.slot }}"

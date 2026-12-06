@@ -468,6 +468,24 @@ def _run_intro(state: State, dry_run: bool) -> None:
     state.save()
 
 
+def _resumes() -> str:
+    """Три резюме под разные воронки: frontend, AI, product."""
+    blocks = []
+    for label, env_name in (
+        ("Frontend (основное)", "RESUME_FRONTEND"),
+        ("AI Engineer", "RESUME_AI"),
+        ("Product Engineer", "RESUME_PRODUCT"),
+    ):
+        body = os.environ.get(env_name, "").strip()
+        if body:
+            blocks.append(f"### Резюме: {label}\n{body[:3000]}")
+    if not blocks:
+        legacy = os.environ.get("RESUME_TEXT", "").strip()
+        if legacy:
+            blocks.append(f"### Резюме (единственное)\n{legacy[:3000]}")
+    return "\n\n".join(blocks) or "(резюме не переданы)"
+
+
 def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | None:
     cfg = load_config(BOT)
     state = State(BOT, dry_run)
@@ -514,7 +532,7 @@ def run(slot: str, dry_run: bool = False, collect_only: bool = False) -> str | N
         state.mark_slot(slot)
 
     day = state.today()
-    resume = os.environ.get("RESUME_TEXT", "").strip()
+    resume = _resumes()
 
     if slot in ("biz", "business"):
         text = compose_biz(llm, state, data, resume)
