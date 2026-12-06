@@ -97,16 +97,18 @@
     "2026-12-06": {
       "facts": 0,
       "focus": [
-        "AI-интеграции на TS (Vercel AI SDK / openai SDK): стриминг, tool-calling, RAG-обвязка",
-        "Node.js-бэкенд на NestJS: контроллеры, DI, валидация, PostgreSQL"
+        "Node.js + NestJS (базовый бэкенд-слой)",
+        "AI-интеграции в бэкенде (OpenAI API, стриминг, очереди)"
       ],
       "kinds": [
         "joke",
-        "advice"
+        "advice",
+        "market"
       ],
       "models": 0,
       "slots": [
-        "advice"
+        "advice",
+        "morning"
       ]
     }
   },
@@ -278,6 +280,14 @@
       "slot": "advice",
       "summary": "<b>AI-интеграции на TypeScript: стриминг и tool-calling</b>\n\nУ тебя в резюме уже есть живой кейс с AI-генерацией и Claude-скиллами — то есть ты не с нуля заходишь, а достраиваешь то, что рынок сейчас вырывает с руками. Причём учить ML не надо: покажи, что умеешь встраивать LLM в продукт на TS — стримить ответы, дёргать инструменты, аккуратно обрабатывать ошибки. Это самый короткий мост из senior f",
       "title": "AI-интеграции на TypeScript: стриминг и tool-calling"
+    },
+    {
+      "at": "2026-12-06T06:06:53+00:00",
+      "date": "2026-12-06",
+      "kind": "market",
+      "slot": "morning",
+      "summary": "<b>Go со медианой 450k — а фронт тем временем на паузе</b>\n\nОткрыла утреннюю выдачу: по frontend/react/typescript — 1–2 свежие вакансии, по backend — 3, по Go — 5 со медианой 450k ₽. Но вот что интереснее цифр: npm-загрузки @nestjs/core +4.0% и hono +4.2% — бэкенд-вакансии всё чаще хотят Node-стек, а не только Go. Так что тебе не «с нуля в бэкенд», а достроить знакомое: TypeScript, Next.js, Postgr",
+      "title": "Go со медианой 450k — а фронт тем временем на паузе"
     }
   ],
   "last_market": {
@@ -301,10 +311,11 @@
       "total_page": 28
     },
     "go": {
-      "fresh": 4,
+      "fresh": 5,
       "median_salary": 450000,
       "titles": [
         "Требуется «AI-Native Go Engineer» (Москва, от 450 000 ₽)",
+        "Требуется «Golang-разработчик» (Москва)",
         "Требуется «Fullstack-разработчик (Golang+React)» (Белград)",
         "Требуется «Middle/Senior Golang Developer (Сервис CNAPP)» (Москва)",
         "Требуется «Golang разработчик (с опытом в PHP)»"
