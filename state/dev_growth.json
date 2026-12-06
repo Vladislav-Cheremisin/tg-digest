@@ -103,12 +103,14 @@
       "kinds": [
         "joke",
         "advice",
-        "market"
+        "market",
+        "biz"
       ],
       "models": 0,
       "slots": [
         "advice",
-        "morning"
+        "morning",
+        "biz"
       ]
     }
   },
@@ -288,14 +290,23 @@
       "slot": "morning",
       "summary": "<b>Go со медианой 450k — а фронт тем временем на паузе</b>\n\nОткрыла утреннюю выдачу: по frontend/react/typescript — 1–2 свежие вакансии, по backend — 3, по Go — 5 со медианой 450k ₽. Но вот что интереснее цифр: npm-загрузки @nestjs/core +4.0% и hono +4.2% — бэкенд-вакансии всё чаще хотят Node-стек, а не только Go. Так что тебе не «с нуля в бэкенд», а достроить знакомое: TypeScript, Next.js, Postgr",
       "title": "Go со медианой 450k — а фронт тем временем на паузе"
+    },
+    {
+      "at": "2026-12-06T08:06:40+00:00",
+      "date": "2026-12-06",
+      "kind": "biz",
+      "slot": "biz",
+      "summary": "<b>Личные видеоархивы: оцифровка плёнки и VHS как сервис, а не как хобби на пенсии</b>\n\nСмотрю на свежий Show HN — <a href=\"https://tapesplit.org\">Tapesplit</a>, проект, который начинался как «дай оцифрую бабушкины кассеты», а превратился в семейный архив с нарезкой на события и поиском по датам. И тут же рядом — <a href=\"https://offlaneai.com/\">Offlane AI</a>, который показывает: люди хотят обраб",
+      "title": "Личные видеоархивы: оцифровка плёнки и VHS как сервис, а не как хобби на пенсии"
     }
   ],
   "last_market": {
     "backend": {
-      "fresh": 3,
+      "fresh": 4,
       "median_salary": 0,
       "titles": [
         "Требуется «Python Backend Developer (FastAPI / AI Platform)»",
+        "Требуется «Backend-разработчик BItrix/PHP (cтажер)» (Москва)",
         "Требуется «Middle/Senior Golang Developer (Сервис CNAPP)» (Москва)",
         "Требуется «Ведущий Python-разработчик» (Москва)"
       ],
