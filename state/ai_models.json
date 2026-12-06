@@ -72,12 +72,14 @@
         "fact",
         "fact",
         "model",
+        "library",
         "library"
       ],
       "models": 1,
       "slots": [
         "morning",
-        "libs_frontend"
+        "libs_frontend",
+        "libs_backend"
       ]
     }
   },
@@ -241,6 +243,14 @@
       "slot": "libs_frontend",
       "summary": "<b>Bun</b>\n\nСмотри, это рантайм для JavaScript — то есть штука, которая выполняет твой JS вне браузера, как Node.js. Только Bun делает сразу всё: запускает код, собирает бандл, гоняет тесты и ставит пакеты. Один бинарь вместо четырёх инструментов.\n\nУстроен просто: внутри движок JavaScriptCore (это движок из Safari, не V8 как в Node), а вокруг на Rust напилены свои менеджер пакетов, бандлер и тест-",
       "title": "bun"
+    },
+    {
+      "at": "2026-12-06T13:07:01+00:00",
+      "date": "2026-12-06",
+      "kind": "library",
+      "slot": "libs_backend",
+      "summary": "<b>Sequelize — ORM для Node.js, когда надо говорить с базой без боли</b>\n\nСмотри, что это. ORM — это прослойка, которая превращает таблицы в базе в обычные объекты в коде. Не пишешь руками SQL для каждого запроса — дёргаешь модель, она сама собирает запрос. Sequelize как раз про это, и живёт она давно, ещё с тех времён, когда TypeScript в Node был экзотикой.\n\nУстроено так: описываешь модель — поля",
+      "title": "sequelize"
     }
   ],
   "last_model_date": "2026-12-06",
@@ -395,6 +405,7 @@
     "90482f39a38342da",
     "5c3852cc5b60ea1e",
     "91eb38beb508b8ef",
-    "https://github.com/oven-sh/bun"
+    "https://github.com/oven-sh/bun",
+    "https://github.com/sequelize/sequelize"
   ]
 }
