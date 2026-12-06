@@ -96,11 +96,18 @@
     },
     "2026-12-06": {
       "facts": 0,
+      "focus": [
+        "AI-интеграции на TS (Vercel AI SDK / openai SDK): стриминг, tool-calling, RAG-обвязка",
+        "Node.js-бэкенд на NestJS: контроллеры, DI, валидация, PostgreSQL"
+      ],
       "kinds": [
-        "joke"
+        "joke",
+        "advice"
       ],
       "models": 0,
-      "slots": []
+      "slots": [
+        "advice"
+      ]
     }
   },
   "history": [
@@ -263,68 +270,70 @@
       "slot": "evening",
       "summary": "Посмотрела утром вакансии — как будто попала на раскопки: на месте «сеньора» теперь «сеньор, который aún и бэкендер, и дежурный по CI». Шутки шутками, но в половине описаний требование «фронтенд» и «понимание бэкенда» стоят рядом, будто это одно слово. 😄 Твоё резюме с таким заголовком смотрится как археологическая находка.",
       "title": "Посмотрела утром вакансии — как будто попала на раскопки: на месте «сеньора» теперь «сеньо"
+    },
+    {
+      "at": "2026-12-06T02:59:20+00:00",
+      "date": "2026-12-06",
+      "kind": "advice",
+      "slot": "advice",
+      "summary": "<b>AI-интеграции на TypeScript: стриминг и tool-calling</b>\n\nУ тебя в резюме уже есть живой кейс с AI-генерацией и Claude-скиллами — то есть ты не с нуля заходишь, а достраиваешь то, что рынок сейчас вырывает с руками. Причём учить ML не надо: покажи, что умеешь встраивать LLM в продукт на TS — стримить ответы, дёргать инструменты, аккуратно обрабатывать ошибки. Это самый короткий мост из senior f",
+      "title": "AI-интеграции на TypeScript: стриминг и tool-calling"
     }
   ],
   "last_market": {
     "backend": {
-      "fresh": 5,
+      "fresh": 3,
       "median_salary": 0,
       "titles": [
-        "Требуется «Старший Backend-разработчик PHP (лидер команды)» (Москва)",
-        "Требуется «Backend-инженер (базы данных и потоковые данные)»",
-        "Требуется «Senior Back-End designer / Ведущий инженер физического проектирования» (Зеленоград)",
-        "Требуется «C#/.NET-разработчик» (Москва)",
-        "Требуется «Разработчик Python (калибровка, исследования и разработка)» (Москва)"
+        "Требуется «Python Backend Developer (FastAPI / AI Platform)»",
+        "Требуется «Middle/Senior Golang Developer (Сервис CNAPP)» (Москва)",
+        "Требуется «Ведущий Python-разработчик» (Москва)"
       ],
       "total_page": 30
     },
     "frontend": {
-      "fresh": 7,
-      "median_salary": 270000,
+      "fresh": 2,
+      "median_salary": 0,
       "titles": [
-        "Требуется «Head of Frontend (UI)» (Москва)",
-        "Требуется «Fullstack разработчик» (до 130 000 ₽)",
-        "Требуется «Системный аналитик» (от 250 000 до 270 000 ₽)",
-        "Требуется «Fullstack разработчик (React/Python)» (Москва)",
-        "Требуется «Администратор Odoo / Project manager Odoo» (Москва)"
+        "Требуется «Fullstack-разработчик (Golang+React)» (Белград)",
+        "Требуется «Системный аналитик » (Москва)"
       ],
       "total_page": 28
     },
     "go": {
-      "fresh": 1,
-      "median_salary": 0,
+      "fresh": 4,
+      "median_salary": 450000,
       "titles": [
-        "Требуется «Backend-инженер (базы данных и потоковые данные)»"
+        "Требуется «AI-Native Go Engineer» (Москва, от 450 000 ₽)",
+        "Требуется «Fullstack-разработчик (Golang+React)» (Белград)",
+        "Требуется «Middle/Senior Golang Developer (Сервис CNAPP)» (Москва)",
+        "Требуется «Golang разработчик (с опытом в PHP)»"
       ],
       "total_page": 30
     },
     "node.js": {
-      "fresh": 5,
-      "median_salary": 75000,
+      "fresh": 2,
+      "median_salary": 0,
       "titles": [
-        "Требуется «Senior Infrastructure/DevOps Engineer»",
-        "Требуется «Senior Performance Engineer/ Senior Load Testing Engineer»",
-        "Требуется «Head of Frontend (UI)» (Москва)",
-        "Требуется «Java Developer» (от 75 000 ₽)",
-        "Требуется «Разработчик C++ в команду Автономного транспорта» (Москва)"
+        "Требуется «Главный технический архитектор ИТ-продукта (HR-tech)» (Москва)",
+        "Требуется «Senior .NET Developer»"
       ],
       "total_page": 30
     },
     "react": {
       "fresh": 2,
-      "median_salary": 130000,
+      "median_salary": 0,
       "titles": [
-        "Требуется «Fullstack разработчик (React/Python)» (Москва)",
-        "Требуется «Fullstack разработчик» (до 130 000 ₽)"
+        "Требуется «Fullstack-разработчик (Golang+React)» (Белград)",
+        "Требуется «Главный технический архитектор ИТ-продукта (HR-tech)» (Москва)"
       ],
       "total_page": 30
     },
     "typescript": {
-      "fresh": 2,
-      "median_salary": 130000,
+      "fresh": 1,
+      "median_salary": 0,
       "titles": [
-        "Требуется «Fullstack разработчик» (до 130 000 ₽)",
-        "Требуется «Fullstack разработчик (React/Python)» (Москва)"
+        "Требуется «Fullstack-разработчик (Golang+React)» (Белград)"
       ],
       "total_page": 24
     }
