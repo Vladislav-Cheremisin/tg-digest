@@ -72,6 +72,16 @@
         "afternoon",
         "evening"
       ]
+    },
+    "2026-12-07": {
+      "facts": 0,
+      "kinds": [
+        "trend"
+      ],
+      "models": 0,
+      "slots": [
+        "afternoon"
+      ]
     }
   },
   "history": [
@@ -202,6 +212,14 @@
       "slot": "evening",
       "summary": "<b>Что реально уходит с принтера в декабре: пять позиций, которые берут не для себя</b>\n\nСмотри, тут не про «прикольно скачал и забыл». Тут про то, на что люди тратят деньги. Я вчера прошерстил качалки и понял: спрос развернулся в сторону штук, которые заказывают на подарок и на хозяйство. Погнали.\n\n<a href=\"https://www.printables.com/model/1192885\">Flexi Skeleton Spider V2</a> — шарнирный паук, п",
       "title": "Что реально уходит с принтера в декабре: пять позиций, которые берут не для себя"
+    },
+    {
+      "at": "2026-12-07T12:06:38+00:00",
+      "date": "2026-12-07",
+      "kind": "trend",
+      "slot": "afternoon",
+      "summary": "<b>Смотри, что народ качает в декабре: ванная, косплей и страйкбол — и всё в одном топе</b>\n\nЯ вчера залез в свежий топ Printables и завис: волна какая-то безумно бытовая, но с двумя залётами в мою любимую степь. Погнали.\n\n• <a href=\"https://www.printables.com/model/1751212\">Bathroom Organizer 3 in 1</a> — три органайзера в одном файле для полки в ванной, печатается за ночь из остатков PETG. Заход",
+      "title": "Смотри, что народ качает в декабре: ванная, косплей и страйкбол — и всё в одном топе"
     }
   ],
   "seen": [
@@ -271,6 +289,15 @@
     "https://www.printables.com/model/1523656",
     "https://www.printables.com/model/316781",
     "https://www.printables.com/model/1728548",
-    "https://www.printables.com/model/1265648"
+    "https://www.printables.com/model/1265648",
+    "https://www.printables.com/model/1751212",
+    "https://www.printables.com/model/71836",
+    "https://www.printables.com/model/372899",
+    "https://www.printables.com/model/1721044",
+    "https://www.printables.com/model/1214112",
+    "https://www.printables.com/model/145717",
+    "https://www.printables.com/model/1104488",
+    "https://www.printables.com/model/1758701",
+    "https://www.printables.com/model/1781830"
   ]
 }
