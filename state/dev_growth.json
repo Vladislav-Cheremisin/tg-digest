@@ -128,13 +128,15 @@
       "kinds": [
         "market",
         "biz",
-        "resume"
+        "resume",
+        "project"
       ],
       "models": 0,
       "slots": [
         "morning",
         "biz",
-        "midday"
+        "midday",
+        "evening"
       ]
     }
   },
@@ -370,6 +372,14 @@
       "slot": "midday",
       "summary": "<b>«Product Engineer» — это не должность, это заклинание против рекрутёра</b>\n\nСлушай, в твоём резюме должность звучит красиво, но рекрутёр, который ищет «Senior Frontend / Fullstack (Node.js)», тебя по этому слову не найдёт — он не вобьёт «Product Engineer» в поиск. Пиши так, как называется вакансия, на которую ты метишь.\n\n<i>Senior Frontend / Fullstack Engineer (React, Next.js, Node.js)</i>\n\nА в",
       "title": "«Product Engineer» — это не должность, это заклинание против рекрутёра"
+    },
+    {
+      "at": "2026-12-07T15:06:40+00:00",
+      "date": "2026-12-07",
+      "kind": "project",
+      "slot": "evening",
+      "summary": "<b>OpsBot для домашней сети</b>\nИдея с сегодняшнего HN: Opsh — терминальный AI-ассистент по SSH. Только у тебя в частном доме не сервер, а роутер, NAS и пара камер, и ты (как и половина разрабов) лезешь туда раз в месяц, чтобы вспомнить, где что висит.\n\n<b>Стек:</b> NestJS + SSH2, OpenAI API или Vercel AI SDK, простой React-чат с терминалом.\n\n<b>Шаги:</b> подними NestJS-обёртку над SSH с whitelist",
+      "title": "OpsBot для домашней сети"
     }
   ],
   "last_market": {
