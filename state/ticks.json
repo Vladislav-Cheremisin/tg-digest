@@ -1,7 +1,9 @@
 {
   "date": "2026-12-08",
   "done": [
-    "tg-digest:dev-growth.yml:06:05:{\"slot\": \"morning\"}"
+    "tg-digest:dev-growth.yml:06:05:{\"slot\": \"morning\"}",
+    "tg-digest:ai-models.yml:07:05:{\"slot\": \"morning\"}",
+    "game-factory:reminders.yml:07:05:{}"
   ],
   "alerted": ""
 }
