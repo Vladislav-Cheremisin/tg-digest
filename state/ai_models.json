@@ -101,17 +101,19 @@
       ]
     },
     "2026-12-08": {
-      "facts": 0,
+      "facts": 1,
       "kinds": [
         "model",
         "tool",
-        "tool"
+        "tool",
+        "fact"
       ],
       "models": 1,
       "slots": [
         "morning",
         "libs_frontend",
-        "libs_backend"
+        "libs_backend",
+        "evening"
       ]
     }
   },
@@ -347,6 +349,14 @@
       "slot": "libs_backend",
       "summary": "Смотри, что нашёл. <b>Biome</b> — один бинарь, который заменяет тебе ESLint и Prettier разом. Линтер, форматтер, всё в одном.\n\nБоль какая. У тебя в проекте ESLint с десятком плагинов, Prettier, конфиги в трёх файлах, и они ещё спорят друг с другом про пробелы. Прогнал код — 40 секунд ждёшь. Biome это делает за секунды, потому что написан на Rust, а не на Node. По бенчам из их репы — в разы быстрее",
       "title": "инструмент"
+    },
+    {
+      "at": "2026-12-08T14:06:45+00:00",
+      "date": "2026-12-08",
+      "kind": "fact",
+      "slot": "evening",
+      "summary": "Смотри, по делу. Anthropic выкатили гайд: <a href=\"https://the-decoder.com/anthropic-tells-companies-to-check-whether-simple-code-will-do-before-building-an-ai-agent/\">прежде чем строить AI-агента — проверь, не хватит ли обычного кода</a>. Звучит как очевидность из категории «мойте руки». А по факту это самая частая ошибка, которую я вижу у людей, впервые дорвавшихся до агентов.\n\nЛогика простая. А",
+      "title": "Смотри, по делу. Anthropic выкатили гайд: <a href=\"https://the-decoder.com/anthropic-tells"
     }
   ],
   "last_model_date": "2026-12-08",
@@ -526,6 +536,12 @@
     "ea25a7e4b1391a23",
     "5ecb3db7e22ee738",
     "01fef3f40621ebba",
-    "244e733c63b39f72"
+    "244e733c63b39f72",
+    "353d791e9ecc66ec",
+    "2f30f696cafdf15c",
+    "36c1e8d89282c4f1",
+    "eb1cf278effd01a2",
+    "d225005933e13ff5",
+    "9d8294588bf0e28a"
   ]
 }
