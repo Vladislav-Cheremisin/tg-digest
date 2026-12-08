@@ -84,6 +84,16 @@
         "afternoon",
         "evening"
       ]
+    },
+    "2026-12-08": {
+      "facts": 0,
+      "kinds": [
+        "trend"
+      ],
+      "models": 0,
+      "slots": [
+        "afternoon"
+      ]
     }
   },
   "history": [
@@ -230,6 +240,14 @@
       "slot": "evening",
       "summary": "<b>Пять штук с Printables, которые в декабре уходят не для себя</b>\n\nСмотри, я вчера опять залип в статистику скачиваний и понял: народ тащит с принтера не «красивое для полки», а то, что можно вручить, продать или поставить на стол. Вот мой личный хит-парад — по скачиваниям как прокси спроса, не по моей любви.\n\n<a href=\"https://www.printables.com/model/835659\">Water Dragon — шарнирный дракон</a>.",
       "title": "Пять штук с Printables, которые в декабре уходят не для себя"
+    },
+    {
+      "at": "2026-12-08T12:06:33+00:00",
+      "date": "2026-12-08",
+      "kind": "trend",
+      "slot": "afternoon",
+      "summary": "<b>Смотри, что народ качает в декабре: флекси-зверьё и одна мелочь в машину</b>\n\nОткрыл Printables утром — и всё, кофе остыл, пока листал. Волна одна: шарнирная живность. Но зацепило пару вещей, которые я бы и сам поставил на поток.\n\n<b>• <a href=\"https://www.printables.com/model/938174\">Flexi Fish Bone keychain</a></b> — рыбка-скелет, которая гнётся в руке, брелок или просто хваталка для пальцев.",
+      "title": "Смотри, что народ качает в декабре: флекси-зверьё и одна мелочь в машину"
     }
   ],
   "seen": [
@@ -244,6 +262,18 @@
     "https://www.printables.com/model/733515",
     "https://www.printables.com/model/1508783",
     "https://www.printables.com/model/1620600",
-    "https://www.printables.com/model/129024"
+    "https://www.printables.com/model/129024",
+    "https://www.printables.com/model/938174",
+    "https://www.printables.com/model/358728",
+    "https://www.printables.com/model/505062",
+    "https://www.printables.com/model/1440950",
+    "https://www.printables.com/model/1639951",
+    "https://www.printables.com/model/1610545",
+    "https://www.printables.com/model/560322",
+    "https://www.printables.com/model/449572",
+    "https://www.printables.com/model/669456",
+    "https://www.printables.com/model/566894",
+    "https://www.printables.com/model/658246",
+    "https://www.printables.com/model/1192885"
   ]
 }
