@@ -100,11 +100,13 @@
     "2026-12-09": {
       "facts": 0,
       "kinds": [
-        "trend"
+        "trend",
+        "money"
       ],
       "models": 0,
       "slots": [
-        "afternoon"
+        "afternoon",
+        "evening"
       ]
     }
   },
@@ -276,6 +278,14 @@
       "slot": "afternoon",
       "summary": "<b>Смотри, какая волна: народ в декабре ушёл в практичные мелочи — и это песня</b>\n\nЯ вчера листал топ Printables и залип: почти всё — про дом, участок и мастерскую. Никаких тебе драконов, чистая польза. 🛠\n\n• <a href=\"https://www.printables.com/model/960049\">Modular Cable Management Clips for 2020 Extrusions</a> — клипсы для кабель-менеджмента на 2020-профиль, для мастерской и самодельных станков ",
       "title": "Смотри, какая волна: народ в декабре ушёл в практичные мелочи — и это песня"
+    },
+    {
+      "at": "2026-12-09T16:06:42+00:00",
+      "date": "2026-12-09",
+      "kind": "money",
+      "slot": "evening",
+      "summary": "<b>Что реально берут с принтера в декабре: пять штук, которые уходят не для себя</b>\n\nСмотри, я вчера опять залип в статистику Printables и поймал себя на мысли: народ качает не «красивое», а то, что можно вручить человеку и сказать «держи, сам печатал». Вот пять позиций, где спрос уже видно по цифрам, и где деньги лежат буквально на столе.\n\n<a href=\"https://www.printables.com/model/1544199\">Модул",
+      "title": "Что реально берут с принтера в декабре: пять штук, которые уходят не для себя"
     }
   ],
   "seen": [
@@ -326,6 +336,18 @@
     "https://www.printables.com/model/1616624",
     "https://www.printables.com/model/487138",
     "https://www.printables.com/model/1833282",
-    "https://www.printables.com/model/1523656"
+    "https://www.printables.com/model/1523656",
+    "https://www.printables.com/model/1544199",
+    "https://www.printables.com/model/316781",
+    "https://www.printables.com/model/1728548",
+    "https://www.printables.com/model/1265648",
+    "https://www.printables.com/model/1751212",
+    "https://www.printables.com/model/1501236",
+    "https://www.printables.com/model/569594",
+    "https://www.printables.com/model/1022931",
+    "https://www.printables.com/model/526866",
+    "https://www.printables.com/model/71836",
+    "https://www.printables.com/model/372899",
+    "https://www.printables.com/model/1721044"
   ]
 }
