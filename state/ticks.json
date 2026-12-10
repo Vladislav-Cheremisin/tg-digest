@@ -3,7 +3,8 @@
   "done": [
     "tg-digest:dev-growth.yml:06:05:{\"slot\": \"morning\"}",
     "tg-digest:ai-models.yml:07:05:{\"slot\": \"morning\"}",
-    "game-factory:reminders.yml:07:05:{}"
+    "game-factory:reminders.yml:07:05:{}",
+    "tg-digest:dev-growth.yml:08:05:{\"slot\": \"biz\"}"
   ],
   "alerted": ""
 }
