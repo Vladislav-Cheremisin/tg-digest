@@ -112,11 +112,13 @@
     "2026-12-10": {
       "facts": 0,
       "kinds": [
-        "trend"
+        "trend",
+        "money"
       ],
       "models": 0,
       "slots": [
-        "afternoon"
+        "afternoon",
+        "evening"
       ]
     }
   },
@@ -304,6 +306,14 @@
       "slot": "afternoon",
       "summary": "<b>Смотри, какая волна: динозавры снова в топе, а под ними — сплошная практичность</b>\n\nЯ вчера пролистал свежий топ Printables и знаешь что — народ как с ума посходил от шарнирной живности, а рядом спокойно висят штуки, которые берут не для красоты. Вот пятёрка по скачиваниям:\n\n• <a href=\"https://www.printables.com/model/1477151\">Articulated dinosaur skeleton</a> — целый набор шарнирных скелетов:",
       "title": "Смотри, какая волна: динозавры снова в топе, а под ними — сплошная практичность"
+    },
+    {
+      "at": "2026-12-10T16:06:39+00:00",
+      "date": "2026-12-10",
+      "kind": "money",
+      "slot": "evening",
+      "summary": "<b>Пять штук с Printables, которые в декабре уходят не для себя — и это не флекси-зверьё</b>\n\nСмотри, в топе декабря всплыла одна ностальгическая штука — и я прям залип. Старшее поколение в комментах сходит с ума, а это, между нами, готовая аудитория с деньгами.\n\n<a href=\"https://www.printables.com/model/1651908\">Home Improvement — Tim and Al, 1991</a> — фигурки из культового сериала. Печатается з",
+      "title": "Пять штук с Printables, которые в декабре уходят не для себя — и это не флекси-зверьё"
     }
   ],
   "seen": [
@@ -378,6 +388,7 @@
     "https://www.printables.com/model/1425424",
     "https://www.printables.com/model/1863268",
     "https://www.printables.com/model/1863286",
-    "https://www.printables.com/model/1781830"
+    "https://www.printables.com/model/1781830",
+    "https://www.printables.com/model/1651908"
   ]
 }
