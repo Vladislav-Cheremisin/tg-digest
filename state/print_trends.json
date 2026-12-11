@@ -120,6 +120,16 @@
         "afternoon",
         "evening"
       ]
+    },
+    "2026-12-11": {
+      "facts": 0,
+      "kinds": [
+        "trend"
+      ],
+      "models": 0,
+      "slots": [
+        "afternoon"
+      ]
     }
   },
   "history": [
@@ -314,6 +324,14 @@
       "slot": "evening",
       "summary": "<b>Пять штук с Printables, которые в декабре уходят не для себя — и это не флекси-зверьё</b>\n\nСмотри, в топе декабря всплыла одна ностальгическая штука — и я прям залип. Старшее поколение в комментах сходит с ума, а это, между нами, готовая аудитория с деньгами.\n\n<a href=\"https://www.printables.com/model/1651908\">Home Improvement — Tim and Al, 1991</a> — фигурки из культового сериала. Печатается з",
       "title": "Пять штук с Printables, которые в декабре уходят не для себя — и это не флекси-зверьё"
+    },
+    {
+      "at": "2026-12-11T12:06:30+00:00",
+      "date": "2026-12-11",
+      "kind": "trend",
+      "slot": "afternoon",
+      "summary": "<b>Смотри, какая волна: шарнирное зверьё снова захватило топ, и это неспроста</b>\n\nЯ вчера пролистал Printables — и там опять драконы. Но за ними прячется пара практичных штук, которые я бы и сам поставил на стол.\n\n• <a href=\"https://www.printables.com/model/835659\">Water Dragon — Articulated Dragon</a> — та самая шарнирная водяная драконша, печатается целиком, без поддержек и сборки. 135 тысяч ск",
+      "title": "Смотри, какая волна: шарнирное зверьё снова захватило топ, и это неспроста"
     }
   ],
   "seen": [
@@ -326,69 +344,8 @@
     "https://www.printables.com/model/1254538",
     "https://www.printables.com/model/1415173",
     "https://www.printables.com/model/733515",
-    "https://www.printables.com/model/1508783",
     "https://www.printables.com/model/1620600",
-    "https://www.printables.com/model/129024",
-    "https://www.printables.com/model/938174",
-    "https://www.printables.com/model/358728",
-    "https://www.printables.com/model/505062",
-    "https://www.printables.com/model/1440950",
-    "https://www.printables.com/model/1639951",
-    "https://www.printables.com/model/1610545",
-    "https://www.printables.com/model/560322",
-    "https://www.printables.com/model/449572",
-    "https://www.printables.com/model/669456",
-    "https://www.printables.com/model/566894",
-    "https://www.printables.com/model/658246",
-    "https://www.printables.com/model/1192885",
-    "https://www.printables.com/model/1398499",
-    "https://www.printables.com/model/1402594",
-    "https://www.printables.com/model/1497986",
-    "https://www.printables.com/model/1544212",
-    "https://www.printables.com/model/202498",
-    "https://www.printables.com/model/356919",
-    "https://www.printables.com/model/1523953",
-    "https://www.printables.com/model/768657",
-    "https://www.printables.com/model/980912",
-    "https://www.printables.com/model/1648563",
-    "https://www.printables.com/model/1557073",
-    "https://www.printables.com/model/323433",
-    "https://www.printables.com/model/960049",
-    "https://www.printables.com/model/1738647",
-    "https://www.printables.com/model/1786545",
-    "https://www.printables.com/model/1214894",
-    "https://www.printables.com/model/1688162",
-    "https://www.printables.com/model/1690591",
-    "https://www.printables.com/model/1473064",
-    "https://www.printables.com/model/1830752",
-    "https://www.printables.com/model/1616624",
-    "https://www.printables.com/model/487138",
-    "https://www.printables.com/model/1833282",
-    "https://www.printables.com/model/1523656",
-    "https://www.printables.com/model/1544199",
-    "https://www.printables.com/model/316781",
-    "https://www.printables.com/model/1728548",
-    "https://www.printables.com/model/1265648",
-    "https://www.printables.com/model/1751212",
-    "https://www.printables.com/model/1501236",
-    "https://www.printables.com/model/569594",
-    "https://www.printables.com/model/1022931",
-    "https://www.printables.com/model/526866",
-    "https://www.printables.com/model/71836",
-    "https://www.printables.com/model/372899",
-    "https://www.printables.com/model/1721044",
-    "https://www.printables.com/model/1477151",
-    "https://www.printables.com/model/765229",
-    "https://www.printables.com/model/1214112",
-    "https://www.printables.com/model/145717",
-    "https://www.printables.com/model/1315244",
-    "https://www.printables.com/model/443924",
-    "https://www.printables.com/model/1104488",
-    "https://www.printables.com/model/1758701",
-    "https://www.printables.com/model/1425424",
-    "https://www.printables.com/model/1863268",
-    "https://www.printables.com/model/1863286",
-    "https://www.printables.com/model/1781830",
-    "https://www.printables.com/model/1651908"
+    "https://www.printables.com/model/1508783",
+    "https://www.printables.com/model/129024"
   ]
 }
