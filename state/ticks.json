@@ -1,31 +1,5 @@
 {
-  "date": "2026-12-10",
-  "done": [
-    "tg-digest:dev-growth.yml:06:05:{\"slot\": \"morning\"}",
-    "tg-digest:ai-models.yml:07:05:{\"slot\": \"morning\"}",
-    "game-factory:reminders.yml:07:05:{}",
-    "tg-digest:dev-growth.yml:08:05:{\"slot\": \"biz\"}",
-    "tg-digest:ai-models.yml:09:05:{\"slot\": \"libs_frontend\"}",
-    "game-factory:factory.yml:09:05:{}",
-    "tg-digest:dev-growth.yml:10:05:{\"slot\": \"midday\"}",
-    "game-factory:factory.yml:10:05:{}",
-    "game-factory:factory.yml:11:05:{}",
-    "tg-digest:print-trends.yml:12:05:{\"slot\": \"afternoon\"}",
-    "game-factory:factory.yml:12:05:{}",
-    "tg-digest:ai-models.yml:13:05:{\"slot\": \"libs_backend\"}",
-    "game-factory:factory.yml:13:05:{}",
-    "tg-digest:ai-models.yml:14:05:{\"slot\": \"evening\"}",
-    "game-factory:factory.yml:14:05:{}",
-    "tg-digest:dev-growth.yml:15:05:{\"slot\": \"evening\"}",
-    "game-factory:factory.yml:15:05:{}",
-    "tg-digest:print-trends.yml:16:05:{\"slot\": \"evening\"}",
-    "game-factory:factory.yml:16:05:{}",
-    "tg-digest:dev-growth.yml:17:05:{\"slot\": \"fun\"}",
-    "game-factory:factory.yml:17:05:{}",
-    "game-factory:factory.yml:18:05:{}",
-    "game-factory:factory.yml:19:05:{}",
-    "game-factory:factory.yml:20:05:{}",
-    "game-factory:factory.yml:21:05:{}"
-  ],
+  "date": "2026-12-11",
+  "done": [],
   "alerted": ""
 }
