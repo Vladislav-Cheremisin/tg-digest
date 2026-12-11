@@ -216,13 +216,15 @@
       "kinds": [
         "market",
         "biz",
-        "resume"
+        "resume",
+        "project"
       ],
       "models": 0,
       "slots": [
         "morning",
         "biz",
-        "midday"
+        "midday",
+        "evening"
       ]
     }
   },
@@ -618,6 +620,14 @@
       "slot": "midday",
       "summary": "<b>Заголовок «Frontend developer» — переименуй, иначе бэкенд-вакансии тебя не увидят</b>\n\nУ тебя в резюме уже есть Node.js и GraphQL, но в заголовке ты «Frontend developer» — рекрутер по бэкенду пролистывает такой профиль не читая. Перепиши под то, куда идёшь.\n\n<i>Fullstack / Backend-ориентированный разработчик (TypeScript, Node.js)</i> — и в первом абзаце сразу: «7 лет в разработке, последний год",
       "title": "Заголовок «Frontend developer» — переименуй, иначе бэкенд-вакансии тебя не увидят"
+    },
+    {
+      "at": "2026-12-11T15:06:43+00:00",
+      "date": "2026-12-11",
+      "kind": "project",
+      "slot": "evening",
+      "summary": "<b>TypeBridge — песочница для переезда в бэкенд</b>\n\nТы уже берёшь Node.js + TypeScript, но на собеседовании бэкенд-миддла спросят не «читал ли ты Fastify», а «как спроектируешь API». Вот и потренируйся на живом: мини-сервис заметок с двумя входами — REST и GraphQL поверх одной модели данных, на Prisma поверх SQLite. 😏\n\n<b>Стек:</b> Fastify, TypeScript, Prisma + SQLite, GraphQL-адаптер (Mercurius)",
+      "title": "TypeBridge — песочница для переезда в бэкенд"
     }
   ],
   "last_market": {
