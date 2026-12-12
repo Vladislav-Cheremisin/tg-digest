@@ -136,11 +136,13 @@
     "2026-12-12": {
       "facts": 0,
       "kinds": [
-        "trend"
+        "trend",
+        "money"
       ],
       "models": 0,
       "slots": [
-        "afternoon"
+        "afternoon",
+        "evening"
       ]
     }
   },
@@ -360,6 +362,14 @@
       "slot": "afternoon",
       "summary": "<b>Смотри, какая волна: декабрь ушёл в подставки под телефон и органайзеры, и это неспроста</b>\n\nЯ вчера залез в топ Printables и чуть не рассмеялся — народ массово печатает всякую настольную мелочь. Зато PET-машина пробилась в пятёрку, и вот это уже интересно.\n\n• <a href=\"https://www.printables.com/model/658246\">Modern planter</a> — минималистичный горшок под всё, что растёт у тебя на подоконнике",
       "title": "Смотри, какая волна: декабрь ушёл в подставки под телефон и органайзеры, и это неспроста"
+    },
+    {
+      "at": "2026-12-12T16:06:31+00:00",
+      "date": "2026-12-12",
+      "kind": "money",
+      "slot": "evening",
+      "summary": "<b>Пять органайзеров с Printables, которые в декабре уходят не для себя</b>\n\nСмотри, я вчера залип на статистике Printables и понял: декабрь — это не про зверюшек, а про порядок. Люди заказывают подарки «чтобы на столе не было пиздеца» и «чтобы в мастерской нашлось место». Вот что реально печатается и продаётся.\n\n<a href=\"https://www.printables.com/model/1214894\">Stackable Desk Organizer</a> — мод",
+      "title": "Пять органайзеров с Printables, которые в декабре уходят не для себя"
     }
   ],
   "seen": [
@@ -398,6 +408,18 @@
     "https://www.printables.com/model/1557073",
     "https://www.printables.com/model/323433",
     "https://www.printables.com/model/1738647",
-    "https://www.printables.com/model/1786545"
+    "https://www.printables.com/model/1786545",
+    "https://www.printables.com/model/1001806",
+    "https://www.printables.com/model/1688162",
+    "https://www.printables.com/model/1214894",
+    "https://www.printables.com/model/1690591",
+    "https://www.printables.com/model/1473064",
+    "https://www.printables.com/model/1830752",
+    "https://www.printables.com/model/1616624",
+    "https://www.printables.com/model/1833282",
+    "https://www.printables.com/model/487138",
+    "https://www.printables.com/model/1523656",
+    "https://www.printables.com/model/1544199",
+    "https://www.printables.com/model/316781"
   ]
 }
