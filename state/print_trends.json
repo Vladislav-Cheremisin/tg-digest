@@ -144,6 +144,16 @@
         "afternoon",
         "evening"
       ]
+    },
+    "2026-12-13": {
+      "facts": 0,
+      "kinds": [
+        "trend"
+      ],
+      "models": 0,
+      "slots": [
+        "afternoon"
+      ]
     }
   },
   "history": [
@@ -370,6 +380,14 @@
       "slot": "evening",
       "summary": "<b>Пять органайзеров с Printables, которые в декабре уходят не для себя</b>\n\nСмотри, я вчера залип на статистике Printables и понял: декабрь — это не про зверюшек, а про порядок. Люди заказывают подарки «чтобы на столе не было пиздеца» и «чтобы в мастерской нашлось место». Вот что реально печатается и продаётся.\n\n<a href=\"https://www.printables.com/model/1214894\">Stackable Desk Organizer</a> — мод",
       "title": "Пять органайзеров с Printables, которые в декабре уходят не для себя"
+    },
+    {
+      "at": "2026-12-13T12:06:29+00:00",
+      "date": "2026-12-13",
+      "kind": "trend",
+      "slot": "afternoon",
+      "summary": "<b>Смотри, какая волна: коты, сад и страйкбол — и всё это в одном топе</b>\n\nЯ вчера залез в свежак на Printables и чуть не уронил катушку — настолько разброс. Люди качают всё подряд: от милоты до тактики.\n\n• <a href=\"https://www.printables.com/model/238587\">Cat Phone Stand</a> — держатель под телефон в виде кота, для стола и для тех, кто любит, когда техника милая. Печатается за вечер без поддерже",
+      "title": "Смотри, какая волна: коты, сад и страйкбол — и всё это в одном топе"
     }
   ],
   "seen": [
@@ -420,6 +438,18 @@
     "https://www.printables.com/model/487138",
     "https://www.printables.com/model/1523656",
     "https://www.printables.com/model/1544199",
-    "https://www.printables.com/model/316781"
+    "https://www.printables.com/model/316781",
+    "https://www.printables.com/model/238587",
+    "https://www.printables.com/model/1728548",
+    "https://www.printables.com/model/1265648",
+    "https://www.printables.com/model/1751212",
+    "https://www.printables.com/model/1501236",
+    "https://www.printables.com/model/569594",
+    "https://www.printables.com/model/1022931",
+    "https://www.printables.com/model/526866",
+    "https://www.printables.com/model/71836",
+    "https://www.printables.com/model/372899",
+    "https://www.printables.com/model/1721044",
+    "https://www.printables.com/model/1245904"
   ]
 }
