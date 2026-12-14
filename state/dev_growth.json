@@ -283,12 +283,14 @@
       ],
       "kinds": [
         "market",
-        "biz"
+        "biz",
+        "resume"
       ],
       "models": 0,
       "slots": [
         "morning",
-        "biz"
+        "biz",
+        "midday"
       ]
     }
   },
@@ -804,6 +806,14 @@
       "slot": "biz",
       "summary": "<b>Локальный «Little Snitch для браузера»: кто и куда сливает твои данные — в мире это уже продукт, у нас пусто</b>\n\nСлушай, за последние сутки в HN снова всплыл Egron — <a href=\"https://github.com/Azzurriii/egron\">опенсорсный macOS-фаервол в духе Little Snitch</a>, и рядом — <a href=\"https://dev.to/kanetools/100-client-side-face-blurring-pixelation-exif-stripping-with-html5-canvas-n0i\">размытие л",
       "title": "Локальный «Little Snitch для браузера»: кто и куда сливает твои данные — в мире это уже пр"
+    },
+    {
+      "at": "2026-12-14T10:06:44+00:00",
+      "date": "2026-12-14",
+      "kind": "resume",
+      "slot": "midday",
+      "summary": "<b>Смени заголовок «Frontend developer» на «Backend-разработчик (Go/Node.js)» — иначе бэкенд-вакансии до тебя не доедут.</b>\n\nУ тебя в резюме «Желаемая должность: Frontend developer», а в опыте уже Node.js, GraphQL, WebSocket, Docker, Jenkins и AI-пайплайны. Рекрутер с backend-вакансии видит фронтовый таргет и пролистывает — он ищет свой стек в первой строке, а не на третьем экране.\n\nПерепиши так:",
+      "title": "Смени заголовок «Frontend developer» на «Backend-разработчик (Go/Node.js)» — иначе бэкенд-"
     }
   ],
   "last_market": {
