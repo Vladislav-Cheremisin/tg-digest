@@ -284,13 +284,15 @@
       "kinds": [
         "market",
         "biz",
-        "resume"
+        "resume",
+        "project"
       ],
       "models": 0,
       "slots": [
         "morning",
         "biz",
-        "midday"
+        "midday",
+        "evening"
       ]
     }
   },
@@ -814,6 +816,14 @@
       "slot": "midday",
       "summary": "<b>Смени заголовок «Frontend developer» на «Backend-разработчик (Go/Node.js)» — иначе бэкенд-вакансии до тебя не доедут.</b>\n\nУ тебя в резюме «Желаемая должность: Frontend developer», а в опыте уже Node.js, GraphQL, WebSocket, Docker, Jenkins и AI-пайплайны. Рекрутер с backend-вакансии видит фронтовый таргет и пролистывает — он ищет свой стек в первой строке, а не на третьем экране.\n\nПерепиши так:",
       "title": "Смени заголовок «Frontend developer» на «Backend-разработчик (Go/Node.js)» — иначе бэкенд-"
+    },
+    {
+      "at": "2026-12-14T15:07:08+00:00",
+      "date": "2026-12-14",
+      "kind": "project",
+      "slot": "evening",
+      "summary": "<b>PipelineSnoop</b> — трейсер для твоих LLM-пайплайнов: видно, сколько токенов, секунд и денег сожрал каждый шаг.\n\n<b>Стек:</b> Go + net/http, SQLite, OpenAI/Anthropic API, встроенный HTMX для морды.\n\n<b>Шаги:</b> подними локальный прокси на Go, который логирует каждый вызов LLM (модель, токены, латентность, стоимость) в SQLite. Потом — минимальный веб-интерфейс с таблицей и графиком по дням. В к",
+      "title": "PipelineSnoop — трейсер для твоих LLM-пайплайнов: видно, сколько токенов, секунд и денег с"
     }
   ],
   "last_market": {
