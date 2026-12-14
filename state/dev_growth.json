@@ -282,11 +282,13 @@
         "Упаковка AI-опыта в backend-историю (LLM API, агенты, пайплайны)"
       ],
       "kinds": [
-        "market"
+        "market",
+        "biz"
       ],
       "models": 0,
       "slots": [
-        "morning"
+        "morning",
+        "biz"
       ]
     }
   },
@@ -794,30 +796,40 @@
       "slot": "morning",
       "summary": "<b>Go не просел, пока фронт складывает крылья</b> 😏\n\nСмотри на цифры: frontend и react почти вымылись из свежих вакансий (2 и 1), backend держит 3 при медиане 190k. А Go — единственный, кто не сдал: 7 свежих и медиана 230k, на 40k выше бэкенда в целом. Node.js в вакансиях есть, но медиана 100k — это джуновский прайс, так что «фронт + Node» сам по себе тебя не озолотит.\n\n<b>Что учить:</b>\nGo на баз",
       "title": "Go не просел, пока фронт складывает крылья 😏"
+    },
+    {
+      "at": "2026-12-14T08:06:52+00:00",
+      "date": "2026-12-14",
+      "kind": "biz",
+      "slot": "biz",
+      "summary": "<b>Локальный «Little Snitch для браузера»: кто и куда сливает твои данные — в мире это уже продукт, у нас пусто</b>\n\nСлушай, за последние сутки в HN снова всплыл Egron — <a href=\"https://github.com/Azzurriii/egron\">опенсорсный macOS-фаервол в духе Little Snitch</a>, и рядом — <a href=\"https://dev.to/kanetools/100-client-side-face-blurring-pixelation-exif-stripping-with-html5-canvas-n0i\">размытие л",
+      "title": "Локальный «Little Snitch для браузера»: кто и куда сливает твои данные — в мире это уже пр"
     }
   ],
   "last_market": {
     "backend": {
-      "fresh": 3,
-      "median_salary": 190000,
+      "fresh": 4,
+      "median_salary": 270000,
       "titles": [
         "Требуется «Backend-разработчик BItrix/PHP (cтажер)» (Москва)",
+        "Требуется «Специалист по бекенд разработке» (от 200 000 до 270 000 ₽)",
         "Требуется « Java Developer» (Москва)",
-        "Требуется «Go-разработчик» (от 180 000 до 190 000 ₽)"
+        "Требуется «Разработчик на Java в команду B2B-платформы Яндекс 360» (Санкт-Петербург)"
       ],
       "total_page": 30
     },
     "frontend": {
-      "fresh": 2,
+      "fresh": 3,
       "median_salary": 190000,
       "titles": [
         "Требуется «Go-разработчик» (от 180 000 до 190 000 ₽)",
+        "Требуется «SDET / QA Automation (Java)» (Санкт-Петербург)",
         "Требуется «Team lead в команду IAM» (Санкт-Петербург)"
       ],
       "total_page": 26
     },
     "go": {
-      "fresh": 7,
+      "fresh": 8,
       "median_salary": 230000,
       "titles": [
         "Требуется «Junior Go Developer» (Казань, от 75 000 до 125 000 ₽)",
@@ -829,9 +841,10 @@
       "total_page": 30
     },
     "node.js": {
-      "fresh": 3,
+      "fresh": 4,
       "median_salary": 100000,
       "titles": [
+        "Требуется «SDET / QA Automation (Java)» (Санкт-Петербург)",
         "Требуется «Automation QA (Java)» (до 90 000 ₽)",
         "Требуется «Junior QA Engineer» (от 80 000 до 100 000 ₽)",
         "Требуется «Главный специалист управления уязвимостями (SOC VM)» (Москва)"
