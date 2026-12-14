@@ -156,6 +156,16 @@
         "afternoon",
         "evening"
       ]
+    },
+    "2026-12-14": {
+      "facts": 0,
+      "kinds": [
+        "trend"
+      ],
+      "models": 0,
+      "slots": [
+        "afternoon"
+      ]
     }
   },
   "history": [
@@ -398,6 +408,14 @@
       "slot": "evening",
       "summary": "<b>Пять штук, которые в декабре уходят с принтера, а не пылятся на полке</b>\n\nЯ вчера опять копался в скачиваниях — и знаешь, что вижу? Народ тащит не «красивое», а то, что можно вручить и взять деньги. Вот моя пятёрка, за которую я бы не постеснялся назвать цену.\n\n<a href=\"https://www.printables.com/model/1315244\">Laminar Flow Garden Hose Head (mk2)</a> — насадка на садовый шланг, ровная ламинарн",
       "title": "Пять штук, которые в декабре уходят с принтера, а не пылятся на полке"
+    },
+    {
+      "at": "2026-12-14T12:06:42+00:00",
+      "date": "2026-12-14",
+      "kind": "trend",
+      "slot": "afternoon",
+      "summary": "<b>Смотри, какая волна: декабрь ушёл в бассейн и ностальгию, и это неспроста</b>\n\nЯ вчера залип на свежий топ Printables — и, честно, не ожидал. Народ массово качает <a href=\"https://www.printables.com/model/1781830\">Bestway/Intex Pool Tools Hanger Hook</a> — крюк-держатель для инструмента на борту надувного бассейна. У тебя участок, бассейн, шланги, сачок — эта штука вешается на борт и держит всё",
+      "title": "Смотри, какая волна: декабрь ушёл в бассейн и ностальгию, и это неспроста"
     }
   ],
   "seen": [
@@ -472,6 +490,8 @@
     "https://www.printables.com/model/1758701",
     "https://www.printables.com/model/1863268",
     "https://www.printables.com/model/1863286",
-    "https://www.printables.com/model/25075"
+    "https://www.printables.com/model/25075",
+    "https://www.printables.com/model/1781830",
+    "https://www.printables.com/model/1651908"
   ]
 }
