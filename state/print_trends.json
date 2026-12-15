@@ -172,11 +172,13 @@
     "2026-12-15": {
       "facts": 0,
       "kinds": [
-        "trend"
+        "trend",
+        "money"
       ],
       "models": 0,
       "slots": [
-        "afternoon"
+        "afternoon",
+        "evening"
       ]
     }
   },
@@ -444,6 +446,14 @@
       "slot": "afternoon",
       "summary": "<b>Смотри, какая волна: декабрь снова ушёл в шарнирное зверьё, а под ним — сплошная практичность</b>\n\nЯ вчера наткнулся на топ и офигел: полтора десятка тысяч скачиваний у моделей, которые печатаются за ночь и без поддержек. Вот что народ реально тянет с Printables:\n\n• <a href=\"https://www.printables.com/model/358728\">Glasses holder for car sun visor</a> — козырёк с кармашком под очки, мелочь, кот",
       "title": "Смотри, какая волна: декабрь снова ушёл в шарнирное зверьё, а под ним — сплошная практично"
+    },
+    {
+      "at": "2026-12-15T16:06:56+00:00",
+      "date": "2026-12-15",
+      "kind": "money",
+      "slot": "evening",
+      "summary": "<b>Пять штук с Printables, которые в декабре уходят с принтера, а не в ящик</b>\n\nЯ вчера опять залип в статистике скачиваний и понял: декабрь — это не про флекси-зверьё, а про то, за что люди готовы заплатить. Смотри, что берут.\n\n<a href=\"https://www.printables.com/model/1398499\">Print in Place Articulated Flexy Chameleon</a> — 26,7 тыс. скачиваний. Та самая шарнирная ящерица, печатается целиком б",
+      "title": "Пять штук с Printables, которые в декабре уходят с принтера, а не в ящик"
     }
   ],
   "seen": [
@@ -470,6 +480,18 @@
     "https://www.printables.com/model/669456",
     "https://www.printables.com/model/566894",
     "https://www.printables.com/model/658246",
-    "https://www.printables.com/model/1192885"
+    "https://www.printables.com/model/1192885",
+    "https://www.printables.com/model/1398499",
+    "https://www.printables.com/model/1402594",
+    "https://www.printables.com/model/1497986",
+    "https://www.printables.com/model/1544212",
+    "https://www.printables.com/model/202498",
+    "https://www.printables.com/model/356919",
+    "https://www.printables.com/model/1523953",
+    "https://www.printables.com/model/238587",
+    "https://www.printables.com/model/768657",
+    "https://www.printables.com/model/980912",
+    "https://www.printables.com/model/1557073",
+    "https://www.printables.com/model/323433"
   ]
 }
