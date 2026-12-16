@@ -180,6 +180,16 @@
         "afternoon",
         "evening"
       ]
+    },
+    "2026-12-16": {
+      "facts": 0,
+      "kinds": [
+        "trend"
+      ],
+      "models": 0,
+      "slots": [
+        "afternoon"
+      ]
     }
   },
   "history": [
@@ -454,6 +464,14 @@
       "slot": "evening",
       "summary": "<b>Пять штук с Printables, которые в декабре уходят с принтера, а не в ящик</b>\n\nЯ вчера опять залип в статистике скачиваний и понял: декабрь — это не про флекси-зверьё, а про то, за что люди готовы заплатить. Смотри, что берут.\n\n<a href=\"https://www.printables.com/model/1398499\">Print in Place Articulated Flexy Chameleon</a> — 26,7 тыс. скачиваний. Та самая шарнирная ящерица, печатается целиком б",
       "title": "Пять штук с Printables, которые в декабре уходят с принтера, а не в ящик"
+    },
+    {
+      "at": "2026-12-16T12:06:50+00:00",
+      "date": "2026-12-16",
+      "kind": "trend",
+      "slot": "afternoon",
+      "summary": "<b>Смотри, какая волна: декабрь ушёл в практичные мелочи по дому, и это просто песня</b>\n\nВчера залез в топ Printables и чуть не уронил чай: вверху не зверьё с шарнирами, а сплошная бытовая полезность. Вот что народ реально качает прямо сейчас.\n\n• <a href=\"https://www.printables.com/model/1738647\">Car Visor Sunglasses Clip</a> — клипса на солнцезащитный козырёк, держит очки под рукой. Печатается з",
+      "title": "Смотри, какая волна: декабрь ушёл в практичные мелочи по дому, и это просто песня"
     }
   ],
   "seen": [
@@ -492,6 +510,18 @@
     "https://www.printables.com/model/768657",
     "https://www.printables.com/model/980912",
     "https://www.printables.com/model/1557073",
-    "https://www.printables.com/model/323433"
+    "https://www.printables.com/model/323433",
+    "https://www.printables.com/model/1738647",
+    "https://www.printables.com/model/1786545",
+    "https://www.printables.com/model/1688162",
+    "https://www.printables.com/model/1214894",
+    "https://www.printables.com/model/1690591",
+    "https://www.printables.com/model/1830752",
+    "https://www.printables.com/model/1473064",
+    "https://www.printables.com/model/1616624",
+    "https://www.printables.com/model/1833282",
+    "https://www.printables.com/model/487138",
+    "https://www.printables.com/model/1523656",
+    "https://www.printables.com/model/1544199"
   ]
 }
