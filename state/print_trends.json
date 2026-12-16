@@ -184,11 +184,13 @@
     "2026-12-16": {
       "facts": 0,
       "kinds": [
-        "trend"
+        "trend",
+        "money"
       ],
       "models": 0,
       "slots": [
-        "afternoon"
+        "afternoon",
+        "evening"
       ]
     }
   },
@@ -472,6 +474,14 @@
       "slot": "afternoon",
       "summary": "<b>Смотри, какая волна: декабрь ушёл в практичные мелочи по дому, и это просто песня</b>\n\nВчера залез в топ Printables и чуть не уронил чай: вверху не зверьё с шарнирами, а сплошная бытовая полезность. Вот что народ реально качает прямо сейчас.\n\n• <a href=\"https://www.printables.com/model/1738647\">Car Visor Sunglasses Clip</a> — клипса на солнцезащитный козырёк, держит очки под рукой. Печатается з",
       "title": "Смотри, какая волна: декабрь ушёл в практичные мелочи по дому, и это просто песня"
+    },
+    {
+      "at": "2026-12-16T16:06:40+00:00",
+      "date": "2026-12-16",
+      "kind": "money",
+      "slot": "evening",
+      "summary": "<b>Что с принтера уходит в декабре не для себя: пять позиций, которые берут и заказывают</b>\n\nЯ вчера опять сидел в статистике Printables и поймал себя на мысли: скачивания — это не просто цифры, это чей-то будущий заказ. Вот пять штук, которые реально берут не «для полки», а под задачу, и мне это нравится.\n\n<a href=\"https://www.printables.com/model/316781\">DND Dice Box / Rolling Tray / phone stan",
+      "title": "Что с принтера уходит в декабре не для себя: пять позиций, которые берут и заказывают"
     }
   ],
   "seen": [
@@ -522,6 +532,18 @@
     "https://www.printables.com/model/1833282",
     "https://www.printables.com/model/487138",
     "https://www.printables.com/model/1523656",
-    "https://www.printables.com/model/1544199"
+    "https://www.printables.com/model/1544199",
+    "https://www.printables.com/model/316781",
+    "https://www.printables.com/model/1728548",
+    "https://www.printables.com/model/1265648",
+    "https://www.printables.com/model/1751212",
+    "https://www.printables.com/model/1501236",
+    "https://www.printables.com/model/569594",
+    "https://www.printables.com/model/1022931",
+    "https://www.printables.com/model/526866",
+    "https://www.printables.com/model/71836",
+    "https://www.printables.com/model/372899",
+    "https://www.printables.com/model/1721044",
+    "https://www.printables.com/model/1245904"
   ]
 }
