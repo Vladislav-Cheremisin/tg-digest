@@ -350,13 +350,15 @@
       "kinds": [
         "market",
         "biz",
-        "resume"
+        "resume",
+        "project"
       ],
       "models": 0,
       "slots": [
         "morning",
         "biz",
-        "midday"
+        "midday",
+        "evening"
       ]
     }
   },
@@ -1000,6 +1002,14 @@
       "slot": "midday",
       "summary": "<b>Убери из шапки «Frontend developer» — там должно быть «Senior Backend / Product Engineer»</b>\n\nСмотри, что видит рекрутер: цель — frontend, а в опыте у тебя Node.js, AI-модули, агенты для code review и рост конверсии на 11%. Ты уже год как не просто фронтендер, а человек, который тащит продукт и бэкенд-слой — а шапка всё ещё кричит «дайте мне вёрстку» 😏\n\nПерепиши так: <i>Senior Product Engineer",
       "title": "Убери из шапки «Frontend developer» — там должно быть «Senior Backend / Product Engineer»"
+    },
+    {
+      "at": "2026-12-17T15:06:59+00:00",
+      "date": "2026-12-17",
+      "kind": "project",
+      "slot": "evening",
+      "summary": "<b>MailDigest — расширение, которое рассказывает, кто тебе пишет</b>\nВчерашний хайп про Gmail-расширение, которое пробивает человека по адресу, — хороший повод сделать то же, но по-взрослому: не «кто это», а «что с этим письмом делать».\n\n<b>Стек:</b> Hono + zod на бэке, LLM через API (RAG по прошлой переписке), TypeScript-расширение для Gmail на 100 строк, кэш в SQLite.\n\n<b>Шаги:</b>\n1. Расширение",
+      "title": "MailDigest — расширение, которое рассказывает, кто тебе пишет"
     }
   ],
   "last_market": {
