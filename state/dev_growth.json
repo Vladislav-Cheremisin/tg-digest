@@ -349,12 +349,14 @@
       ],
       "kinds": [
         "market",
-        "biz"
+        "biz",
+        "resume"
       ],
       "models": 0,
       "slots": [
         "morning",
-        "biz"
+        "biz",
+        "midday"
       ]
     }
   },
@@ -990,6 +992,14 @@
       "slot": "biz",
       "summary": "<b>«Я знаю, кто тебе написал» — расширение к почте, которое показывает человека за адресом</b>\n\nСижу утром с кофе, смотрю ленту — и там Show HN: парень сделал <a href=\"https://chromewebstore.google.com/detail/mailaccess-who-sent-this/jpjfljhokpccffgajgnmlakkcgmllcmd\">Gmail-расширение, которое находит человека за email</a>. Пишешь ему «привет, видел ваш трекер» — а он уже знает, что ты — Владислав ",
       "title": "«Я знаю, кто тебе написал» — расширение к почте, которое показывает человека за адресом"
+    },
+    {
+      "at": "2026-12-17T10:06:55+00:00",
+      "date": "2026-12-17",
+      "kind": "resume",
+      "slot": "midday",
+      "summary": "<b>Убери из шапки «Frontend developer» — там должно быть «Senior Backend / Product Engineer»</b>\n\nСмотри, что видит рекрутер: цель — frontend, а в опыте у тебя Node.js, AI-модули, агенты для code review и рост конверсии на 11%. Ты уже год как не просто фронтендер, а человек, который тащит продукт и бэкенд-слой — а шапка всё ещё кричит «дайте мне вёрстку» 😏\n\nПерепиши так: <i>Senior Product Engineer",
+      "title": "Убери из шапки «Frontend developer» — там должно быть «Senior Backend / Product Engineer»"
     }
   ],
   "last_market": {
