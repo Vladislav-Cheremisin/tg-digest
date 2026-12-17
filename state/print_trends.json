@@ -196,11 +196,13 @@
     "2026-12-17": {
       "facts": 0,
       "kinds": [
-        "trend"
+        "trend",
+        "money"
       ],
       "models": 0,
       "slots": [
-        "afternoon"
+        "afternoon",
+        "evening"
       ]
     }
   },
@@ -500,6 +502,14 @@
       "slot": "afternoon",
       "summary": "<b>Смотри, какая волна: декабрь ушёл в кабель-менеджмент, и это неспроста</b>\n\nЯ вчера открыл Printables и завис: в топе не зверьё и не брелоки, а сплошная практичность. Пять штук, которые сейчас качают чаще всего:\n\n• <a href=\"https://www.printables.com/model/765229\">Cable Management for 96W Macbook Charger</a> — органайзер под зарядку от макбука, который убирает тот вечный клубок в сумке. Печатае",
       "title": "Смотри, какая волна: декабрь ушёл в кабель-менеджмент, и это неспроста"
+    },
+    {
+      "at": "2026-12-17T16:06:47+00:00",
+      "date": "2026-12-17",
+      "kind": "money",
+      "slot": "evening",
+      "summary": "<b>Скелеты динозавров на шарнирах: что уходит с принтера в декабре</b>\n\nЯ вчера наткнулся на свежий релиз — и просто залип. <a href=\"https://www.printables.com/model/1477151\">Articulated dinosaur skeleton</a>: трицератопс, стиракозавр, ксенокератопс, диаблоцератопс — все на шарнирах, без поддержек, флекси-скелет. Почти 10 тысяч скачиваний за месяц, 1925 лайков. Это не просто хайп, это готовая витр",
+      "title": "Скелеты динозавров на шарнирах: что уходит с принтера в декабре"
     }
   ],
   "seen": [
@@ -574,6 +584,8 @@
     "https://www.printables.com/model/1863268",
     "https://www.printables.com/model/1863286",
     "https://www.printables.com/model/25075",
-    "https://www.printables.com/model/1651908"
+    "https://www.printables.com/model/1651908",
+    "https://www.printables.com/model/1477151",
+    "https://www.printables.com/model/1781830"
   ]
 }
