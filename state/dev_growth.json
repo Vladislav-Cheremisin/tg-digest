@@ -372,13 +372,15 @@
       "kinds": [
         "market",
         "biz",
-        "resume"
+        "resume",
+        "project"
       ],
       "models": 0,
       "slots": [
         "morning",
         "biz",
-        "midday"
+        "midday",
+        "evening"
       ]
     }
   },
@@ -1062,6 +1064,14 @@
       "slot": "midday",
       "summary": "<b>Убери из шапки «Frontend developer» — там должно быть «Product Engineer / Backend (Node.js)»</b>\n\nВлад, ты в резюме уже год как Product Engineer, а в желаемой должности всё ещё «Frontend developer» — рекрутер видит это первым и мысленно ставит тебя в очередь за фронтами, а не за бэками. Перепиши блок «Желаемая должность» под то, куда идёшь: <i>«Product Engineer / Backend Developer (Node.js, Typ",
       "title": "Убери из шапки «Frontend developer» — там должно быть «Product Engineer / Backend (Node.js"
+    },
+    {
+      "at": "2026-12-18T15:06:59+00:00",
+      "date": "2026-12-18",
+      "kind": "project",
+      "slot": "evening",
+      "summary": "<b>ContractDiff — ловит breaking changes в API-контрактах до того, как они долетят до продакшена.</b> Сидишь ты на Drizzle + Zod, схема едет, а фронт узнаёт об этом из 500-х в Sentry — вот эту боль и закрывает.\n\n<b>Стек:</b> Node + Zod, Drizzle + PostgreSQL, простой CLI на tsx, GitHub Action на выходе.\n\n<b>Шаги:</b> за вечер — скрипт, который тянет JSON Schema из твоих Zod-схем и складывает в табл",
+      "title": "ContractDiff — ловит breaking changes в API-контрактах до того, как они долетят до продакш"
     }
   ],
   "last_market": {
