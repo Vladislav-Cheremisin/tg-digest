@@ -259,17 +259,19 @@
       ]
     },
     "2026-12-18": {
-      "facts": 0,
+      "facts": 1,
       "kinds": [
         "model",
         "tool",
-        "tool"
+        "tool",
+        "fact"
       ],
       "models": 1,
       "slots": [
         "morning",
         "libs_frontend",
-        "libs_backend"
+        "libs_backend",
+        "evening"
       ]
     }
   },
@@ -817,6 +819,14 @@
       "slot": "libs_backend",
       "summary": "Смотри, что нашёл. <a href=\"https://nostrface.co/\">NostrFace</a> — это площадка, где выкладывают открытые веса моделей и датасеты поверх Nostr.\n\nЧто такое Nostr, если ты не в теме: это распределённый протокол для публикации, как Twitter, только без сервера-хозяина. Никто не может удалить твой пост или заблокировать аккаунт. И вот на этой базе ребята сделали хранилище для открытых моделей.\n\nБоль ка",
       "title": "инструмент"
+    },
+    {
+      "at": "2026-12-18T14:07:18+00:00",
+      "date": "2026-12-18",
+      "kind": "fact",
+      "slot": "evening",
+      "summary": "Смотри, что нашёл. Simon Willison выкатил <a href=\"https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/\">llm-openai-via-codex</a> — плагин к его утилите llm. Если не знаешь: llm — это CLI, которым гоняешь промпты из терминала, без всяких чатов.\n\nФокус в другом. Плагин не ходит в обычный API по ключу, а дёргает Codex — это кодерский агент OpenAI. То есть твой терминал получает доступ к модел",
+      "title": "Смотри, что нашёл. Simon Willison выкатил <a href=\"https://simonwillison.net/2026/Dec/18/l"
     }
   ],
   "last_model_date": "2026-12-18",
@@ -1235,6 +1245,15 @@
     "37834c7ba2f152f7",
     "2d889eabd6f8e3f0",
     "2e49bc2be9fc6f19",
-    "a656414b5cbbfd32"
+    "a656414b5cbbfd32",
+    "85b9354456e4fef6",
+    "49d4de9caf16240a",
+    "9a9d591df1ef0616",
+    "96be222ad6542194",
+    "0b44f1a2cdb86542",
+    "0e93a504389bdb38",
+    "0b286bb87e0f3919",
+    "a25cfc031a30098f",
+    "2bce7c1a02278a90"
   ]
 }
