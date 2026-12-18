@@ -373,14 +373,16 @@
         "market",
         "biz",
         "resume",
-        "project"
+        "project",
+        "fun"
       ],
       "models": 0,
       "slots": [
         "morning",
         "biz",
         "midday",
-        "evening"
+        "evening",
+        "fun"
       ]
     }
   },
@@ -1072,6 +1074,14 @@
       "slot": "evening",
       "summary": "<b>ContractDiff — ловит breaking changes в API-контрактах до того, как они долетят до продакшена.</b> Сидишь ты на Drizzle + Zod, схема едет, а фронт узнаёт об этом из 500-х в Sentry — вот эту боль и закрывает.\n\n<b>Стек:</b> Node + Zod, Drizzle + PostgreSQL, простой CLI на tsx, GitHub Action на выходе.\n\n<b>Шаги:</b> за вечер — скрипт, который тянет JSON Schema из твоих Zod-схем и складывает в табл",
       "title": "ContractDiff — ловит breaking changes в API-контрактах до того, как они долетят до продакш"
+    },
+    {
+      "at": "2026-12-18T17:06:55+00:00",
+      "date": "2026-12-18",
+      "kind": "fun",
+      "slot": "fun",
+      "summary": "Вчера открыл <a href=\"https://www.reddit.com/r/Whatisthiseffect/\">сабреддит про эффекты</a>, полчаса не мог закрыть. И подумал: а давай сделаю <b>страйкбольный радар-детектор — чисто игру в шум</b>. Телефон висит на полигоне с Access Point, а на экране чей-то дрон противный прохрипел базз — и прилетает звук прилёта: сразу понятно, что вот он на тебе и надо нырять в бункер 🎯\n\nТы такое уже умеешь: W",
+      "title": "Вчера открыл <a href=\"https://www.reddit.com/r/Whatisthiseffect/\">сабреддит про эффекты</a"
     }
   ],
   "last_market": {
