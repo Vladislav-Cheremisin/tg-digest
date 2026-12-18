@@ -371,12 +371,14 @@
       ],
       "kinds": [
         "market",
-        "biz"
+        "biz",
+        "resume"
       ],
       "models": 0,
       "slots": [
         "morning",
-        "biz"
+        "biz",
+        "midday"
       ]
     }
   },
@@ -1052,6 +1054,14 @@
       "slot": "biz",
       "summary": "<b>«Кто за этим письмом» — Gmail-расширение, которое показывает человека за адресом. У нас такого нет</b>\n\nВчера на Show HN выстрелило <a href=\"https://chromewebstore.google.com/detail/mailaccess-who-sent-this/jpjfljhokpccffgajgnmlakkcgmllcmd\">MailAccess</a> — расширение, которое по адресу отправителя подтягивает всё, что есть в открытых источниках: соцсети, сайт компании, должность, упоминания. В",
       "title": "«Кто за этим письмом» — Gmail-расширение, которое показывает человека за адресом. У нас та"
+    },
+    {
+      "at": "2026-12-18T10:06:55+00:00",
+      "date": "2026-12-18",
+      "kind": "resume",
+      "slot": "midday",
+      "summary": "<b>Убери из шапки «Frontend developer» — там должно быть «Product Engineer / Backend (Node.js)»</b>\n\nВлад, ты в резюме уже год как Product Engineer, а в желаемой должности всё ещё «Frontend developer» — рекрутер видит это первым и мысленно ставит тебя в очередь за фронтами, а не за бэками. Перепиши блок «Желаемая должность» под то, куда идёшь: <i>«Product Engineer / Backend Developer (Node.js, Typ",
+      "title": "Убери из шапки «Frontend developer» — там должно быть «Product Engineer / Backend (Node.js"
     }
   ],
   "last_market": {
