@@ -220,11 +220,13 @@
     "2026-12-19": {
       "facts": 0,
       "kinds": [
-        "trend"
+        "trend",
+        "money"
       ],
       "models": 0,
       "slots": [
-        "afternoon"
+        "afternoon",
+        "evening"
       ]
     }
   },
@@ -556,6 +558,14 @@
       "slot": "afternoon",
       "summary": "<b>Смотри, что народ качает прямо сейчас: пауки, подставки и одна штука, от которой у меня руки чешутся</b>\n\nЯ вчера залип в статистику Printables и офигел — топ держат совсем не то, что я ждал. Никаких ваз и брелоков, всё по делу 🕷️\n\n• <a href=\"https://www.printables.com/model/1192885\">Flexi Skeleton Spider V2</a> — шарнирный скелет-паук, печатается одной деталью без поддержек, и он реально полза",
       "title": "Смотри, что народ качает прямо сейчас: пауки, подставки и одна штука, от которой у меня ру"
+    },
+    {
+      "at": "2026-12-19T16:06:37+00:00",
+      "date": "2026-12-19",
+      "kind": "money",
+      "slot": "evening",
+      "summary": "<b>Пять штук, которые в декабре уходят с принтера в частный дом</b>\n\nСмотрю на свежие скачивания и понимаю: народ массово печатает бытовуху для дома и участка. А раз качают тысячами — значит, и покупают. Вот что я бы ставил на поток прямо сейчас.\n\n<a href=\"https://www.printables.com/model/1786545\">Strong garden hose holder</a> — тот самый держатель для шланга. 5,7к скачиваний не врут: у каждого на",
+      "title": "Пять штук, которые в декабре уходят с принтера в частный дом"
     }
   ],
   "seen": [
@@ -594,6 +604,18 @@
     "https://www.printables.com/model/768657",
     "https://www.printables.com/model/980912",
     "https://www.printables.com/model/1557073",
-    "https://www.printables.com/model/323433"
+    "https://www.printables.com/model/323433",
+    "https://www.printables.com/model/1738647",
+    "https://www.printables.com/model/1786545",
+    "https://www.printables.com/model/1688162",
+    "https://www.printables.com/model/1214894",
+    "https://www.printables.com/model/1690591",
+    "https://www.printables.com/model/1830752",
+    "https://www.printables.com/model/1473064",
+    "https://www.printables.com/model/1616624",
+    "https://www.printables.com/model/1833282",
+    "https://www.printables.com/model/487138",
+    "https://www.printables.com/model/1523656",
+    "https://www.printables.com/model/1544199"
   ]
 }
