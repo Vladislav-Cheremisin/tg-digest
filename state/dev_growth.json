@@ -417,13 +417,15 @@
       "kinds": [
         "market",
         "biz",
-        "resume"
+        "resume",
+        "project"
       ],
       "models": 0,
       "slots": [
         "morning",
         "biz",
-        "midday"
+        "midday",
+        "evening"
       ]
     }
   },
@@ -1195,6 +1197,14 @@
       "slot": "midday",
       "summary": "<b>Правь блок «Желаемая должность»: «Frontend developer» → «Backend-разработчик (Node.js) / Product Engineer».</b>\n\nСейчас у тебя в резюме — и в заголовке Frontend, и в AI Engineer — стоит «Frontend developer» и ни слова про Node.js. А в опыте ты уже пишешь Next.js 15, Node.js, GraphQL, WebSocket, Docker. Рекрутер читает шапку 5 секунд и матчит тебя на фронта, а не на бэка. Перепиши шапку под то, ",
       "title": "Правь блок «Желаемая должность»: «Frontend developer» → «Backend-разработчик (Node.js) / P"
+    },
+    {
+      "at": "2026-12-20T15:06:48+00:00",
+      "date": "2026-12-20",
+      "kind": "project",
+      "slot": "evening",
+      "summary": "Пока рынок спорит, куда едет TypeScript, у тебя в резюме уже написано «бэкенд», а рука всё ещё тянется к <b>tRPC без типов на входе</b>. Вот идея, чтобы это сошлось.\n\n<b>ContractPlaybook — из OpenAPI в Fastify за один вечер</b>\nБоль: сервисы на Fastify живут, пока никто не поменял спек, и только потом выясняется, что репозиторий отдаёт не то, что обещал контракт.\n\n<b>Стек:</b> Node.js + Fastify, z",
+      "title": "Пока рынок спорит, куда едет TypeScript, у тебя в резюме уже написано «бэкенд», а рука всё"
     }
   ],
   "last_market": {
