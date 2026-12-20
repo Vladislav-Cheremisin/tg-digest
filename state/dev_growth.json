@@ -415,11 +415,13 @@
         "Node.js backend-паттерны: Fastify + слоистая архитектура (сервисы, репозитории, DI)"
       ],
       "kinds": [
-        "market"
+        "market",
+        "biz"
       ],
       "models": 0,
       "slots": [
-        "morning"
+        "morning",
+        "biz"
       ]
     }
   },
@@ -1175,14 +1177,21 @@
       "slot": "morning",
       "summary": "<b>Рынок утром: фронта 2, бэка 4 — ветер дует в твою сторону 😏</b>\n\nСвежих вакансий по frontend сегодня всего две против четырёх по backend. React и TypeScript при этом держат по три — фундамент ликвиден, но конкуренция там злее. А вот что интересно: zod растёт с отклонением +7.3 п.п. от рынка при 480 млн загрузок. Это уже не мода, а стандарт валидации на границе API. Go по вакансиям догнал backen",
       "title": "Рынок утром: фронта 2, бэка 4 — ветер дует в твою сторону 😏"
+    },
+    {
+      "at": "2026-12-20T08:06:57+00:00",
+      "date": "2026-12-20",
+      "kind": "biz",
+      "slot": "biz",
+      "summary": "<b>Живая карта для AI-агентов: у нас такого ещё нет</b>\n\nВчера в Hacker News всплыл <a href=\"https://github.com/ktataa/patchbay\">Patchbay</a> — простая панель, которая в реальном времени показывает, что делают твои агенты: кто какой файл правит, где ждёт подтверждения, где упал. На том же vibe — <a href=\"https://www.fredrin.com\">Fredrin.com</a> с их «multiplayer software factory» и <a href=\"https:",
+      "title": "Живая карта для AI-агентов: у нас такого ещё нет"
     }
   ],
   "last_market": {
     "backend": {
-      "fresh": 4,
+      "fresh": 3,
       "median_salary": 0,
       "titles": [
-        "Требуется «Стажер Backend-разработчик (Laravel)»",
         "Требуется «Ведущий Python-разработчик» (Москва)",
         "Требуется «Разработчик .NET (Стажер)» (Москва)",
         "Требуется «Senior .NET Developer»"
@@ -1190,10 +1199,9 @@
       "total_page": 30
     },
     "frontend": {
-      "fresh": 2,
+      "fresh": 1,
       "median_salary": 0,
       "titles": [
-        "Требуется «Стажер Frontend-разработчик (React)»",
         "Требуется «Fullstack-разработчик (Golang+React)» (Белград)"
       ],
       "total_page": 25
@@ -1218,22 +1226,20 @@
       "total_page": 30
     },
     "react": {
-      "fresh": 3,
+      "fresh": 2,
       "median_salary": 0,
       "titles": [
         "Требуется «Fullstack-разработчик (Golang+React)» (Белград)",
-        "Требуется «Стажер Frontend-разработчик (React)»",
         "Требуется «Стажёр-фронтенд разработчик» (Москва)"
       ],
       "total_page": 18
     },
     "typescript": {
-      "fresh": 3,
+      "fresh": 2,
       "median_salary": 0,
       "titles": [
         "Требуется «Стажёр-фронтенд разработчик» (Москва)",
-        "Требуется «Fullstack-разработчик (Golang+React)» (Белград)",
-        "Требуется «Стажер Frontend-разработчик (React)»"
+        "Требуется «Fullstack-разработчик (Golang+React)» (Белград)"
       ],
       "total_page": 17
     }
