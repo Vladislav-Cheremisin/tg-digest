@@ -416,12 +416,14 @@
       ],
       "kinds": [
         "market",
-        "biz"
+        "biz",
+        "resume"
       ],
       "models": 0,
       "slots": [
         "morning",
-        "biz"
+        "biz",
+        "midday"
       ]
     }
   },
@@ -1185,6 +1187,14 @@
       "slot": "biz",
       "summary": "<b>Живая карта для AI-агентов: у нас такого ещё нет</b>\n\nВчера в Hacker News всплыл <a href=\"https://github.com/ktataa/patchbay\">Patchbay</a> — простая панель, которая в реальном времени показывает, что делают твои агенты: кто какой файл правит, где ждёт подтверждения, где упал. На том же vibe — <a href=\"https://www.fredrin.com\">Fredrin.com</a> с их «multiplayer software factory» и <a href=\"https:",
       "title": "Живая карта для AI-агентов: у нас такого ещё нет"
+    },
+    {
+      "at": "2026-12-20T10:06:57+00:00",
+      "date": "2026-12-20",
+      "kind": "resume",
+      "slot": "midday",
+      "summary": "<b>Правь блок «Желаемая должность»: «Frontend developer» → «Backend-разработчик (Node.js) / Product Engineer».</b>\n\nСейчас у тебя в резюме — и в заголовке Frontend, и в AI Engineer — стоит «Frontend developer» и ни слова про Node.js. А в опыте ты уже пишешь Next.js 15, Node.js, GraphQL, WebSocket, Docker. Рекрутер читает шапку 5 секунд и матчит тебя на фронта, а не на бэка. Перепиши шапку под то, ",
+      "title": "Правь блок «Желаемая должность»: «Frontend developer» → «Backend-разработчик (Node.js) / P"
     }
   ],
   "last_market": {
