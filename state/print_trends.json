@@ -244,11 +244,13 @@
     "2026-12-21": {
       "facts": 0,
       "kinds": [
-        "trend"
+        "trend",
+        "money"
       ],
       "models": 0,
       "slots": [
-        "afternoon"
+        "afternoon",
+        "evening"
       ]
     }
   },
@@ -612,6 +614,14 @@
       "slot": "afternoon",
       "summary": "<b>Смотри, что народ качает прямо сейчас: декабрь ушёл в ностальгию, и это просто песня</b>\n\nЯ вчера наткнулся на Printables и завис: топ опять перевернулся, и в нём — не шарнирное зверьё, а чистая ностальгия. 🎄\n\n• <a href=\"https://www.printables.com/model/1651908\">Home Improvement - Tim and Al - 1991</a> — фигурки Тима и Эла из старого сериала, для тех, кто вырос на «Шоу Тима Аллена». Заходит как",
       "title": "Смотри, что народ качает прямо сейчас: декабрь ушёл в ностальгию, и это просто песня"
+    },
+    {
+      "at": "2026-12-21T16:06:49+00:00",
+      "date": "2026-12-21",
+      "kind": "money",
+      "slot": "evening",
+      "summary": "<b>Два принта с Printables, которые в декабре реально уходят с принтера</b>\n\nЯ вчера опять сидел в топе Printables и чуть не пролил чай: в списке всего две свежие модели, но обе — прямо в кассу. Скачивания — это прокси спроса, и цифры тут говорят сами за себя.\n\n<a href=\"https://www.printables.com/model/1425424\">Foxy Cosplay Head</a> — голова лисы для косплея, 829 скачиваний и 114 лайков за пару дн",
+      "title": "Два принта с Printables, которые в декабре реально уходят с принтера"
     }
   ],
   "seen": [
@@ -687,6 +697,8 @@
     "https://www.printables.com/model/1863268",
     "https://www.printables.com/model/1863286",
     "https://www.printables.com/model/25075",
-    "https://www.printables.com/model/1651908"
+    "https://www.printables.com/model/1651908",
+    "https://www.printables.com/model/1425424",
+    "https://www.printables.com/model/1781830"
   ]
 }
