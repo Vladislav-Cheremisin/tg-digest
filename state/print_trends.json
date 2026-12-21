@@ -240,6 +240,16 @@
         "afternoon",
         "evening"
       ]
+    },
+    "2026-12-21": {
+      "facts": 0,
+      "kinds": [
+        "trend"
+      ],
+      "models": 0,
+      "slots": [
+        "afternoon"
+      ]
     }
   },
   "history": [
@@ -594,6 +604,14 @@
       "slot": "evening",
       "summary": "<b>Пять штук с Printables, которые в декабре реально уходят с принтера</b>\n\nВчера снова сидел в топе скачиваний и понял: народ качает не красоту, а то, что можно быстро напечатать и продать. Вот пятёрка, где спрос уже есть, а конкуренция ещё не душная.\n\n<b>1. <a href=\"https://www.printables.com/model/1245904\">Sako style m-lok handguard для страйкбольного AR-15</a></b> — 1755 скачиваний, и это толь",
       "title": "Пять штук с Printables, которые в декабре реально уходят с принтера"
+    },
+    {
+      "at": "2026-12-21T12:06:57+00:00",
+      "date": "2026-12-21",
+      "kind": "trend",
+      "slot": "afternoon",
+      "summary": "<b>Смотри, что народ качает прямо сейчас: декабрь ушёл в ностальгию, и это просто песня</b>\n\nЯ вчера наткнулся на Printables и завис: топ опять перевернулся, и в нём — не шарнирное зверьё, а чистая ностальгия. 🎄\n\n• <a href=\"https://www.printables.com/model/1651908\">Home Improvement - Tim and Al - 1991</a> — фигурки Тима и Эла из старого сериала, для тех, кто вырос на «Шоу Тима Аллена». Заходит как",
+      "title": "Смотри, что народ качает прямо сейчас: декабрь ушёл в ностальгию, и это просто песня"
     }
   ],
   "seen": [
@@ -668,6 +686,7 @@
     "https://www.printables.com/model/1758701",
     "https://www.printables.com/model/1863268",
     "https://www.printables.com/model/1863286",
-    "https://www.printables.com/model/25075"
+    "https://www.printables.com/model/25075",
+    "https://www.printables.com/model/1651908"
   ]
 }
