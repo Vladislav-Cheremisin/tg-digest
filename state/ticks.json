@@ -6,7 +6,9 @@
     "game-factory:reminders.yml:07:05:{}",
     "tg-digest:dev-growth.yml:08:05:{\"slot\": \"biz\"}",
     "tg-digest:ai-models.yml:09:05:{\"slot\": \"libs_frontend\"}",
-    "game-factory:factory.yml:09:05:{}"
+    "game-factory:factory.yml:09:05:{}",
+    "tg-digest:dev-growth.yml:10:05:{\"slot\": \"midday\"}",
+    "game-factory:factory.yml:10:05:{}"
   ],
   "alerted": ""
 }
