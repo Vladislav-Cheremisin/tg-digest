@@ -252,6 +252,16 @@
         "afternoon",
         "evening"
       ]
+    },
+    "2026-12-22": {
+      "facts": 0,
+      "kinds": [
+        "trend"
+      ],
+      "models": 0,
+      "slots": [
+        "afternoon"
+      ]
     }
   },
   "history": [
@@ -622,6 +632,14 @@
       "slot": "evening",
       "summary": "<b>Два принта с Printables, которые в декабре реально уходят с принтера</b>\n\nЯ вчера опять сидел в топе Printables и чуть не пролил чай: в списке всего две свежие модели, но обе — прямо в кассу. Скачивания — это прокси спроса, и цифры тут говорят сами за себя.\n\n<a href=\"https://www.printables.com/model/1425424\">Foxy Cosplay Head</a> — голова лисы для косплея, 829 скачиваний и 114 лайков за пару дн",
       "title": "Два принта с Printables, которые в декабре реально уходят с принтера"
+    },
+    {
+      "at": "2026-12-22T12:06:50+00:00",
+      "date": "2026-12-22",
+      "kind": "trend",
+      "slot": "afternoon",
+      "summary": "<b>Смотри, какая волна: декабрь ушёл в шарнирную мелочь и косплей, и это просто песня</b>\n\nЯ вчера залез в свежак на Printables и офигел: топ держат две вещи, которые на первый взгляд вообще из разных вселенных — гибкий паучок и шлем клона из «Звёздных войн». И обе реально уходят с принтера.\n\n• <a href=\"https://www.printables.com/model/1001806\">Flexi Spider (Articulated)</a> — шарнирный паук, кото",
+      "title": "Смотри, какая волна: декабрь ушёл в шарнирную мелочь и косплей, и это просто песня"
     }
   ],
   "seen": [
@@ -699,6 +717,8 @@
     "https://www.printables.com/model/25075",
     "https://www.printables.com/model/1651908",
     "https://www.printables.com/model/1425424",
-    "https://www.printables.com/model/1781830"
+    "https://www.printables.com/model/1781830",
+    "https://www.printables.com/model/1001806",
+    "https://www.printables.com/model/257507"
   ]
 }
