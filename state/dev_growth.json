@@ -460,13 +460,15 @@
       "kinds": [
         "market",
         "biz",
-        "resume"
+        "resume",
+        "project"
       ],
       "models": 0,
       "slots": [
         "morning",
         "biz",
-        "midday"
+        "midday",
+        "evening"
       ]
     }
   },
@@ -1318,6 +1320,14 @@
       "slot": "midday",
       "summary": "<b>Правь блок «Желаемая должность»: «Frontend developer» → «Backend-разработчик (Node.js) / Product Engineer»</b>\n\nСейчас в шапке резюме стоит «Frontend developer» — и рекрутёр на вакансию бэка просто закрывает вкладку, не дойдя до твоих 11% конверсии и AI-модулей. Ты уже год как Product Engineer с Node.js в стеке, так что продавай именно это.\n\n<i>Желаемая должность: Backend-разработчик (Node.js) ",
       "title": "Правь блок «Желаемая должность»: «Frontend developer» → «Backend-разработчик (Node.js) / P"
+    },
+    {
+      "at": "2026-12-22T15:07:25+00:00",
+      "date": "2026-12-22",
+      "kind": "project",
+      "slot": "evening",
+      "summary": "<b>MirrorAPI — прокси, который ловит себя на вранье</b>\n\nИдея родилась из вчерашнего HN: агенты упираются в отказы, а ты потом сидишь и не понимаешь, почему запрос упал и что модель реально ответила.\n\n<b>Стек:</b> Fastify + TypeScript, zod для валидации, один Go-демон-логгер рядом (настоящий повод его пощупать), SQLite для истории.\n\n<b>Шаги:</b>\n1. Fastify-прокси: принимает запрос, пересылает в LL",
+      "title": "MirrorAPI — прокси, который ловит себя на вранье"
     }
   ],
   "last_market": {
