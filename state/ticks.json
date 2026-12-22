@@ -21,7 +21,8 @@
     "tg-digest:print-trends.yml:16:05:{\"slot\": \"evening\"}",
     "game-factory:factory.yml:16:05:{}",
     "tg-digest:dev-growth.yml:17:05:{\"slot\": \"fun\"}",
-    "game-factory:factory.yml:17:05:{}"
+    "game-factory:factory.yml:17:05:{}",
+    "game-factory:factory.yml:18:05:{}"
   ],
   "alerted": ""
 }
