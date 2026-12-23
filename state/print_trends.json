@@ -264,6 +264,16 @@
         "afternoon",
         "evening"
       ]
+    },
+    "2026-12-23": {
+      "facts": 0,
+      "kinds": [
+        "trend"
+      ],
+      "models": 0,
+      "slots": [
+        "afternoon"
+      ]
     }
   },
   "history": [
@@ -650,6 +660,14 @@
       "slot": "evening",
       "summary": "<b>Пять принтов с Printables, которые в декабре уходят с принтера, а не в ящик</b>\n\nЯ вчера опять завис в ленте и поймал себя на мысли: народ качает одно и то же, и это одно и то же реально покупают. Смотри, что стоит поставить на поток прямо сейчас.\n\n<a href=\"https://www.printables.com/model/1202776\">Geared Phone stand</a> — подставка под телефон с шестерёнкой, которая крутится и затягивает телеф",
       "title": "Пять принтов с Printables, которые в декабре уходят с принтера, а не в ящик"
+    },
+    {
+      "at": "2026-12-23T12:06:35+00:00",
+      "date": "2026-12-23",
+      "kind": "trend",
+      "slot": "afternoon",
+      "summary": "<b>Смотри, какая волна: шарнирное зверьё опять забрало топ Printables</b> 🐉\n\nЯ вчера открыл свежий список и завис: почти всё топовое — это print-in-place звери. Никаких поддержек, снял со стола — и оно уже шевелится. Вот пятёрка, которая сейчас улетает в загрузки:\n\n• <a href=\"https://www.printables.com/model/1402594\">Print in Place Articulated Flexy Snake</a> — змея целиком в печать, без поддержек",
+      "title": "Смотри, какая волна: шарнирное зверьё опять забрало топ Printables 🐉"
     }
   ],
   "seen": [
@@ -664,6 +682,18 @@
     "https://www.printables.com/model/733515",
     "https://www.printables.com/model/1620600",
     "https://www.printables.com/model/1508783",
-    "https://www.printables.com/model/129024"
+    "https://www.printables.com/model/129024",
+    "https://www.printables.com/model/1402594",
+    "https://www.printables.com/model/358728",
+    "https://www.printables.com/model/505062",
+    "https://www.printables.com/model/1440950",
+    "https://www.printables.com/model/1639951",
+    "https://www.printables.com/model/960049",
+    "https://www.printables.com/model/1610545",
+    "https://www.printables.com/model/560322",
+    "https://www.printables.com/model/449572",
+    "https://www.printables.com/model/669456",
+    "https://www.printables.com/model/566894",
+    "https://www.printables.com/model/658246"
   ]
 }
