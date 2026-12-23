@@ -480,11 +480,13 @@
         "Go: базовый синтаксис и один сервис на Go"
       ],
       "kinds": [
-        "market"
+        "market",
+        "biz"
       ],
       "models": 0,
       "slots": [
-        "morning"
+        "morning",
+        "biz"
       ]
     }
   },
@@ -1360,14 +1362,23 @@
       "slot": "morning",
       "summary": "<b>Рынок утром: фронт почти исчез, а Go — это три зарплаты Node.js 🫠</b>\n\nСвежие данные: фронтенд-вакансий 6 → 1, их почти нет. А вот Node.js и backend держатся — 5 и 4 свежих вакансии, медиана Node.js 120 000 ₽. И тут самое интересное: Go — 5 вакансий с медианой 365 000 ₽. В три раза выше Node.js, самый заметный ценовой разрыв на рынке.\n\nТвоё резюме уже уехало в AI-направление — AI-модули, агенты",
       "title": "Рынок утром: фронт почти исчез, а Go — это три зарплаты Node.js 🫠"
+    },
+    {
+      "at": "2026-12-23T08:07:07+00:00",
+      "date": "2026-12-23",
+      "kind": "biz",
+      "slot": "biz",
+      "summary": "<b>Медиаредактор коллаборации в браузере — ниша, где у нас пусто</b>\n\nЗнаешь, что меня цепляет в последних Show HN? Половина хитов — это не новые идеи, а «а у них это уже есть, просто у нас руки не дошли». Вот <a href=\"https://github.com/mr-karan/paraph\">Paraph</a> — self-hosted совместное редактирование Markdown в стиле Google Docs, с курсорами, комментами, историей. Ещё есть <a href=\"https://hac",
+      "title": "Медиаредактор коллаборации в браузере — ниша, где у нас пусто"
     }
   ],
   "last_market": {
     "backend": {
-      "fresh": 4,
+      "fresh": 6,
       "median_salary": 0,
       "titles": [
         "Требуется «Backend-разработчик BItrix/PHP (cтажер)» (Москва)",
+        "Требуется «Senior Backend Python Developer» (Минск)",
         "Требуется «Старший разработчик на С++ в Яндекс Браузер» (Москва)",
         "Требуется « Java Developer» (Москва)",
         "Требуется «Руководитель команды разработки (Python Тимлид/техлид) в Рег.облако»"
@@ -1375,10 +1386,11 @@
       "total_page": 30
     },
     "frontend": {
-      "fresh": 1,
+      "fresh": 2,
       "median_salary": 0,
       "titles": [
-        "Требуется «Senior Frontend Developer (Vue)» (Москва)"
+        "Требуется «Senior Frontend Developer (Vue)» (Москва)",
+        "Требуется «Senior Backend Python Developer» (Минск)"
       ],
       "total_page": 25
     },
@@ -1395,7 +1407,7 @@
       "total_page": 30
     },
     "node.js": {
-      "fresh": 5,
+      "fresh": 6,
       "median_salary": 120000,
       "titles": [
         "Требуется «Разработчик .Net с опытом работы Solar, Lekton/ Проектная работа / АУТСТАФФ»",
@@ -1407,20 +1419,23 @@
       "total_page": 30
     },
     "react": {
-      "fresh": 1,
+      "fresh": 2,
       "median_salary": 0,
       "titles": [
-        "Требуется «Разработчик Oracle PL/SQL» (Пермь)"
+        "Требуется «Разработчик Oracle PL/SQL» (Пермь)",
+        "Требуется «Senior Backend Python Developer» (Минск)"
       ],
-      "total_page": 19
+      "total_page": 20
     },
     "typescript": {
-      "fresh": 1,
-      "median_salary": 0,
+      "fresh": 3,
+      "median_salary": 400000,
       "titles": [
-        "Требуется «Senior Frontend Developer (Vue)» (Москва)"
+        "Требуется «Architect / CTO» (Москва, до 400 000 ₽)",
+        "Требуется «Senior Frontend Developer (Vue)» (Москва)",
+        "Требуется «Senior Backend Python Developer» (Минск)"
       ],
-      "total_page": 19
+      "total_page": 20
     }
   }
 }
