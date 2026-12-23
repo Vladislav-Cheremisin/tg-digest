@@ -8,7 +8,8 @@
     "tg-digest:ai-models.yml:09:05:{\"slot\": \"libs_frontend\"}",
     "game-factory:factory.yml:09:05:{}",
     "tg-digest:dev-growth.yml:10:05:{\"slot\": \"midday\"}",
-    "game-factory:factory.yml:10:05:{}"
+    "game-factory:factory.yml:10:05:{}",
+    "game-factory:factory.yml:11:05:{}"
   ],
   "alerted": ""
 }
