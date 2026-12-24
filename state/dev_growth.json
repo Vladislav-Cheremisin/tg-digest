@@ -502,11 +502,13 @@
         "PostgreSQL + Drizzle ORM"
       ],
       "kinds": [
-        "market"
+        "market",
+        "biz"
       ],
       "models": 0,
       "slots": [
-        "morning"
+        "morning",
+        "biz"
       ]
     }
   },
@@ -1422,11 +1424,19 @@
       "slot": "morning",
       "summary": "<b>Рынок утром: свежих вакансий мало, но бэк — это уже не «куда-то потом»</b>\n\nУтро 24-го, все уже мысленно на каникулах, и рекрутеры тоже — свежих вакансий мало. Но интереснее другое: backend и Node.js держат 6–7 открытых позиций против 2–7 у фронта. Медиана backend и Go — 450 000 ₽, и это тот ориентир, который тебе светит за пределами чистой фронтовой ветки. npm-загрузки просели везде, но next и",
       "title": "Рынок утром: свежих вакансий мало, но бэк — это уже не «куда-то потом»"
+    },
+    {
+      "at": "2026-12-24T08:06:57+00:00",
+      "date": "2026-12-24",
+      "kind": "biz",
+      "slot": "biz",
+      "summary": "<b>Ниша на один вечер: «глобус-рулетка» — рандомная точка на планете, и в России этого нет</b>\n\nПомнишь, как в детстве крутили глобус пальцем и тыкали наугад? В мире это уже продукт, причём живой и с трафиком. <a href=\"https://random.earth/\">Random Earth</a> — спинишь шарик, зумишься в случайную точку, смотришь спутник и фото. <a href=\"https://apollo.rokas.dev/\">Endless Apollo</a> — тот же приём, ",
+      "title": "Ниша на один вечер: «глобус-рулетка» — рандомная точка на планете, и в России этого нет"
     }
   ],
   "last_market": {
     "backend": {
-      "fresh": 7,
+      "fresh": 8,
       "median_salary": 450000,
       "titles": [
         "Требуется «Бэкенд разработчик Java | Python | Go | C++ » (Москва)",
@@ -1438,16 +1448,16 @@
       "total_page": 30
     },
     "frontend": {
-      "fresh": 7,
+      "fresh": 6,
       "median_salary": 0,
       "titles": [
         "Требуется «Head of Frontend / Head of UI»",
-        "Требуется «Senior/Lead Frontend разработчик (React)»",
         "Требуется «Системный аналитик»",
         "Требуется «Senior Backend Python Developer» (Минск)",
-        "Требуется «SDET / QA Automation (Java)» (Санкт-Петербург)"
+        "Требуется «SDET / QA Automation (Java)» (Санкт-Петербург)",
+        "Требуется «Бизнес/Системный аналитик» (Москва)"
       ],
-      "total_page": 26
+      "total_page": 25
     },
     "go": {
       "fresh": 4,
@@ -1464,36 +1474,34 @@
       "fresh": 6,
       "median_salary": 0,
       "titles": [
-        "Требуется «Senior/Lead Frontend разработчик (React)»",
         "Требуется «Head of Frontend / Head of UI»",
         "Требуется «SDET / QA Automation (Java)» (Санкт-Петербург)",
         "Требуется «QA тестировщик (Way4/Lekton) / Проектная работа / АУТСТАФФ»",
-        "Требуется «Преподаватель IT дисциплин, тренер, эксперт »"
+        "Требуется «Преподаватель IT дисциплин, тренер, эксперт »",
+        "Требуется «AI Security Researcher (строго вне РФ и вне РБ)»"
       ],
       "total_page": 30
     },
     "react": {
-      "fresh": 5,
+      "fresh": 4,
       "median_salary": 0,
       "titles": [
-        "Требуется «Senior/Lead Frontend разработчик (React)»",
         "Требуется «Системный аналитик»",
         "Требуется «Разработчик Oracle PL/SQL» (Пермь)",
         "Требуется «Преподаватель IT дисциплин, тренер, эксперт »",
         "Требуется «Senior Backend Python Developer» (Минск)"
       ],
-      "total_page": 20
+      "total_page": 19
     },
     "typescript": {
-      "fresh": 4,
+      "fresh": 3,
       "median_salary": 0,
       "titles": [
-        "Требуется «Senior/Lead Frontend разработчик (React)»",
         "Требуется «Head of Frontend / Head of UI»",
         "Требуется «Преподаватель IT дисциплин, тренер, эксперт »",
         "Требуется «Senior Backend Python Developer» (Минск)"
       ],
-      "total_page": 19
+      "total_page": 18
     }
   }
 }
