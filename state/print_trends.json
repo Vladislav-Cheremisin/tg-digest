@@ -280,11 +280,13 @@
     "2026-12-24": {
       "facts": 0,
       "kinds": [
-        "trend"
+        "trend",
+        "money"
       ],
       "models": 0,
       "slots": [
-        "afternoon"
+        "afternoon",
+        "evening"
       ]
     }
   },
@@ -696,6 +698,14 @@
       "slot": "afternoon",
       "summary": "<b>Смотри, какая волна: декабрь ушёл в гараж и мастерскую, и это просто песня 🛠️</b>\n\nЯ вчера наткнулся на свежий топ Printables и офигел — народ массово качает не безделушки, а вещи, которые реально работают. Смотри:\n\n• <a href=\"https://www.printables.com/model/323433\">THUMPER 1:8 scale RC Car CJ7 Rock Crawler</a> — масштабный краулер на радиоуправлении, для тех, кто любит и RC, и печать. Печатае",
       "title": "Смотри, какая волна: декабрь ушёл в гараж и мастерскую, и это просто песня 🛠️"
+    },
+    {
+      "at": "2026-12-24T16:07:04+00:00",
+      "date": "2026-12-24",
+      "kind": "money",
+      "slot": "evening",
+      "summary": "<b>Пять позиций с Printables, которые в декабре реально уходят с принтера</b>\n\nВчера ковырялся в статистике скачиваний и понял: народ массово забирает не сувениры, а рабочие мелочи для дома и мастерской. Вот что я бы прямо сейчас заряжал в печать на продажу.\n\n<b>1. Органайзер на стол.</b> <a href=\"https://www.printables.com/model/569594\">Desk organizer без поддержек</a> — печатается влёт, выглядит",
+      "title": "Пять позиций с Printables, которые в декабре реально уходят с принтера"
     }
   ],
   "seen": [
@@ -746,6 +756,18 @@
     "https://www.printables.com/model/1616624",
     "https://www.printables.com/model/1833282",
     "https://www.printables.com/model/487138",
-    "https://www.printables.com/model/1523656"
+    "https://www.printables.com/model/1523656",
+    "https://www.printables.com/model/1544199",
+    "https://www.printables.com/model/316781",
+    "https://www.printables.com/model/1728548",
+    "https://www.printables.com/model/1265648",
+    "https://www.printables.com/model/1751212",
+    "https://www.printables.com/model/1501236",
+    "https://www.printables.com/model/569594",
+    "https://www.printables.com/model/526866",
+    "https://www.printables.com/model/1022931",
+    "https://www.printables.com/model/71836",
+    "https://www.printables.com/model/372899",
+    "https://www.printables.com/model/1721044"
   ]
 }
