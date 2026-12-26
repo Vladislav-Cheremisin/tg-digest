@@ -14,7 +14,9 @@
     "tg-digest:dev-growth.yml:12:05:{\"slot\": \"nudge\"}",
     "game-factory:factory.yml:12:05:{}",
     "tg-digest:ai-models.yml:13:05:{\"slot\": \"libs_backend\"}",
-    "game-factory:factory.yml:13:05:{}"
+    "game-factory:factory.yml:13:05:{}",
+    "tg-digest:ai-models.yml:14:05:{\"slot\": \"evening\"}",
+    "game-factory:factory.yml:14:05:{}"
   ],
   "alerted": ""
 }
