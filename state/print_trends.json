@@ -324,6 +324,16 @@
         "afternoon",
         "evening"
       ]
+    },
+    "2026-12-28": {
+      "facts": 0,
+      "kinds": [
+        "trend"
+      ],
+      "models": 0,
+      "slots": [
+        "afternoon"
+      ]
     }
   },
   "history": [
@@ -790,6 +800,14 @@
       "slot": "evening",
       "summary": "<b>Пять позиций с Printables, которые в декабре реально уходят с принтера</b>\n\nСмотри, что я нарыл: декабрь — это время, когда люди скупают всё, что можно подарить, и шарнирное зверьё тут работает как часы. Вот пять штук, которые я бы поставил в очередь на печать прямо сейчас.\n\n<b>1. Water Dragon — шарнирный дракон</b>\n<a href=\"https://www.printables.com/model/835659\">Water Dragon - Articulated Dr",
       "title": "Пять позиций с Printables, которые в декабре реально уходят с принтера"
+    },
+    {
+      "at": "2026-12-28T12:06:46+00:00",
+      "date": "2026-12-28",
+      "kind": "trend",
+      "slot": "afternoon",
+      "summary": "<b>Смотри, какая волна: в топе опять шарнирное зверьё, но рядом с ним уже пристроились катушки и салон машины 🐉</b>\n\nЯ вчера залип на свежие цифры Printables и, честно, офигел: 23 тысячи скачиваний у системы под катушки — это уже не хобби, это производство. Вот пятёрка, которую народ реально тянет с принтера прямо сейчас:\n\n• <a href=\"https://www.printables.com/model/129024\">RepRack: Open Source Sp",
+      "title": "Смотри, какая волна: в топе опять шарнирное зверьё, но рядом с ним уже пристроились катушк"
     }
   ],
   "seen": [
@@ -804,6 +822,18 @@
     "https://www.printables.com/model/733515",
     "https://www.printables.com/model/1402594",
     "https://www.printables.com/model/1620600",
-    "https://www.printables.com/model/1508783"
+    "https://www.printables.com/model/1508783",
+    "https://www.printables.com/model/129024",
+    "https://www.printables.com/model/358728",
+    "https://www.printables.com/model/505062",
+    "https://www.printables.com/model/1440950",
+    "https://www.printables.com/model/1639951",
+    "https://www.printables.com/model/960049",
+    "https://www.printables.com/model/1610545",
+    "https://www.printables.com/model/560322",
+    "https://www.printables.com/model/449572",
+    "https://www.printables.com/model/669456",
+    "https://www.printables.com/model/566894",
+    "https://www.printables.com/model/658246"
   ]
 }
