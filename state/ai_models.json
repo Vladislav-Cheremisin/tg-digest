@@ -421,11 +421,13 @@
     "2026-12-28": {
       "facts": 1,
       "kinds": [
-        "fact"
+        "fact",
+        "tool"
       ],
       "models": 0,
       "slots": [
-        "morning"
+        "morning",
+        "libs_frontend"
       ]
     }
   },
@@ -1277,6 +1279,14 @@
       "slot": "morning",
       "summary": "Смотри, что нашёл. Google DeepMind выкатили <a href=\"https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/\">защиту от того, чтобы Gemini помогал ломать шифры</a>.\n\nПо-человечески: «криптоанализ» — это способ взломать шифр без ключа, не пароль подобрать, а вытащить смысл из зашифрованного файла или трафика. До сих пор топовые модели могли выступить тут консультантом — копаться",
       "title": "Смотри, что нашёл. Google DeepMind выкатили <a href=\"https://deepmind.google/blog/dedicate"
+    },
+    {
+      "at": "2026-12-28T09:07:05+00:00",
+      "date": "2026-12-28",
+      "kind": "tool",
+      "slot": "libs_frontend",
+      "summary": "Смотри, что нашёл. На HN вчера был тред «What is with the whole stop reading code posts?» — https://news.ycombinator.com/item?id=51063238. Суть: куча народу рассказывает, как перестала читать код, который генерит ИИ, и просто гоняет тесты.\n\nБоль реальная. Ты ревьюишь диф на 400 строк, глаза замыливаются, а там логика не та. Не потому что ИИ тупой — просто читать сгенерированное влом, и ты пропуска",
+      "title": "инструмент"
     }
   ],
   "last_model_date": "2026-12-24",
