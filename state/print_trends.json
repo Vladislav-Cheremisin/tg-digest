@@ -336,6 +336,16 @@
         "afternoon",
         "evening"
       ]
+    },
+    "2026-12-29": {
+      "facts": 0,
+      "kinds": [
+        "trend"
+      ],
+      "models": 0,
+      "slots": [
+        "afternoon"
+      ]
     }
   },
   "history": [
@@ -818,6 +828,14 @@
       "slot": "evening",
       "summary": "<b>Пять принтов, которые в декабре реально уходят с принтера — и это не зверьё</b>\n\nЯ вчера опять завис в статистике Printables и понял: пока все качают драконов, деньги тихо делаются на скучной, но нужной мелочи. Смотри, что народ тащит тысячами.\n\n<a href=\"https://www.printables.com/model/1497986\">Geared Phone stand 2</a> — 11 тысяч скачиваний за месяц. Шестерёнчатая подставка под телефон: крутит",
       "title": "Пять принтов, которые в декабре реально уходят с принтера — и это не зверьё"
+    },
+    {
+      "at": "2026-12-29T12:06:46+00:00",
+      "date": "2026-12-29",
+      "kind": "trend",
+      "slot": "afternoon",
+      "summary": "<b>Смотри, какая волна: топ Printables ушёл в органайзеры — стол теперь строят как конструктор 🗂️</b>\n\nЯ вчера открыл тренды и чуть кофе не расплескал: пять из пяти — органайзеры. Народ массово перестал печатать драконов и взялся за порядок на столе. Причём не по одной штуке, а стопками.\n\n• <a href=\"https://www.printables.com/model/1690591\">Self-Draining Kitchen Sponge & Washcloth Stand</a> — подс",
+      "title": "Смотри, какая волна: топ Printables ушёл в органайзеры — стол теперь строят как конструкто"
     }
   ],
   "seen": [
@@ -856,6 +874,18 @@
     "https://www.printables.com/model/323433",
     "https://www.printables.com/model/1738647",
     "https://www.printables.com/model/1786545",
-    "https://www.printables.com/model/1688162"
+    "https://www.printables.com/model/1688162",
+    "https://www.printables.com/model/1690591",
+    "https://www.printables.com/model/1214894",
+    "https://www.printables.com/model/1830752",
+    "https://www.printables.com/model/1473064",
+    "https://www.printables.com/model/1616624",
+    "https://www.printables.com/model/1833282",
+    "https://www.printables.com/model/487138",
+    "https://www.printables.com/model/1523656",
+    "https://www.printables.com/model/1544199",
+    "https://www.printables.com/model/316781",
+    "https://www.printables.com/model/1728548",
+    "https://www.printables.com/model/1265648"
   ]
 }
