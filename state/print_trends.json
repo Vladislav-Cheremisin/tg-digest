@@ -352,11 +352,13 @@
     "2026-12-30": {
       "facts": 0,
       "kinds": [
-        "trend"
+        "trend",
+        "money"
       ],
       "models": 0,
       "slots": [
-        "afternoon"
+        "afternoon",
+        "evening"
       ]
     }
   },
@@ -864,6 +866,14 @@
       "slot": "afternoon",
       "summary": "<b>Смотри, какая волна: напоследок декабрь ушёл в мелочь для дома и тактики — и это просто песня 🔧</b>\n\nЯ вчера залез в топ Printables и завис: народ качает не зверьё, а всякую рабочую мелочь, которая реально живёт на полке и в мастерской.\n\n• <a href=\"https://www.printables.com/model/443924\">Airsoft MP5 Flashlight Handguard</a> — цевьё под SureFire для привода, ровно твоя тема: страйкбол, а не фут",
       "title": "Смотри, какая волна: напоследок декабрь ушёл в мелочь для дома и тактики — и это просто пе"
+    },
+    {
+      "at": "2026-12-30T16:06:47+00:00",
+      "date": "2026-12-30",
+      "kind": "money",
+      "slot": "evening",
+      "summary": "<b>Скелеты на полку: что реально уходит с принтера под Новый год</b>\n\nСлушай, я вчера опять залип на Printables и понял: декабрь — это царство шарнирного зверья. Люди скупают их как пирожки, потому что печатается без поддержек, за ночь, а на полке выглядит дороже, чем стоит. Вот что я бы ставил в очередь прямо сейчас.\n\n<a href=\"https://www.printables.com/model/1192885\">Flexi Skeleton Spider V2</a>",
+      "title": "Скелеты на полку: что реально уходит с принтера под Новый год"
     }
   ],
   "seen": [
@@ -936,6 +946,9 @@
     "https://www.printables.com/model/1863268",
     "https://www.printables.com/model/1863286",
     "https://www.printables.com/model/25075",
-    "https://www.printables.com/model/1651908"
+    "https://www.printables.com/model/1651908",
+    "https://www.printables.com/model/1192885",
+    "https://www.printables.com/model/1477151",
+    "https://www.printables.com/model/1781830"
   ]
 }
