@@ -364,11 +364,13 @@
     "2026-12-31": {
       "facts": 0,
       "kinds": [
-        "trend"
+        "trend",
+        "money"
       ],
       "models": 0,
       "slots": [
-        "afternoon"
+        "afternoon",
+        "evening"
       ]
     }
   },
@@ -892,6 +894,14 @@
       "slot": "afternoon",
       "summary": "<b>Смотри, какая волна: под Новый год все ударились в шарнирных драконов, и это просто песня 🐉</b>\n\nЯ вчера открыл Printables — и там реально топ забит хвостатыми. Народ печатает зверьё, которое гнётся, как живое, и ставит на полку вместо ёлки.\n\n• <a href=\"https://www.printables.com/model/835659\">Water Dragon - Articulated Dragon</a> — тот самый водяной дракон, 138 тысяч скачиваний, народ сходит с",
       "title": "Смотри, какая волна: под Новый год все ударились в шарнирных драконов, и это просто песня "
+    },
+    {
+      "at": "2026-12-31T16:06:54+00:00",
+      "date": "2026-12-31",
+      "kind": "money",
+      "slot": "evening",
+      "summary": "<b>Пять принтов, которые уходят с принтера прямо под Новый год</b>\n\nВчера опять листал Printables и поймал себя на мысли: народ качает не «вау-дизайн», а то, что можно вручить 31-го и не краснеть. Вот что реально забирают и оплачивают.\n\n<b>1. <a href=\"https://www.printables.com/model/505062\">FlexiDinos — шарнирный птеродактиль</a></b> — 18,6 тыс. скачиваний. Печатается print-in-place, без поддерже",
+      "title": "Пять принтов, которые уходят с принтера прямо под Новый год"
     }
   ],
   "seen": [
@@ -906,6 +916,18 @@
     "https://www.printables.com/model/733515",
     "https://www.printables.com/model/1402594",
     "https://www.printables.com/model/1620600",
-    "https://www.printables.com/model/1508783"
+    "https://www.printables.com/model/1508783",
+    "https://www.printables.com/model/129024",
+    "https://www.printables.com/model/358728",
+    "https://www.printables.com/model/505062",
+    "https://www.printables.com/model/1440950",
+    "https://www.printables.com/model/1639951",
+    "https://www.printables.com/model/960049",
+    "https://www.printables.com/model/1610545",
+    "https://www.printables.com/model/560322",
+    "https://www.printables.com/model/449572",
+    "https://www.printables.com/model/669456",
+    "https://www.printables.com/model/566894",
+    "https://www.printables.com/model/658246"
   ]
 }
