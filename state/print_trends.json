@@ -376,11 +376,13 @@
     "2027-01-01": {
       "facts": 0,
       "kinds": [
-        "trend"
+        "trend",
+        "money"
       ],
       "models": 0,
       "slots": [
-        "afternoon"
+        "afternoon",
+        "evening"
       ]
     }
   },
@@ -920,6 +922,14 @@
       "slot": "afternoon",
       "summary": "<b>Смотри, какая волна: первый день года, а топ Printables оккупировали подставки под телефон — и это просто песня 📱</b>\n\nЯ вчера наткнулся на свежую выгрузку и офигел: четыре из пяти — держалки для телефона. Народ будто разом решил, что стол без подставки — не стол.\n\n• <a href=\"https://www.printables.com/model/1497986\">Geared Phone stand 2</a> — держалка с шестернёй, угол регулируется поворотом. ",
       "title": "Смотри, какая волна: первый день года, а топ Printables оккупировали подставки под телефон"
+    },
+    {
+      "at": "2027-01-01T16:06:33+00:00",
+      "date": "2027-01-01",
+      "kind": "money",
+      "slot": "evening",
+      "summary": "<b>Пять принтов, которые в январе уходят с принтера и приносят деньги</b>\n\nСмотри, первый день года, а на Printables уже всё понятно: народ качает органайзеры и мелочь для дома. И это, чёрт возьми, самая продаваемая ниша для частника — печатается за ночь, стоит копейки, а уходит влёт. Вот что я бы ставил в очередь на этой неделе.\n\n<b>1. <a href=\"https://www.printables.com/model/1473064\">Organizer ",
+      "title": "Пять принтов, которые в январе уходят с принтера и приносят деньги"
     }
   ],
   "seen": [
@@ -958,6 +968,18 @@
     "https://www.printables.com/model/323433",
     "https://www.printables.com/model/1738647",
     "https://www.printables.com/model/1786545",
-    "https://www.printables.com/model/1688162"
+    "https://www.printables.com/model/1688162",
+    "https://www.printables.com/model/1690591",
+    "https://www.printables.com/model/1214894",
+    "https://www.printables.com/model/1830752",
+    "https://www.printables.com/model/1473064",
+    "https://www.printables.com/model/1616624",
+    "https://www.printables.com/model/1833282",
+    "https://www.printables.com/model/487138",
+    "https://www.printables.com/model/1523656",
+    "https://www.printables.com/model/1544199",
+    "https://www.printables.com/model/316781",
+    "https://www.printables.com/model/1728548",
+    "https://www.printables.com/model/1265648"
   ]
 }
