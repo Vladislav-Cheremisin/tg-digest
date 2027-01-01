@@ -372,6 +372,16 @@
         "afternoon",
         "evening"
       ]
+    },
+    "2027-01-01": {
+      "facts": 0,
+      "kinds": [
+        "trend"
+      ],
+      "models": 0,
+      "slots": [
+        "afternoon"
+      ]
     }
   },
   "history": [
@@ -902,6 +912,14 @@
       "slot": "evening",
       "summary": "<b>Пять принтов, которые уходят с принтера прямо под Новый год</b>\n\nВчера опять листал Printables и поймал себя на мысли: народ качает не «вау-дизайн», а то, что можно вручить 31-го и не краснеть. Вот что реально забирают и оплачивают.\n\n<b>1. <a href=\"https://www.printables.com/model/505062\">FlexiDinos — шарнирный птеродактиль</a></b> — 18,6 тыс. скачиваний. Печатается print-in-place, без поддерже",
       "title": "Пять принтов, которые уходят с принтера прямо под Новый год"
+    },
+    {
+      "at": "2027-01-01T12:06:30+00:00",
+      "date": "2027-01-01",
+      "kind": "trend",
+      "slot": "afternoon",
+      "summary": "<b>Смотри, какая волна: первый день года, а топ Printables оккупировали подставки под телефон — и это просто песня 📱</b>\n\nЯ вчера наткнулся на свежую выгрузку и офигел: четыре из пяти — держалки для телефона. Народ будто разом решил, что стол без подставки — не стол.\n\n• <a href=\"https://www.printables.com/model/1497986\">Geared Phone stand 2</a> — держалка с шестернёй, угол регулируется поворотом. ",
+      "title": "Смотри, какая волна: первый день года, а топ Printables оккупировали подставки под телефон"
     }
   ],
   "seen": [
@@ -928,6 +946,18 @@
     "https://www.printables.com/model/449572",
     "https://www.printables.com/model/669456",
     "https://www.printables.com/model/566894",
-    "https://www.printables.com/model/658246"
+    "https://www.printables.com/model/658246",
+    "https://www.printables.com/model/1497986",
+    "https://www.printables.com/model/1544212",
+    "https://www.printables.com/model/202498",
+    "https://www.printables.com/model/1523953",
+    "https://www.printables.com/model/238587",
+    "https://www.printables.com/model/768657",
+    "https://www.printables.com/model/980912",
+    "https://www.printables.com/model/1557073",
+    "https://www.printables.com/model/323433",
+    "https://www.printables.com/model/1738647",
+    "https://www.printables.com/model/1786545",
+    "https://www.printables.com/model/1688162"
   ]
 }
