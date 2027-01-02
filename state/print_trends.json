@@ -384,6 +384,16 @@
         "afternoon",
         "evening"
       ]
+    },
+    "2027-01-02": {
+      "facts": 0,
+      "kinds": [
+        "trend"
+      ],
+      "models": 0,
+      "slots": [
+        "afternoon"
+      ]
     }
   },
   "history": [
@@ -930,6 +940,14 @@
       "slot": "evening",
       "summary": "<b>Пять принтов, которые в январе уходят с принтера и приносят деньги</b>\n\nСмотри, первый день года, а на Printables уже всё понятно: народ качает органайзеры и мелочь для дома. И это, чёрт возьми, самая продаваемая ниша для частника — печатается за ночь, стоит копейки, а уходит влёт. Вот что я бы ставил в очередь на этой неделе.\n\n<b>1. <a href=\"https://www.printables.com/model/1473064\">Organizer ",
       "title": "Пять принтов, которые в январе уходят с принтера и приносят деньги"
+    },
+    {
+      "at": "2027-01-02T12:06:29+00:00",
+      "date": "2027-01-02",
+      "kind": "trend",
+      "slot": "afternoon",
+      "summary": "<b>Вот что народ качает прямо сейчас: ванная, мастерская и немного страйкбола 🛠️</b>\n\nЯ вчера сидел, листал Printables, и, честно, топ меня удивил — половина моделей это вещи, которые реально нужны в доме, а не полочные пылесборники.\n\n• <a href=\"https://www.printables.com/model/1751212\">Bathroom Organizer 3 in 1</a> — органайзер в ванную на три отсека, под щётки, пасту и прочую мелочь. Уходит в то",
+      "title": "Вот что народ качает прямо сейчас: ванная, мастерская и немного страйкбола 🛠️"
     }
   ],
   "seen": [
@@ -980,6 +998,18 @@
     "https://www.printables.com/model/1544199",
     "https://www.printables.com/model/316781",
     "https://www.printables.com/model/1728548",
-    "https://www.printables.com/model/1265648"
+    "https://www.printables.com/model/1265648",
+    "https://www.printables.com/model/1751212",
+    "https://www.printables.com/model/1501236",
+    "https://www.printables.com/model/569594",
+    "https://www.printables.com/model/526866",
+    "https://www.printables.com/model/1022931",
+    "https://www.printables.com/model/1738658",
+    "https://www.printables.com/model/528225",
+    "https://www.printables.com/model/71836",
+    "https://www.printables.com/model/372899",
+    "https://www.printables.com/model/1721044",
+    "https://www.printables.com/model/1245904",
+    "https://www.printables.com/model/765229"
   ]
 }
